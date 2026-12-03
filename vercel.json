@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/event-crew-london",
+      "destination": "/event-crew-london.html"
+    },
+    {
+      "source": "/event-crew-london/",
+      "destination": "/event-crew-london.html"
+    }
+  ]
+}
