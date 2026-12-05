@@ -805,9 +805,9 @@
     crewHidden.value = crewVal;
     crewCountEl.textContent = crewVal;
     document.querySelectorAll('.crew-chips button').forEach(function(b){ b.classList.toggle('active', parseInt(b.getAttribute('data-crew'),10)===crewVal); });
-    // Step 1 only sets dates that have NOT been changed individually.
+    // Step 1 sets the crew for EVERY date.
     document.querySelectorAll('#dateList .date-row').forEach(function(row){
-      if (row.getAttribute('data-custom') !== '1') setRowCrew(row, crewVal);
+      setRowCrew(row, crewVal);
     });
     updateSummary();
   }
@@ -898,7 +898,6 @@
     var plusBtn = stepper.querySelectorAll('button')[1];
     function bump(delta){
       var n = parseInt(row.getAttribute('data-crew') || crewVal, 10) + delta;
-      row.setAttribute('data-custom', '1'); // this day stays fixed if step 1 changes later
       setRowCrew(row, n);
       updateSummary();
     }
