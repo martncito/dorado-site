@@ -8,6 +8,14 @@
     {
       "source": "/event-crew-london/",
       "destination": "/event-crew-london.html"
+    },
+    {
+      "source": "/mobile",
+      "destination": "/mobile.html"
+    },
+    {
+      "source": "/mobile/",
+      "destination": "/mobile.html"
     }
   ]
 }
