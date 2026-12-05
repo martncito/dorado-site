@@ -3,6 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script>
+/* Phone visitors go to the separate phone site at /mobile/, unless they chose the desktop site. */
+(function(){
+  try {
+    if (localStorage.getItem('doradoPreferDesktop') === '1') return;
+    var isMobile = (window.innerWidth < 768) || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+    var path = window.location.pathname || '/';
+    if (isMobile && path !== '/mobile/' && path !== '/mobile.html') {
+      window.location.replace('/mobile/');
+    }
+  } catch(e){}
+})();
+</script>
 <meta name="color-scheme" content="light" />
 <title>Stage Crew London | West End Stagehands &amp; Event Crew</title>
 <meta name="description" content="West End stagehands &amp; theatre get-in / get-out crew in London. Dorado Crew supplies stage &amp; event crew for theatre, festivals and brand activations." />
