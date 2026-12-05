@@ -1,5 +1,25 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/mobile/",
+      "permanent": false,
+      "has": [
+        {
+          "key": "user-agent",
+          "type": "header",
+          "value": ".*(iPhone|iPod|Android.*Mobile).*"
+        }
+      ],
+      "missing": [
+        {
+          "key": "preferDesktop",
+          "type": "cookie"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/event-crew-london",
