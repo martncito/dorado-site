@@ -217,6 +217,26 @@
   .callbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(28,26,23,.08)}
   .callbar a{flex:1;text-align:center}
   @media (min-width:700px){.callbar{max-width:680px;margin:0 auto;border-radius:16px 16px 0 0}}
+
+  /* Services — what we crew */
+  #services{padding:8px 0 32px}
+  .svc-tagline{font-family:var(--font-display);font-size:1.25rem;line-height:1.45;color:var(--ink-2);text-align:center;margin:0 auto}
+  .svc-sub{color:var(--muted);text-align:center;margin:8px auto 20px;max-width:34ch}
+  .svc{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;margin-bottom:14px;box-shadow:var(--shadow)}
+  .svc figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--soft)}
+  .svc figure img{width:100%;height:100%;object-fit:cover}
+  .svc-body{padding:18px}
+  .svc-num{font-size:.72rem;color:var(--gold);letter-spacing:.14em;font-weight:600}
+  .svc h3{font-family:var(--font-display);font-size:1.3rem;font-weight:600;margin:4px 0 6px;color:var(--ink-2)}
+  .svc p{margin:0;color:var(--muted);font-size:.95rem}
+  .svc p a{color:var(--ink-2);font-weight:600;text-underline-offset:3px}
+  .svc-more{border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;margin-top:4px}
+  .svc-more-row{padding:16px 18px;border-top:1px solid var(--line)}
+  .svc-more-row:first-child{border-top:none}
+  .svc-more-row h3{margin:0;font-family:var(--font-display);font-size:1.08rem;font-weight:600;color:var(--ink-2)}
+  .svc-more-row p{margin:2px 0 6px;color:var(--muted);font-size:.92rem}
+  .svc-more-row a{color:var(--gold);font-weight:600;text-decoration:none}
+  form.book.flash{border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(176,141,58,.22),var(--shadow)}
 </style>
 </head>
 <body>
@@ -349,6 +369,62 @@
         <h3>Stage crew + film crew, one booking</h3>
         <p>Through our partnership with <a href="https://moonshinefilm.com/" target="_blank" rel="noopener"><strong>Moonshine Film</strong></a> in Millbank — camera, drone, lighting and crew hire — Dorado can supply stage crew, film crew, or both together.</p>
         <a class="btn btn-ink" href="#book">Ask about film crew</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES — what we crew -->
+  <section id="services">
+    <div class="wrap">
+      <p class="svc-tagline">Small team, done properly.</p>
+      <p class="svc-sub">A small number of jobs, done properly. No strangers on the night.</p>
+      <span class="sec-tag">What we crew</span>
+      <h2>Built for the <span class="gold">heavy days</span></h2>
+      <p class="sec-intro">Fit-ups, get-outs, builds and breaks — the unglamorous work that decides whether a production lands on time. That’s exactly where we’re strongest.</p>
+
+      <article class="svc">
+        <figure><img src="/images/service-theatre.webp" alt="Stage crew rigging a lighting truss on a West End theatre stage, empty red seats behind them" loading="lazy" /></figure>
+        <div class="svc-body">
+          <span class="svc-num">01 — THEATRE</span>
+          <h3>Theatre</h3>
+          <p>Get-in and get-out crews for West End and touring shows — including overnight get-outs.</p>
+        </div>
+      </article>
+
+      <article class="svc">
+        <figure><img src="/images/service-festivals.webp" alt="Festival crew in hi-vis and helmets assembling lighting truss on an outdoor stage" loading="lazy" /></figure>
+        <div class="svc-body">
+          <span class="svc-num">02 — FESTIVALS &amp; EVENTS</span>
+          <h3>Festivals</h3>
+          <p>Build, break and load crew for festivals and live events — first truck to final sweep.</p>
+        </div>
+      </article>
+
+      <article class="svc">
+        <figure><img src="/images/service-studio.webp" alt="Crew setting up a large stage with rigging, flight cases and lighting during a production build" loading="lazy" /></figure>
+        <div class="svc-body">
+          <span class="svc-num">03 — FILM &amp; STUDIO</span>
+          <h3>Studio &amp; set</h3>
+          <p>Set and studio support crew — and film crew too, through our <a href="https://moonshinefilm.com/" target="_blank" rel="noopener">Moonshine Film</a> partnership.</p>
+        </div>
+      </article>
+
+      <div class="svc-more">
+        <div class="svc-more-row">
+          <h3>Brand activations</h3>
+          <p>Reliable hands for installs, pop-ups and experiential builds on tight timelines.</p>
+          <a href="#book" data-book-type="Brand activation">Book this →</a>
+        </div>
+        <div class="svc-more-row">
+          <h3>Council &amp; public works</h3>
+          <p>Crew for borough events, civic installs and council-run productions.</p>
+          <a href="#book" data-book-type="Council / public works">Book this →</a>
+        </div>
+        <div class="svc-more-row">
+          <h3>Heavy &amp; furniture</h3>
+          <p>Strong hands for furniture moves, decking, staging and heavy load work.</p>
+          <a href="#book" data-book-type="Heavy &amp; furniture">Book this →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -610,6 +686,20 @@
 
   /* ---- Submit -> FormSubmit (mobile site): posts to hello@doradocrew.com ---- */
   var form = document.getElementById('bookForm');
+
+  /* ---- "Book this" shortcuts: set the job type and jump to the form ---- */
+  var typeSelect = document.getElementById('fType');
+  document.querySelectorAll('[data-book-type]').forEach(function(link){
+    link.addEventListener('click', function(){
+      var label = link.getAttribute('data-book-type');
+      for (var i = 0; i < typeSelect.options.length; i++) {
+        if (typeSelect.options[i].text === label) { typeSelect.selectedIndex = i; break; }
+      }
+      form.classList.add('flash');
+      setTimeout(function(){ form.classList.remove('flash'); }, 1600);
+    });
+  });
+
   form.addEventListener('submit', function(e){
     function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
     var err = document.getElementById('formError');
