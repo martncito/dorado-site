@@ -47,7 +47,7 @@
   <link rel="apple-touch-icon" href="/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     color-scheme: light;
@@ -66,7 +66,7 @@
     --radius:20px;
     --shadow:0 10px 30px rgba(28,26,23,.07);
     --shadow-sm:0 4px 16px rgba(28,26,23,.06);
-    --font-display:"Fraunces", Georgia, serif;
+    --font-display:"Jost", "Inter", sans-serif;
     --font-body:"Inter", system-ui, -apple-system, sans-serif;
   }
   *{box-sizing:border-box}
@@ -80,6 +80,7 @@
   :focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px;border-radius:6px}
   .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
   @media (max-width:560px){ .wrap{width:calc(100% - 32px)} }
+  @media (max-width:560px){ .brand-mark{height:28px !important} .brand-wordmark{height:30px !important} .brand-sub{font-size:.56rem;letter-spacing:.14em} }
   .reveal.in{animation:riseIn .6s ease both}
   @keyframes riseIn{from{transform:translateY(8px)}to{transform:none}}
 
@@ -321,8 +322,8 @@
 <header class="site" id="siteHeader">
   <div class="wrap header-in">
     <a class="brand" href="#top" aria-label="Dorado Crew — home">
-      <img src="logo.png" alt="Dorado Crew — Stage and event crew, London" />
-      <span><span class="brand-word">DORADO <span>CREW</span></span><span class="brand-sub">STAGE · FESTIVAL · FILM — LONDON</span></span>
+      <img src="logo-mark.png" class="brand-mark" alt="Dorado Crew Quimbaya tunjo logo" style="height:36px;width:auto" />
+      <span><img src="logo-wordmark.png" class="brand-wordmark" alt="dorado crew" style="height:34px;width:auto;display:block" /><span class="brand-sub">STAGE · FESTIVAL · FILM — LONDON</span></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
@@ -651,7 +652,7 @@
       <div class="foot-brand">
         <img src="logo.png" alt="Dorado Crew Quimbaya tunjo logo" />
         <div>
-          <b>DORADO CREW</b>
+          <img src="logo-wordmark.png" alt="dorado crew" style="height:32px;width:auto;display:block" />
           <p>Stage, festival and film crew in London. Named for the Quimbaya gold tunjo — small, valuable, and made to last.</p>
         </div>
       </div>
