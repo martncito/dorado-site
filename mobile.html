@@ -565,7 +565,7 @@
     label.textContent = 'Date ' + count;
     var pick = document.createElement('span');
     pick.className = 'date-pick';
-    pick.innerHTML = CAL_SVG + '<span class="date-hint">Tap to choose a date</span><span class="chev">\u2304</span>';
+    pick.innerHTML = CAL_SVG + '<span class="date-hint">Choose a date</span><span class="chev">\u2304</span>';
     var inp = document.createElement('input');
     inp.type = 'date'; inp.name = 'dates'; inp.min = todayIso; inp.setAttribute('aria-label', 'Job date ' + count);
     if (value) inp.value = value;
