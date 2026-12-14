@@ -30,6 +30,22 @@
       "destination": "/event-crew-london.html"
     },
     {
+      "source": "/stage-crew-london",
+      "destination": "/stage-crew-london.html"
+    },
+    {
+      "source": "/stage-crew-london/",
+      "destination": "/stage-crew-london.html"
+    },
+    {
+      "source": "/theatre-crew-london",
+      "destination": "/theatre-crew-london.html"
+    },
+    {
+      "source": "/theatre-crew-london/",
+      "destination": "/theatre-crew-london.html"
+    },
+    {
       "source": "/mobile",
       "destination": "/mobile.html"
     },
