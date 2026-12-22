@@ -243,6 +243,12 @@
   .form-privacy{margin:12px 0 0;font-size:.84rem;color:var(--muted);text-align:center}
   .form-privacy a{color:var(--ink-2);font-weight:600;text-underline-offset:3px}
   .foot-base a{display:inline-flex;align-items:center;min-height:44px}
+
+  /* Polish pass: robustness, no redesign */
+  html,body{overflow-x:clip}
+  .btn,.header-call,.menu-btn,.chat-launch,.callbar a,.text-btn{white-space:nowrap}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  :root{--shadow:0 10px 30px rgba(90,68,28,.10);--shadow-sm:0 4px 16px rgba(90,68,28,.09)}
 </style>
 </head>
 <body>

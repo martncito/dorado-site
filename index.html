@@ -345,7 +345,7 @@
   /* Chat bot — small bubble, panel above the sticky call bar on phone */
   .chat-launch{position:fixed;right:16px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600;font-size:.92rem;cursor:pointer;box-shadow:0 8px 24px rgba(28,26,23,.25)}
   .chat-launch svg{width:20px;height:20px;flex:none}
-  .chat-panel{position:fixed;right:16px;bottom:76px;z-index:71;width:min(360px,calc(100vw - 32px));max-height:min(560px,72vh);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 48px rgba(28,26,23,.22);overflow:hidden}
+  .chat-panel{position:fixed;right:16px;bottom:76px;z-index:71;width:min(360px,calc(100vw - 32px));max-height:min(560px,72vh);max-height:min(560px,72svh);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 48px rgba(28,26,23,.22);overflow:hidden}
   .chat-panel[hidden]{display:none}
   .chat-head{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:12px 14px}
   .chat-head img{height:32px;width:auto}
@@ -387,6 +387,12 @@
     input,select,textarea{min-height:44px}
     .svc p,.job p,.why p,.step p,.partner p{font-size:1rem}
   }
+
+  /* Polish pass: robustness, no redesign */
+  html,body{overflow-x:clip}
+  .btn,.header-call,.menu-btn,.chat-launch,.callbar a,.text-btn{white-space:nowrap}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  :root{--shadow:0 10px 30px rgba(90,68,28,.10);--shadow-sm:0 4px 16px rgba(90,68,28,.09)}
 </style>
 </head>
 <body>
