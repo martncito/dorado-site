@@ -90,12 +90,12 @@
   .reveal.in{animation:riseIn .6s ease both}
   @keyframes riseIn{from{transform:translateY(8px)}to{transform:none}}
 
-  /* Concept strip — light, quiet */
+  /* Concept strip , light, quiet */
   .concept{background:var(--soft);color:var(--muted);font-size:.8rem;font-weight:500;border-bottom:1px solid var(--line)}
   .concept .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
   .concept a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 
-  /* Header — solid white, ink text. No blending, no translucency tricks. */
+  /* Header , solid white, ink text. No blending, no translucency tricks. */
   header.site{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
   header.site.scrolled{box-shadow:0 6px 20px rgba(28,26,23,.08)}
   .header-in{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
@@ -118,7 +118,7 @@
     .menu-btn{display:inline-flex;align-items:center}
   }
 
-  /* Hero — light, calm, photo as a warm rounded card. No dark fade, no white-on-photo text. */
+  /* Hero , light, calm, photo as a warm rounded card. No dark fade, no white-on-photo text. */
   .hero{padding:56px 0 0}
   .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
   @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} .hero{padding-top:36px} }
@@ -149,7 +149,7 @@
   .stat span{display:block;margin-top:4px;font-size:.87rem;color:var(--muted);line-height:1.5}
   @media (max-width:760px){ .hero-stats{grid-template-columns:1fr 1fr} }
 
-  /* Trust strip — the one solid ink block, white text only */
+  /* Trust strip , the one solid ink block, white text only */
   .trust{background:var(--ink);color:#fff;margin-top:56px}
   .trust .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding-top:18px;padding-bottom:18px}
   .trust p{margin:0;font-size:1rem;font-weight:600;color:#fff}
@@ -166,7 +166,7 @@
   .boutique-line{font-family:var(--font-display);font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.45;color:var(--ink-2);max-width:620px;margin:0 auto;text-align:center}
   .boutique-sub{color:var(--muted);max-width:540px;margin:12px auto 0;text-align:center}
 
-  /* Services — white cards, ink on light pills */
+  /* Services , white cards, ink on light pills */
   .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   @media (max-width:900px){ .svc-grid{grid-template-columns:1fr} }
   .svc{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
@@ -223,7 +223,7 @@
   .foot-base a{color:var(--ink-2);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
   .steps{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
-  /* ---------- Booking — slim, calm, one job at a time ---------- */
+  /* ---------- Booking , slim, calm, one job at a time ---------- */
   .book-grid{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
   @media (max-width:960px){ .book-grid{grid-template-columns:1fr} }
   form.book{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;box-shadow:var(--shadow)}
@@ -239,7 +239,7 @@
   @media (max-width:560px){ .book-step-head p{display:none} }
 
   /* THE slim crew toggle: ONE pill. No separate boxes, no chip row, no typing.
-     Minus / count / plus live inside a single 52px pill — tap, done. */
+     Minus / count / plus live inside a single 52px pill , tap, done. */
   .crew-pill{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;height:50px;padding:3px;max-width:340px}
   .crew-pill button{width:44px;height:42px;flex:none;border:none;background:transparent;color:var(--ink-2);border-radius:50%;font-size:1.1rem;font-weight:500;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .crew-pill button:hover{background:#fff}
@@ -250,7 +250,7 @@
   .crew-chips button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;padding:5px 12px;font-size:.8rem;font-weight:600;cursor:pointer;min-height:40px;min-width:48px}
   .crew-chips button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-  /* Dates — compact one-line rows, visible picker pill, per-date stepper */
+  /* Dates , compact one-line rows, visible picker pill, per-date stepper */
   .date-row{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:8px;flex-wrap:wrap}
   .date-row label{font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap}
   .date-pick{position:relative;display:flex;align-items:center;gap:8px;flex:1;min-width:170px;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:3px 12px 3px 10px;min-height:44px;cursor:pointer}
@@ -280,7 +280,7 @@
   .date-summary{font-size:.9rem;color:var(--muted);margin:12px 0 0;background:var(--soft);border-radius:12px;padding:10px 14px}
   .date-summary strong{color:var(--ink-2)}
 
-  /* Details fields — light, airy, single column flow under the picker */
+  /* Details fields , light, airy, single column flow under the picker */
   .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media (max-width:600px){ .f-grid{grid-template-columns:1fr} }
   .field{display:flex;flex-direction:column;gap:6px}
@@ -298,7 +298,7 @@
   .sent-actions a,.sent-actions button{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border-radius:8px;font-weight:600;font-size:.9rem;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
   .copied{font-size:.85rem;color:var(--gold);font-weight:600;align-self:center}
 
-  /* Contact aside — solid ink, white text only */
+  /* Contact aside , solid ink, white text only */
   aside.contact{position:sticky;top:100px;background:var(--ink);color:#fff;border-radius:14px;padding:26px}
   aside.contact h3{font-family:var(--font-display);font-size:1.4rem;margin:0 0 6px;font-weight:600;color:#fff}
   aside.contact p{margin:0 0 16px;font-size:.96rem;color:#e8e2d4}
@@ -319,7 +319,7 @@
   details p{margin:0;max-width:62ch;padding:0 0 22px;color:var(--muted)}
   details p a{color:var(--ink-2);font-weight:600;text-underline-offset:3px}
 
-  /* Footer — light */
+  /* Footer , light */
   footer{background:#fff;border-top:1px solid var(--line);padding:48px 0 40px}
   @media (max-width:760px){ footer{padding-bottom:118px} }
   .foot-grid{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:start}
@@ -354,7 +354,7 @@
   .collab-logos a img{height:56px;width:56px;border-radius:12px;object-fit:cover;display:block}
   .collab-names{margin:10px 0 0;font-weight:600;color:var(--ink-2);font-size:.92rem}
 
-  /* Chat bot — small bubble, panel above the sticky call bar on phone */
+  /* Chat bot , small bubble, panel above the sticky call bar on phone */
   .chat-launch{position:fixed;right:16px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600;font-size:.92rem;cursor:pointer;box-shadow:0 8px 24px rgba(28,26,23,.25)}
   .chat-launch svg{width:20px;height:20px;flex:none}
   .chat-panel{position:fixed;right:16px;bottom:76px;z-index:71;width:min(360px,calc(100vw - 32px));max-height:min(560px,72vh);max-height:min(560px,72svh);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 48px rgba(28,26,23,.22);overflow:hidden}
@@ -382,7 +382,7 @@
     .chat-panel{right:12px;bottom:136px}
   }
 
-  /* Mobile call bar — white, ink button */
+  /* Mobile call bar , white, ink button */
   .callbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(28,26,23,.08)}
   .callbar a{flex:1;text-align:center}
   @media (max-width:760px){ .callbar{display:flex} }
@@ -510,7 +510,7 @@
         <a class="btn btn-ink" href="/#book">Send another enquiry</a>
       </div>
         <form class="book" id="bookForm" action="https://formsubmit.co/hello@doradocrew.com" method="POST">
-          <input type="hidden" name="_subject" value="New crew enquiry — doradocrew.com" />
+          <input type="hidden" name="_subject" value="New crew enquiry , doradocrew.com" />
           <input type="hidden" name="_next" value="https://www.doradocrew.com/?sent=1" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="table" />
@@ -1221,7 +1221,7 @@
     if (answers.need) lines.push('Job: ' + answers.need);
     if (answers.question) lines.push('Question: ' + answers.question);
     var payload = {
-      _subject: 'New chat enquiry — doradocrew.com',
+      _subject: 'New chat enquiry , doradocrew.com',
       _captcha: 'false',
       _template: 'table',
       _honey: '',
@@ -1244,7 +1244,7 @@
       botMsg('Thanks ' + first + ', we\'ll get back to you shortly.');
       stage = 'sent';
     }).catch(function(){
-      var mailto = 'mailto:hello@doradocrew.com?subject=' + encodeURIComponent('New chat enquiry — doradocrew.com') + '&body=' + encodeURIComponent(lines.join('\n'));
+      var mailto = 'mailto:hello@doradocrew.com?subject=' + encodeURIComponent('New chat enquiry , doradocrew.com') + '&body=' + encodeURIComponent(lines.join('\n'));
       var p = el('div', 'chat-msg', 'Could not send automatically. Tap below to send it by email instead.');
       var a = document.createElement('a');
       a.href = mailto; a.textContent = 'Send by email'; a.style.fontWeight = '600';
