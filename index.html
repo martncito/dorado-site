@@ -556,10 +556,10 @@
           <div class="book-step">
             <div class="book-step-head"><span class="book-step-num">3</span><h3>The job</h3></div>
             <div class="f-grid">
-              <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Morgan" /></div>
-              <div class="field"><label for="fCompany">Company <small>(if any)</small></label><input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Production company / venue" /></div>
-              <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.co.uk" /></div>
-              <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" /></div>
+              <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Morgan" maxlength="100" /></div>
+              <div class="field"><label for="fCompany">Company <small>(if any)</small></label><input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Production company / venue" maxlength="120" /></div>
+              <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.co.uk" maxlength="254" /></div>
+              <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" maxlength="30" /></div>
               <div class="field"><label for="fType">Type of job</label>
                 <select id="fType" name="type">
                   <option>Theatre: get-in / get-out</option>
@@ -572,8 +572,8 @@
                   <option>Something else</option>
                 </select>
               </div>
-              <div class="field venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
-              <div class="field full"><label for="fDetails">Anything else? <small>Call time, hours, heavy loads, parking…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like"></textarea></div>
+              <div class="field venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
+              <div class="field full"><label for="fDetails">Anything else? <small>Call time, hours, heavy loads, parking…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
             </div>
           </div>
 
@@ -800,7 +800,8 @@
   </div>
   <div id="chatBody" class="chat-body" aria-live="polite"></div>
   <form id="chatForm" class="chat-form">
-    <input id="chatText" type="text" autocomplete="off" placeholder="Type your message…" aria-label="Type your message" />
+    <input type="text" id="chatHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input id="chatText" type="text" maxlength="1000" autocomplete="off" placeholder="Type your message…" aria-label="Type your message" />
     <button type="submit">Send</button>
   </form>
 </div>
@@ -1126,6 +1127,7 @@
   var stage = 'idle';
   var answers = {};
   var started = false;
+  var openedAt = 0;
 
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function botMsg(text){ body.appendChild(el('div', 'chat-msg', text)); body.scrollTop = body.scrollHeight; }
@@ -1195,6 +1197,8 @@
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
   function sendChat(btn){
+    var honey = document.getElementById('chatHoney');
+    if ((honey && honey.value) || (openedAt && Date.now() - openedAt < 3000)) { if (btn) { btn.disabled = false; btn.textContent = 'Send this to Dorado Crew'; } return; }
     var lines = [];
     lines.push('Name: ' + answers.name);
     lines.push('Contact: ' + answers.contact);
@@ -1208,6 +1212,7 @@
       _subject: 'New chat enquiry — doradocrew.com',
       _captcha: 'false',
       _template: 'table',
+      _honey: '',
       name: answers.name,
       contact: answers.contact,
       enquiry_type: answers.type || '',
@@ -1222,7 +1227,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
-    }).then(function(r){ return r.json(); }).then(function(){
+    }).then(function(r){ return r.json().then(function(data){ if (!r.ok || !data || (data.success !== true && data.success !== 'true')) throw new Error('send failed'); return data; }); }).then(function(){
       var first = answers.name.split(' ')[0];
       botMsg('Thanks ' + first + ', we\'ll get back to you shortly.');
       stage = 'sent';
@@ -1254,6 +1259,7 @@
     else { botMsg("Thanks, we'll get back to you shortly."); }
   });
   function openChat(){
+    openedAt = Date.now();
     panel.hidden = false;
     launch.setAttribute('aria-expanded', 'true');
     if (!started) { started = true; start(); }

@@ -387,10 +387,10 @@
         <div class="book-step">
           <div class="book-step-head"><span class="book-step-num">3</span><h3>The job</h3></div>
           <div class="f-grid">
-            <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Morgan" /></div>
-            <div class="field"><label for="fCompany">Company <small>(if any)</small></label><input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Production company / venue" /></div>
-            <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.co.uk" /></div>
-            <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" /></div>
+            <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Morgan" maxlength="100" /></div>
+            <div class="field"><label for="fCompany">Company <small>(if any)</small></label><input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Production company / venue" maxlength="120" /></div>
+            <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.co.uk" maxlength="254" /></div>
+            <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" maxlength="30" /></div>
             <div class="field"><label for="fType">Type of job</label>
               <select id="fType" name="type">
                 <option>Theatre: get-in / get-out</option>
@@ -403,8 +403,8 @@
                 <option>Something else</option>
               </select>
             </div>
-            <div class="field full venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
-            <div class="field full"><label for="fDetails">Anything else? <small>Call time, hours, heavy loads, parking…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like"></textarea></div>
+            <div class="field full venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
+            <div class="field full"><label for="fDetails">Anything else? <small>Call time, hours, heavy loads, parking…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
           </div>
         </div>
 
