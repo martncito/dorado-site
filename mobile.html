@@ -54,26 +54,28 @@
 <style>
   :root{
     color-scheme: light;
-    --bg:#faf8f3;
+    --bg:#ffffff;
     --card:#ffffff;
-    --soft:#f3efe6;
-    --soft-2:#ece6d8;
+    --soft:#f4f4f1;
+    --soft-2:#e6e6e1;
     --ink:#1c1a17;
     --ink-2:#111110;
-    --muted:#4a453c;
-    --faint:#5f594f;
+    --muted:#45443f;
+    --faint:#5c5b55;
     --gold:#7a5f1e;
     --gold-soft:#b08d3a;
-    --line:#ddd5c3;
+    --line:#dcdcd6;
     --line-dark:#1c1a17;
-    --radius:20px;
+    --radius:12px;
+    --brand:#f1b024;   /* the logo gold */
+    --brand-dark:#dd9d12;
     --shadow:0 10px 30px rgba(28,26,23,.07);
     --shadow-sm:0 4px 16px rgba(28,26,23,.06);
     --font-display:"Jost", "Inter", sans-serif;
     --font-body:"Inter", system-ui, -apple-system, sans-serif;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
   ::selection{background:#e9dcbc;color:var(--ink-2)}
@@ -92,8 +94,13 @@
   .brand-sub{display:none;font-size:.56rem;letter-spacing:.14em;color:var(--faint);margin-top:3px;font-weight:600}
 
   /* Buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;border:1px solid transparent;padding:12px 22px;min-height:48px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;border:1px solid transparent;padding:12px 22px;min-height:48px}
   .btn-ink{background:var(--ink);color:#fff}
+  .btn-gold{background:var(--brand);color:var(--ink-2)}
+  .btn-gold:hover{background:var(--brand-dark)}
+  .btn-wa{background:#25d366;color:var(--ink-2)}
+  .btn-wa:hover{background:#1fbf5b}
+  .btn-wa img{filter:brightness(0)}
   .btn-white{background:#fff;color:var(--ink-2);border-color:var(--line)}
   .btn-small{padding:9px 16px;min-height:44px;font-size:.9rem}
 
@@ -101,42 +108,42 @@
   .hero{padding:28px 0 0}
   .hero-kicker{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
   .hero-kicker::before{content:"";width:28px;height:1.5px;background:var(--gold-soft)}
-  h1{font-family:var(--font-display);font-size:2rem;line-height:1.15;font-weight:600;color:var(--ink-2);margin:12px 0 10px}
+  h1{font-family:var(--font-display);font-size:clamp(2.6rem,12.4vw,3.2rem);line-height:1.03;letter-spacing:-.015em;font-weight:600;color:var(--ink-2);margin:0 0 14px;text-wrap:balance}
   .hero-sub{margin:0 0 18px;color:var(--muted);font-size:1rem}
   .hero-proof{font-size:.78rem;letter-spacing:.04em;color:var(--muted);margin:10px 0 18px}
   .hero-ctas{display:flex;flex-direction:column;gap:10px}
   .hero-ctas .btn{width:100%}
   .hero-photo{margin:20px 0 0}
-  .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:72% 50%;border-radius:20px;box-shadow:var(--shadow)}
-  .trust-line{margin:18px 0 0;font-size:.88rem;color:var(--muted);text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+  .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:72% 50%;border-radius:12px;box-shadow:var(--shadow)}
+  .trust-line{margin:20px 0 0;font-size:.95rem;font-weight:600;color:var(--ink-2);display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px 14px}
   .trust-line span{white-space:nowrap}
   .trust-line strong{color:var(--ink-2)}
 
   /* Booking — tight, phone-first */
-  #book{padding-top:28px;padding-bottom:28px}
+  #book{background:var(--soft);margin-top:32px;padding-top:44px;padding-bottom:44px}
   .sec-tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
-  h2{font-family:var(--font-display);font-size:1.6rem;font-weight:600;color:var(--ink-2);margin:8px 0 6px}
+  h2{font-family:var(--font-display);font-size:2.1rem;line-height:1.1;letter-spacing:-.01em;font-weight:600;color:var(--ink-2);margin:0 0 10px}
   .sec-intro{margin:0 0 16px;color:var(--muted);font-size:1rem}
-  form.book{background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px 12px;box-shadow:var(--shadow)}
-  .book-step{padding:10px 0;border-top:1px solid var(--line)}
-  .book-step:first-child{padding-top:2px;border-top:none}
+  form.book{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;box-shadow:none}
+  .book-step{padding:20px 0;border-top:1px solid var(--line)}
+  .book-step:first-of-type{padding-top:2px;border-top:none}
   .book-step-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
   .book-step-num{font-family:var(--font-display);font-weight:600;color:var(--gold);font-size:1rem}
   .book-step-head h3{margin:0;font-family:var(--font-display);font-size:1.18rem;font-weight:600;color:var(--ink-2)}
-  .crew-pill{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--ink);border-radius:999px;height:50px;padding:3px;max-width:340px}
+  .crew-pill{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;height:50px;padding:3px;max-width:340px}
   .crew-pill button{width:44px;height:44px;flex:none;border:none;background:transparent;color:var(--ink-2);border-radius:50%;font-size:1.2rem;font-weight:500;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .crew-pill button:hover{background:#fff}
   .crew-pill button:active{background:var(--soft-2)}
   .crew-pill output{font-weight:600;font-size:.98rem;color:var(--ink-2);text-align:center;white-space:nowrap;line-height:1}
-  .crew-pill output small{display:inline;font-size:.68rem;font-weight:500;color:var(--faint);line-height:1;margin-left:4px}
+  .crew-pill output small{display:inline;font-size:.76rem;font-weight:500;color:var(--faint);line-height:1;margin-left:4px}
   .crew-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-  .crew-chips button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600;cursor:pointer;min-height:44px;min-width:44px}
+  .crew-chips button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;padding:5px 12px;font-size:.85rem;font-weight:600;cursor:pointer;min-height:44px;min-width:44px}
   .crew-chips button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 
   /* Dates — compact one-line rows, visible picker pill, per-date stepper */
-  .date-row{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px 8px;margin-bottom:8px;flex-wrap:wrap}
+  .date-row{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:8px;flex-wrap:wrap}
   .date-row label{font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap}
-  .date-pick{position:relative;display:flex;align-items:center;gap:8px;flex:1;min-width:170px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px 3px 10px;min-height:44px;cursor:pointer}
+  .date-pick{position:relative;display:flex;align-items:center;gap:8px;flex:1;min-width:170px;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:3px 12px 3px 10px;min-height:44px;cursor:pointer}
   .date-pick svg{flex:none;width:18px;height:18px;color:var(--gold)}
   .date-pick input{flex:1;border:none !important;background:transparent !important;box-shadow:none !important;padding:4px 0;font-size:16px;font-weight:600;color:var(--ink-2);min-height:30px;min-width:0}
   .date-pick .date-hint{position:absolute;left:38px;right:30px;top:50%;transform:translateY(-50%);font-weight:600;font-size:.92rem;color:var(--ink-2);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -144,7 +151,7 @@
   .date-pick:not(.has-date) input{opacity:0}
   .date-pick .chev{flex:none;color:var(--faint);font-weight:600}
   #dateList:not(.multi) .date-crew{display:none}
-  .date-crew{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
+  .date-crew{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px;flex:none}
   .date-crew button{width:44px;height:44px;border:none;background:transparent;color:var(--ink-2);border-radius:50%;font-size:1rem;font-weight:600;line-height:1;cursor:pointer}
   .date-crew output{font-weight:600;font-size:.85rem;color:var(--ink-2);min-width:52px;text-align:center}
   .date-crew output small{font-weight:500;color:var(--faint)}
@@ -154,7 +161,7 @@
   .date-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:4px}
   .text-btn{background:none;border:none;padding:8px 2px;color:var(--gold);font-weight:600;font-size:.92rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
   .text-btn:hover{color:var(--ink-2)}
-  .run-picker{display:none;margin-top:10px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+  .run-picker{display:none;margin-top:10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
   .run-picker.open{display:block}
   .run-picker .run-grid{display:grid;grid-template-columns:1fr;gap:10px}
   .run-picker label{font-size:.86rem;font-weight:600;color:var(--ink)}
@@ -171,7 +178,7 @@
   input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink-2);padding:8px 12px;font-size:16px;width:100%;min-height:44px}
   input::placeholder,textarea::placeholder{color:#6f6a5e}
   input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(176,141,58,.2)}
-  textarea{min-height:54px;resize:vertical}
+  textarea{min-height:96px;resize:vertical}
 
   /* Venue suggestions (OpenStreetMap, no key) */
   .venue-field{position:relative}
@@ -181,17 +188,17 @@
   .venue-suggest button:hover{background:var(--soft)}
 
   /* WhatsApp panel */
-  .wa-panel{background:var(--ink);color:#fff;border-radius:24px;padding:22px;margin-top:18px}
+  .wa-panel{background:var(--ink);color:#fff;border-radius:14px;padding:22px;margin-top:18px}
   .wa-panel h3{font-family:var(--font-display);font-size:1.3rem;margin:0 0 6px;font-weight:600;color:#fff}
   .wa-panel p{margin:0 0 16px;font-size:1rem;color:#e8e2d4}
   .wa-panel a.big{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;padding:13px 4px;border-top:1px solid rgba(255,255,255,.25);min-height:48px}
-  .wa-panel a.big small{display:block;font-size:.68rem;letter-spacing:.14em;font-weight:600;text-transform:uppercase;color:#cfc7b4}
+  .wa-panel a.big small{display:block;font-size:.86rem;font-weight:500;color:#cfcfc8}
   .wa-panel a.big.email{font-size:.98rem;overflow-wrap:anywhere}
 
   /* Moonshine collab lockup */
-  .partner{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 16px;margin-top:18px;box-shadow:var(--shadow-sm)}
+  .partner{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 16px;margin-top:18px;box-shadow:var(--shadow-sm)}
   .collab{border-bottom:1px solid var(--line);padding-bottom:16px}
-  .collab-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .collab-label{font-size:.9rem;color:var(--muted);font-weight:600}
   .collab-logos{display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:nowrap}
   .collab-dorado{display:flex;align-items:center;gap:10px}
   .collab-dorado img:first-child{height:44px;width:auto}
@@ -211,7 +218,7 @@
   .foot-brand img{height:56px;width:auto}
   .foot-brand p{margin:5px 0 0;color:var(--faint);font-size:.88rem}
   .foot-legal{margin-top:20px;font-size:.78rem;color:var(--faint);line-height:1.9}
-  .foot-base{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;color:var(--faint);font-size:.84rem}
+  .foot-base{align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;color:var(--faint);font-size:.84rem}
   .foot-base a{color:var(--ink-2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
   /* Sticky bar — WhatsApp + Book crew */
@@ -220,18 +227,18 @@
   @media (min-width:700px){.callbar{max-width:680px;margin:0 auto;border-radius:16px 16px 0 0}}
 
   /* Services — what we crew */
-  #services{padding:8px 0 32px}
+  #services{padding:48px 0 0}
   .svc-tagline{font-family:var(--font-display);font-size:1.25rem;line-height:1.45;color:var(--ink-2);text-align:center;margin:0 auto}
   .svc-sub{color:var(--muted);text-align:center;margin:8px auto 20px;max-width:34ch}
-  .svc{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;margin-bottom:14px;box-shadow:var(--shadow)}
+  .svc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-bottom:14px;box-shadow:var(--shadow)}
   .svc figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--soft)}
   .svc figure img{width:100%;height:100%;object-fit:cover}
   .svc-body{padding:18px}
-  .svc-num{font-size:.72rem;color:var(--gold);letter-spacing:.14em;font-weight:600}
+  .svc-num{font-size:.78rem;color:var(--gold);letter-spacing:.14em;font-weight:600}
   .svc h3{font-family:var(--font-display);font-size:1.3rem;font-weight:600;margin:4px 0 6px;color:var(--ink-2)}
   .svc p{margin:0;color:var(--muted);font-size:1rem}
   .svc p a{color:var(--ink-2);font-weight:600;text-underline-offset:3px}
-  .svc-more{border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;margin-top:4px}
+  .svc-more{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;margin-top:4px}
   .svc-more-row{padding:16px 18px;border-top:1px solid var(--line)}
   .svc-more-row:first-child{border-top:none}
   .svc-more-row h3{margin:0;font-family:var(--font-display);font-size:1.08rem;font-weight:600;color:var(--ink-2)}
@@ -243,6 +250,48 @@
   .form-privacy{margin:12px 0 0;font-size:.84rem;color:var(--muted);text-align:center}
   .form-privacy a{color:var(--ink-2);font-weight:600;text-underline-offset:3px}
   .foot-base a{display:inline-flex;align-items:center;min-height:44px}
+  #work{background:var(--soft);margin-top:48px;padding:44px 0}
+  .job{padding:20px 0;border-bottom:1px solid var(--line)}
+  .job:first-child{padding-top:8px}
+  .job time{font-size:.92rem;font-weight:600;color:var(--faint)}
+  .job h3{margin:2px 0 8px;font-family:var(--font-display);font-size:1.45rem;line-height:1.2;font-weight:600;color:var(--ink-2)}
+  .job h3 span{display:block;font-family:var(--font-body);font-size:.94rem;font-weight:500;color:var(--faint);margin-top:4px}
+  .job p{margin:0;color:var(--muted)}
+  #faq{padding:44px 0 12px}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;min-height:52px;font-weight:600;color:var(--ink-2)}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.4rem;line-height:1;font-weight:500}
+  details[open] summary::after{content:"−"}
+  details p{margin:0;padding:0 0 20px;color:var(--muted)}
+  details p a{color:var(--ink-2);font-weight:600;text-underline-offset:3px}
+  [hidden]{display:none !important}
+  .sent-box{border:2px solid var(--ink);border-radius:14px;padding:28px 24px;background:#fff}
+  .sent-box:focus{outline:none}
+  .sent-box h3{font-family:var(--font-display);font-size:1.5rem;font-weight:600;margin:0 0 8px;color:var(--ink-2)}
+  .sent-box p{margin:0 0 18px;color:var(--muted)}
+
+  /* Small finishing touches, all off for people who prefer less motion */
+  .shine{position:relative;display:block;width:fit-content}
+  .shine::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,#fffbe8 50%,transparent 60%) 130% 0/260% 100% no-repeat;-webkit-mask:url(/logo-wordmark.png) 0 0/100% 100% no-repeat;mask:url(/logo-wordmark.png) 0 0/100% 100% no-repeat}
+  .sent-tick{display:block;width:56px;height:56px;margin:0 0 14px}
+  .sent-tick circle{fill:var(--brand)}
+  .sent-tick path{fill:none;stroke:var(--ink-2);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40}
+  #crewCount{display:inline-block}
+  .field .bad{border-color:#9a1b1b}
+  @media (prefers-reduced-motion:no-preference){
+    .shine::after{animation:shine 1.3s .6s ease-in-out 1 both}
+    #crewCount.pop{animation:pop .24s cubic-bezier(.2,.8,.3,1)}
+    .shake{animation:shake .38s ease-out}
+    .sent-tick circle{transform-origin:center;animation:tick-in .35s cubic-bezier(.2,.8,.3,1) both}
+    .sent-tick path{animation:tick-draw .35s .25s ease-out both}
+    .btn:active{transform:scale(.98)}
+  }
+  @keyframes shine{0%{opacity:1;background-position:130% 0}99%{opacity:1}100%{opacity:0;background-position:-30% 0}}
+  @keyframes pop{from{transform:translateY(7px) scale(.8);opacity:.2}to{transform:none;opacity:1}}
+  @keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}88%{transform:translateX(1px)}}
+  @keyframes tick-in{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+  @keyframes tick-draw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
 
   /* Polish pass: robustness, no redesign */
   html,body{overflow-x:clip}
@@ -257,7 +306,7 @@
   <div class="wrap header-in">
     <a class="brand" href="/mobile/" aria-label="Dorado Crew home">
       <img src="/logo-mark.webp" width="22" height="36" alt="Dorado Crew" />
-      <span><img src="/logo-wordmark.png" width="214" height="30" alt="Dorado Crew" style="height:30px;width:auto;display:block" /><span class="brand-sub">STAGE · FESTIVAL · FILM · LONDON</span></span>
+      <span><span class="shine"><img src="/logo-wordmark.png" width="214" height="30" alt="Dorado Crew" style="height:30px;width:auto;display:block" /></span><span class="brand-sub">STAGE · FESTIVAL · FILM · LONDON</span></span>
     </a>
   </div>
 </header>
@@ -265,28 +314,32 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <span class="hero-kicker">London stage &amp; event crew</span>
-      <h1>Crew that shows up. <span class="gold">Every time.</span></h1>
-      <p class="hero-sub">Crew for London theatre, events and film. One contact from first call to get-out.</p>
-      <p class="hero-proof">Recent: Cyrano de Bergerac get-out, Noël Coward Theatre · Wimbledon Park event get-out</p>
+      <h1>Stage crew for London <span style="white-space:nowrap">get-ins</span> and <span style="white-space:nowrap">get-outs</span></h1>
+      <p class="hero-sub">We crew theatre, events and film, from 2 people to 20 or more. You deal with one person from the first message to the end of the job.</p>
       <div class="hero-ctas">
-        <a class="btn btn-ink" href="#book">Book crew</a>
+        <a class="btn btn-gold" href="#book">Book crew</a>
       </div>
       <figure class="hero-photo" style="margin:20px 0 0">
         <img src="/images/hero-750.webp" srcset="/images/hero-750.webp 750w, /images/hero.jpg 1600w" sizes="(max-width: 640px) 100vw, 640px" width="1600" height="900" fetchpriority="high" alt="Crew working under warm stage lights during a theatre build" />
       </figure>
-      <p class="trust-line"><span><strong>Insured £5m / £10m</strong></span><span>VAT registered</span><span>Same-day quote</span><span>2 to 20+ crew</span></p>
+      <p class="trust-line"><span>£5m public liability</span><span>£10m employers’ liability</span><span>VAT registered</span><span>Same-day quote</span></p>
     </div>
   </div>
 
   <section id="book">
     <div class="wrap">
-      <span class="sec-tag">Book crew</span>
-      <h2>Tell us about <span class="gold">the job</span></h2>
-      <p class="sec-intro">How many people, which dates, where. That’s it. We’ll come back with availability and a quote, usually the same day.</p>
+      <h2>Tell us about the job</h2>
+      <p class="sec-intro">Let us know how many people you need, when and where. We’ll come back with availability and a quote, usually the same day.</p>
 
+      <div class="sent-box" id="sentBox" tabindex="-1" role="status" hidden>
+        <svg class="sent-tick" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28"/><path d="M17 29l8 8 15-17"/></svg>
+        <h3>Enquiry sent</h3>
+        <p>We’ll come back with availability and a quote, usually the same day.</p>
+        <a class="btn btn-ink" href="/mobile/#book">Send another enquiry</a>
+      </div>
       <form class="book" id="bookForm" action="https://formsubmit.co/hello@doradocrew.com" method="POST">
         <input type="hidden" name="_subject" value="New crew enquiry — doradocrew.com (mobile)" />
+        <input type="hidden" name="_next" value="https://www.doradocrew.com/mobile/?sent=1" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
@@ -357,14 +410,14 @@
 
         <p id="formError" style="display:none;color:#9a1b1b;font-weight:600;font-size:.92rem;margin:14px 0 0" role="alert"></p>
         <div style="margin-top:22px">
-          <button class="btn btn-ink" type="submit" style="width:100%">Send booking enquiry</button>
+          <button class="btn btn-gold" type="submit" style="width:100%">Send booking enquiry</button>
         </div>
         <p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy.html">Privacy notice</a></p>
       </form>
 
       <aside class="wa-panel" aria-label="Contact Dorado Crew directly">
         <h3>Rather just talk?</h3>
-        <p>Most jobs start with a two-minute message. One person knows every booking personally.</p>
+        <p>Send a message with whatever you know so far. The same person looks after your booking all the way through.</p>
         <a class="big" href="https://wa.me/447908221647?text=Hi%20Dorado%20Crew%2C%20I%20need%20crew%20for%20a%20job%20in%20London.%20Can%20you%20help%3F" target="_blank" rel="noopener"><span><small>WhatsApp us</small><span style="display:inline-flex;align-items:center;gap:10px"><img src="/whatsapp-logo-white.svg" width="24" height="24" alt="" style="height:24px;width:auto" /> WhatsApp</span></span></a>
         <a class="big email" href="mailto:hello@doradocrew.com"><span><small>Email</small>hello@doradocrew.com</span></a>
       </aside>
@@ -381,7 +434,7 @@
         </div>
         <h3>Stage crew + film crew, one booking</h3>
         <p>Through our partnership with <a href="https://moonshinefilm.com/" target="_blank" rel="noopener"><strong>Moonshine Film</strong></a> in Millbank, Dorado can supply stage crew, film crew, or both together. Moonshine covers camera, drone, lighting and crew hire.</p>
-        <a class="btn btn-ink" href="#book">Ask about film crew</a>
+        <a class="btn btn-ink" href="#book" data-book-type="Film / studio &amp; set support">Ask about film crew</a>
       </div>
     </div>
   </section>
@@ -389,16 +442,12 @@
   <!-- SERVICES: what we crew -->
   <section id="services">
     <div class="wrap">
-      <p class="svc-tagline">Small team, done properly.</p>
-      <p class="svc-sub">A small number of jobs, done properly. No strangers on the night.</p>
-      <span class="sec-tag">What we crew</span>
-      <h2>Built for the <span class="gold">heavy days</span></h2>
-      <p class="sec-intro">Fit-ups, get-outs, builds and breaks. The unglamorous work that decides whether a production lands on time. That’s exactly where we’re strongest.</p>
+      <h2>What we crew</h2>
+      <p class="sec-intro">Mostly the heavy end of the job: get-ins, fit-ups, get-outs, builds and breaks.</p>
 
       <article class="svc">
         <figure><img src="/images/service-theatre.webp" width="700" height="524" alt="Stage crew rigging a lighting truss on a West End theatre stage, empty red seats behind them" loading="lazy" /></figure>
         <div class="svc-body">
-          <span class="svc-num">01 · THEATRE</span>
           <h3>Theatre</h3>
           <p>Get-in and get-out crews for West End and touring shows, including overnight get-outs.</p>
         </div>
@@ -407,7 +456,6 @@
       <article class="svc">
         <figure><img src="/images/service-festivals.webp" width="700" height="446" alt="Festival crew in hi-vis and helmets assembling lighting truss on an outdoor stage" loading="lazy" /></figure>
         <div class="svc-body">
-          <span class="svc-num">02 · FESTIVALS &amp; EVENTS</span>
           <h3>Festivals</h3>
           <p>Build, break and load crew for festivals and live events, first truck to final sweep.</p>
         </div>
@@ -416,7 +464,6 @@
       <article class="svc">
         <figure><img src="/images/service-studio.webp" width="700" height="526" alt="Crew setting up a large stage with rigging, flight cases and lighting during a production build" loading="lazy" /></figure>
         <div class="svc-body">
-          <span class="svc-num">03 · FILM &amp; STUDIO</span>
           <h3>Studio &amp; set</h3>
           <p>Set and studio support crew. Film crew too, through our <a href="https://moonshinefilm.com/" target="_blank" rel="noopener">Moonshine Film</a> partnership.</p>
         </div>
@@ -439,7 +486,63 @@
           <a href="#book" data-book-type="Heavy &amp; furniture">Book this →</a>
         </div>
       </div>
-      <p class="worked-with"><strong>Worked with:</strong> Noël Coward Theatre (Cyrano de Bergerac get-out) · CM Production Management · Moonshine Film</p>
+    </div>
+  </section>
+
+  <!-- RECENT WORK -->
+  <section id="work">
+    <div class="wrap">
+      <h2>Recent work</h2>
+      <div class="work-list">
+        <article class="job">
+          <time>Sep 2026</time>
+          <h3>Cyrano de Bergerac get-out<span>Noël Coward Theatre, West End</span></h3>
+          <p>Overnight get-out at the Noël Coward Theatre as the production closed. Our first theatre job.</p>
+        </article>
+        <article class="job">
+          <time>Nov 2026</time>
+          <h3>Wimbledon Park get-out<span>Event get-out, London</span></h3>
+          <p>Event get-out crew supplied for the production team.</p>
+        </article>
+        <article class="job">
+          <time>Ongoing</time>
+          <h3>Theatre get-ins, get-outs and fit-ups<span>London venues</span></h3>
+          <p>Stage crew for London theatre get-ins, get-outs and fit-ups, from single-night get-outs to multi-day builds, quoted and crewed end to end.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2>Before you book</h2>
+      <div class="faq">
+        <details>
+          <summary>How many crew can you supply?</summary>
+          <p>From a single pair of hands to a full build team of twenty or more. Tell us the job and we’ll match the team to it. A crew chief comes on every job of 5 or more.</p>
+        </details>
+        <details>
+          <summary>Can I book more than one date?</summary>
+          <p>Yes. In the booking form, tap “Add another date” for separate days, or “Add a run of dates” and pick a start and end, and every day in between is added in one go. Each date has its own crew number, so you can set e.g. 2 crew one day, 7 the next and 10 the next.</p>
+        </details>
+        <details>
+          <summary>How fast will I get a quote?</summary>
+          <p>Usually the same day. Send the venue, dates, call time and rough crew numbers and we’ll come back with availability and a per-job quote.</p>
+        </details>
+        <details>
+          <summary>Do you show your rates?</summary>
+          <p>We quote per job, usually the same day. Pricing depends on crew numbers, hours and nights. Tell us the job and you’ll get a clear number with nothing buried.</p>
+        </details>
+        <details>
+          <summary>Are you insured?</summary>
+          <p>Yes. £5 million public liability and £10 million employers’ liability cover. Paperwork available on request for venue and production files.</p>
+        </details>
+        <details>
+          <summary>Can you cover film work as well as stage?</summary>
+          <p>Yes. Through our partnership with <a href="https://moonshinefilm.com/" target="_blank" rel="noopener">Moonshine Film</a> (Millbank), we can supply film crew alongside stage crew. One booking, both covered.</p>
+        </details>
+      </div>
     </div>
   </section>
 </main>
@@ -454,15 +557,15 @@
       </div>
     </div>
     <div class="foot-legal">
-      DORADO CREW LIMITED<br />
-      COMPANY NO. 17212281<br />
-      REGISTERED IN ENGLAND AND WALES<br />
-      LONDON, UNITED KINGDOM<br />
-      INSURED: £5M PL · £10M EL<br />
-      VAT REGISTERED
+      Dorado Crew Limited<br />
+        Company no. 17212281<br />
+        Registered in England and Wales<br />
+        London, United Kingdom<br />
+        Insured: £5m public, £10m employers’<br />
+        VAT registered
     </div>
     <div class="foot-base">
-      <span>hello@doradocrew.com</span>
+      <a href="mailto:hello@doradocrew.com">hello@doradocrew.com</a>
       <a href="https://wa.me/447908221647?text=Hi%20Dorado%20Crew%2C%20I%20need%20crew%20for%20a%20job%20in%20London.%20Can%20you%20help%3F" target="_blank" rel="noopener">WhatsApp</a>
       <a href="/privacy.html">Privacy notice</a>
       <span>© 2026 Dorado Crew Limited</span>
@@ -472,8 +575,8 @@
 </footer>
 
 <div class="callbar" aria-label="Quick contact">
-  <a class="btn" href="https://wa.me/447908221647?text=Hi%20Dorado%20Crew%2C%20I%20need%20crew%20for%20a%20job%20in%20London.%20Can%20you%20help%3F" target="_blank" rel="noopener" style="flex:.8;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#fff"><img src="/whatsapp-logo-white.svg" width="20" height="20" alt="" style="height:20px;width:auto" /> WhatsApp</a>
-  <a class="btn btn-ink" href="#book" style="flex:1.4">Book crew</a>
+  <a class="btn" href="https://wa.me/447908221647?text=Hi%20Dorado%20Crew%2C%20I%20need%20crew%20for%20a%20job%20in%20London.%20Can%20you%20help%3F" target="_blank" rel="noopener" style="flex:.8;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0f7d4f;color:#fff"><img src="/whatsapp-logo-white.svg" width="20" height="20" alt="" style="height:20px;width:auto" /> WhatsApp</a>
+  <a class="btn btn-gold" href="#book" style="flex:1.4">Book crew</a>
 </div>
 
 </div>
@@ -495,7 +598,10 @@
   function renderCrew(){
     crewVal = Math.max(1, Math.min(60, crewVal));
     crewHidden.value = crewVal;
-    crewCountEl.textContent = crewVal;
+    if (crewCountEl.textContent !== String(crewVal)) {
+      crewCountEl.textContent = crewVal;
+      crewCountEl.classList.remove('pop'); void crewCountEl.offsetWidth; crewCountEl.classList.add('pop');
+    }
     document.querySelectorAll('.crew-chips button').forEach(function(b){ b.classList.toggle('active', parseInt(b.getAttribute('data-crew'),10)===crewVal); });
     // Step 1 sets the crew for EVERY date.
     document.querySelectorAll('#dateList .date-row').forEach(function(row){
@@ -704,6 +810,15 @@
   /* ---- Submit -> FormSubmit (mobile site): posts to hello@doradocrew.com ---- */
   var form = document.getElementById('bookForm');
 
+  /* ---- Back from FormSubmit: confirm the enquiry went ---- */
+  if (/[?&]sent=1/.test(location.search)) {
+    var sentBox = document.getElementById('sentBox');
+    sentBox.hidden = false;
+    document.getElementById('bookForm').hidden = true;
+    sentBox.scrollIntoView({ block:'center' });
+    sentBox.focus({ preventScroll:true });
+  }
+
   /* ---- "Book this" shortcuts: set the job type and jump to the form ---- */
   var typeSelect = document.getElementById('fType');
   document.querySelectorAll('[data-book-type]').forEach(function(link){
@@ -722,7 +837,13 @@
     var err = document.getElementById('formError');
     function showErr(msg, focusId){
       if (err) { err.textContent = msg; err.style.display = 'block'; }
-      if (focusId) document.getElementById(focusId).focus();
+      var bad = focusId && document.getElementById(focusId);
+      if (bad) {
+        bad.focus();
+        bad.classList.add('bad');
+        bad.addEventListener('input', function(){ bad.classList.remove('bad'); }, { once:true });
+      }
+      [err, bad].forEach(function(el){ if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } });
     }
     if (err) err.style.display = 'none';
     if (!val('fName') || !val('fEmail')) {
@@ -739,10 +860,18 @@
     }
     if (!val('fVenue')) {
       e.preventDefault();
-      showErr('Please add the venue or rough location. Where is the job?');
+      showErr('Please add the venue or rough location. Where is the job?', 'fVenue');
       return;
     }
     updateSummary();
+    var send = form.querySelector('button[type="submit"]');
+    send.textContent = 'Sending…';
+    setTimeout(function(){ send.disabled = true; }, 0);
+  });
+  /* Coming back with the browser's Back button: make the button usable again */
+  window.addEventListener('pageshow', function(){
+    var send = form.querySelector('button[type="submit"]');
+    send.disabled = false; send.textContent = 'Send booking enquiry';
   });
 })();
 </script>
