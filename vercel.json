@@ -46,6 +46,30 @@
       "destination": "/theatre-crew-london.html"
     },
     {
+      "source": "/brand-activation-crew-london",
+      "destination": "/brand-activation-crew-london.html"
+    },
+    {
+      "source": "/brand-activation-crew-london/",
+      "destination": "/brand-activation-crew-london.html"
+    },
+    {
+      "source": "/exhibition-crew-london",
+      "destination": "/exhibition-crew-london.html"
+    },
+    {
+      "source": "/exhibition-crew-london/",
+      "destination": "/exhibition-crew-london.html"
+    },
+    {
+      "source": "/festival-crew-london",
+      "destination": "/festival-crew-london.html"
+    },
+    {
+      "source": "/festival-crew-london/",
+      "destination": "/festival-crew-london.html"
+    },
+    {
       "source": "/mobile",
       "destination": "/mobile.html"
     },
