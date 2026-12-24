@@ -21,7 +21,31 @@
 <meta name="twitter:image" content="https://www.doradocrew.com/og-image.jpg">
 
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/booking.css">
+<link rel="stylesheet" href="/home.css">
+<style>
+  /* Page mapping only: event content built from homepage components in home.css */
+  h1 em{font-style:normal;color:inherit}
+  h2 em{font-style:normal;color:var(--gold)}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  .eyebrow::before{content:"";width:24px;height:1.5px;background:var(--gold-soft)}
+  section .wrap>p{color:var(--muted);max-width:62ch}
+  section .wrap>p a{color:var(--ink-2);font-weight:600;text-underline-offset:3px}
+  section .wrap>p strong{color:var(--ink-2)}
+  .sec-intro{color:var(--muted);font-size:1.02rem;max-width:58ch;margin:14px 0 0}
+  .svc-body{padding:24px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .why h4{font-family:var(--font-display);font-size:1.5rem;font-weight:600;margin:0 0 8px;color:var(--ink-2)}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:12px 0}
+  .faq-item:first-of-type{margin-top:36px}
+  .faq-item h3{margin:0;font-size:1.08rem;font-weight:600;color:var(--ink-2);display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:52px}.faq-item h3::after{content:"+";color:var(--gold);font-size:1.35rem;font-weight:500;line-height:1}
+  .faq-item p{margin:0;max-width:62ch;padding:0 0 6px;color:var(--muted)}
+  .header-book{margin-left:8px;padding:11px 18px;min-height:44px;font-size:.92rem}
+  @media (max-width:860px){ .header-book{margin:6px 0 2px} }
+  footer .foot-links{color:var(--muted)}
+  footer .foot-links a{color:var(--muted);text-decoration:none;font-weight:500}
+  footer .foot-links a:hover{color:var(--ink-2)}
+  section .wrap>ul{color:var(--muted);max-width:62ch;line-height:1.7}
+  .faq-item ul{color:var(--muted)}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,30 +57,91 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "https://www.doradocrew.com/#business", "name": "Dorado Crew", "legalName": "Dorado Crew Limited", "url": "https://www.doradocrew.com/", "telephone": "+44 7908 221 647", "email": "hello@doradocrew.com", "logo": "https://www.doradocrew.com/og-image.jpg", "image": "https://www.doradocrew.com/og-image.jpg", "description": "Stage, theatre and event crew in London for fit-ups, get-ins, get-outs, festivals, brand activations, exhibitions and studio builds.", "address": {"@type": "PostalAddress", "addressLocality": "London", "addressRegion": "London", "addressCountry": "GB"}, "geo": {"@type": "GeoCoordinates", "latitude": 51.5074, "longitude": -0.1278}, "areaServed": [{"@type": "City", "name": "London"}, {"@type": "AdministrativeArea", "name": "South East England"}], "sameAs": ["https://share.google/Y6YEUGwV5YSkTP3El"]}, {"@type": "Service", "@id": "https://www.doradocrew.com/event-crew-cost-london/#service", "name": "Affordable event crew in London", "serviceType": "Event crew, small job crew, short notice crew and overnight get-out crew in London", "provider": {"@id": "https://www.doradocrew.com/#business"}, "areaServed": {"@type": "City", "name": "London"}, "url": "https://www.doradocrew.com/event-crew-cost-london/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.doradocrew.com/"}, {"@type": "ListItem", "position": 2, "name": "Event Crew Cost in London", "item": "https://www.doradocrew.com/event-crew-cost-london/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does event crew cost in London?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on crew numbers, hours, nights, venue access and how much notice you give. Send the date, venue, call time and rough numbers and Dorado Crew will quote per job, usually the same day, with nothing buried."}}, {"@type": "Question", "name": "Can I book a small crew for a small job?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dorado Crew supplies 2 to 20+ crew and is happy to start with one small job so you can see how the team works before a bigger call."}}, {"@type": "Question", "name": "Do you do short notice and overnight get-outs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Short notice cover, early calls and overnight get-outs are a regular part of the work in London. The earlier you send the details, the faster availability can be confirmed."}}, {"@type": "Question", "name": "What makes a crew quote cheaper or more expensive?", "acceptedAnswer": {"@type": "Answer", "text": "Fewer crew, shorter calls, daytime hours, clear access and more notice keep a quote lean. Overnight work, very short notice, long travel and specialist roles push it up."}}, {"@type": "Question", "name": "Is a crew chief included?", "acceptedAnswer": {"@type": "Answer", "text": "A crew chief comes on every job of 5 or more crew, so one person runs the call and liaises with your production team."}}, {"@type": "Question", "name": "Can you add film crew as well?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, through Moonshine Film in Millbank. Film crew, camera, drone and lighting are quoted separately depending on the job and kit."}}]}]}</script>
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#17130c"><img src="/logo-mark.webp" alt="" width="44" height="72" decoding="async"><span><img src="/logo-wordmark.png" alt="Dorado Crew" style="height:26px" width="243" height="34" decoding="async"><br><small style="letter-spacing:.14em;font-weight:700">STAGE · FESTIVAL · FILM, LONDON</small></span></a><nav><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="#faq">FAQ</a><a class="cta" href="#book">Book crew</a></nav></div></header>
-<main>
-<div class="hero"><p class="eyebrow">Event crew cost · London</p><h1>Event Crew Cost in London</h1><p class="lead">Looking for affordable event crew in London, a small crew for a small job, short notice cover or an overnight get-out team? Dorado Crew quotes per job, usually the same day, so you only pay for the crew, hours and nights you actually need.</p><p class="trust">Insured £5m / £10m · VAT registered · Same-day quote · 2 to 20+ crew</p><div class="buttons"><a class="btn" href="#book">Book crew</a><a class="btn alt" href="https://wa.me/447908221647" aria-label="Message Dorado Crew on WhatsApp"><img src="/whatsapp-logo-white.svg" alt="" width="24" height="24" decoding="async">WhatsApp</a></div></div>
-<img class="heroimg" src="/og-image.jpg" alt="Dorado Crew" loading="lazy" width="1200" height="630" decoding="async">
+<header class="site" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="/" aria-label="Dorado Crew home">
+      <img src="/logo-mark.webp" width="22" height="36" class="brand-mark" alt="Dorado Crew" style="height:36px;width:auto" decoding="async">
+      <span><span class="shine"><img src="/logo-wordmark.png" width="243" height="34" class="brand-wordmark" alt="Dorado Crew" style="height:34px;width:auto;display:block" decoding="async"></span><span class="brand-sub">STAGE · FESTIVAL · FILM, LONDON</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="#faq">FAQ</a><a class="btn btn-gold header-book" href="#book">Book crew</a></nav>
+  </div>
+</header>
+<main id="top">
+<div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-kicker">Event crew cost · London</p>
+          <h1>Event Crew Cost in London</h1>
+          <p class="hero-sub">Looking for affordable event crew in London, a small crew for a small job, short notice cover or an overnight get-out team? Dorado Crew quotes per job, usually the same day, so you only pay for the crew, hours and nights you actually need.</p>
+          <div class="hero-ctas"><a class="btn btn-gold" href="#book">Book crew</a><a class="btn btn-wa" href="https://wa.me/447908221647" aria-label="Message Dorado Crew on WhatsApp"><img src="/whatsapp-logo-white.svg" alt="" width="24" height="24" decoding="async">WhatsApp</a></div>
+        </div>
+        <figure class="hero-photo" style="margin:0">
+          <img src="/images/hero.jpg" srcset="/images/hero-750.webp 750w, /images/hero.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="900" alt="Dorado Crew" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="trust" aria-label="Key facts">
+    <div class="wrap">
+      <p>Insured £5m / £10m · VAT registered · Same-day quote · 2 to 20+ crew</p>
+    </div>
+  </div>
+<section>
+  <div class="wrap">
+  <div class="wrap">
 <h2>What drives the cost</h2>
 <p>Four things move a crew quote most: how many crew, how long the call is, whether the work runs overnight, and how much notice you give. Venue access, travel, parking, specialist roles and kit can also change the number. Clear details up front mean a clear quote with nothing buried.</p>
+  </div>
+  </div>
+</section>
+<section class="work">
+  <div class="wrap">
+  <div class="wrap">
 <h2>Small jobs welcome</h2>
 <p>Not every job needs twenty people. Dorado Crew supplies 2 to 20+ crew for get-ins, fit-ups, get-outs, load ins, load outs, exhibition builds, brand activations, festivals and theatre calls. Start with one small job, see how the team works, then scale up when the production does.</p>
+  </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+  <div class="wrap">
 <h2>Short notice and overnight crew</h2>
 <p>Short notice cover, early calls and overnight get-outs are a regular part of event work in London. Send the venue, date, call time and rough crew numbers and availability can be confirmed quickly. A crew chief comes on every job of 5 or more.</p>
+  </div>
+  </div>
+</section>
+<section class="work">
+  <div class="wrap">
+  <div class="wrap">
 <h2>How to keep the quote lean</h2>
 <ul><li>Book the crew numbers the job needs, not a buffer you will not use.</li><li>Give clear access, loading and parking details so no paid hours are wasted.</li><li>More notice usually means a wider crew pool to choose from.</li><li>Combine the get-in and get-out in one booking where dates are known.</li></ul>
+  </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+  <div class="wrap">
 <h2>Film crew, quoted separately</h2>
 <p>Through Moonshine Film in Millbank, film crew, camera, drone and lighting can be added to a stage or event crew booking. That side is quoted separately depending on the job and kit.</p>
-<h2>Questions</h2>
-<h3>How much does event crew cost in London?</h3><p>It depends on crew numbers, hours, nights, venue access and how much notice you give. Send the date, venue, call time and rough numbers and Dorado Crew will quote per job, usually the same day, with nothing buried.</p><h3>Can I book a small crew for a small job?</h3><p>Yes. Dorado Crew supplies 2 to 20+ crew and is happy to start with one small job so you can see how the team works before a bigger call.</p><h3>Do you do short notice and overnight get-outs?</h3><p>Yes. Short notice cover, early calls and overnight get-outs are a regular part of the work in London. The earlier you send the details, the faster availability can be confirmed.</p><h3>What makes a crew quote cheaper or more expensive?</h3><p>Fewer crew, shorter calls, daytime hours, clear access and more notice keep a quote lean. Overnight work, very short notice, long travel and specialist roles push it up.</p><h3>Is a crew chief included?</h3><p>A crew chief comes on every job of 5 or more crew, so one person runs the call and liaises with your production team.</p><h3>Can you add film crew as well?</h3><p>Yes, through Moonshine Film in Millbank. Film crew, camera, drone and lighting are quoted separately depending on the job and kit.</p>
-<p><a href="#book">Book crew</a> · <a href="/event-crew-london/">Event crew in London</a> · <a href="/stage-crew-london/">Stage crew</a> · <a href="/theatre-crew-london/">Theatre crew</a></p>
-<section id="book" class="book-section"><div class="book-head"><h2>Book event crew in London</h2><p>Tell us the venue, dates and crew numbers and we will come back with availability and a quote, usually the same day.</p></div><div class="book-grid"><div><div class="sent-box" id="sentBox" tabindex="-1" role="status" hidden>
+  </div>
+  </div>
+</section>
+<section class="work">
+  <div class="wrap">
+  <div class="wrap">
+<h2>Questions</h2><div class="faq-item"><h3>How much does event crew cost in London?</h3><p>It depends on crew numbers, hours, nights, venue access and how much notice you give. Send the date, venue, call time and rough numbers and Dorado Crew will quote per job, usually the same day, with nothing buried.</p></div><div class="faq-item"><h3>Can I book a small crew for a small job?</h3><p>Yes. Dorado Crew supplies 2 to 20+ crew and is happy to start with one small job so you can see how the team works before a bigger call.</p></div><div class="faq-item"><h3>Do you do short notice and overnight get-outs?</h3><p>Yes. Short notice cover, early calls and overnight get-outs are a regular part of the work in London. The earlier you send the details, the faster availability can be confirmed.</p></div><div class="faq-item"><h3>What makes a crew quote cheaper or more expensive?</h3><p>Fewer crew, shorter calls, daytime hours, clear access and more notice keep a quote lean. Overnight work, very short notice, long travel and specialist roles push it up.</p></div><div class="faq-item"><h3>Is a crew chief included?</h3><p>A crew chief comes on every job of 5 or more crew, so one person runs the call and liaises with your production team.</p></div><div class="faq-item"><h3>Can you add film crew as well?</h3><p>Yes, through Moonshine Film in Millbank. Film crew, camera, drone and lighting are quoted separately depending on the job and kit.</p></div><p><a href="#book">Book crew</a> · <a href="/event-crew-london/">Event crew in London</a> · <a href="/stage-crew-london/">Stage crew</a> · <a href="/theatre-crew-london/">Theatre crew</a></p>
+  </div>
+  </div>
+</section>
+<section id="book"><div class="wrap"><div class="sec-head"><h2>Book event crew in London</h2><p>Tell us the venue, dates and crew numbers and we will come back with availability and a quote, usually the same day.</p></div><div class="book-grid"><div><div class="sent-box" id="sentBox" tabindex="-1" role="status" hidden>
 <svg class="sent-tick" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28"/><path d="M17 29l8 8 15-17"/></svg>
 <h3>Enquiry sent</h3>
 <p>We’ll come back with availability and a quote, usually the same day.</p>
-<a class="btn" href="/event-crew-cost-london/#book">Send another enquiry</a>
+<a class="btn btn-ink" href="/event-crew-cost-london/#book">Send another enquiry</a>
 </div>
-<form class="book-form" id="bookForm" action="https://formsubmit.co/hello@doradocrew.com" method="POST">
+<form class="book" id="bookForm" action="https://formsubmit.co/hello@doradocrew.com" method="POST">
 <input type="hidden" name="_subject" value="New crew enquiry , doradocrew.com (Event crew cost guide)" />
 <input type="hidden" name="_next" value="https://www.doradocrew.com/event-crew-cost-london/?sent=1#book" />
 <input type="hidden" name="_captcha" value="false" />
@@ -73,7 +158,7 @@
 <button type="button" id="crewPlus" aria-label="One more crew member">+</button>
 </div>
 <input type="hidden" id="fCrew" name="crew_count" value="4" />
-<div class="crew-chips" role="group" aria-label="Quick crew sizes">
+<div class="crew-chips" role="group" aria-label="Quick crew sizes" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
 <button type="button" data-crew="2">2</button><button type="button" data-crew="4">4</button><button type="button" data-crew="6">6</button><button type="button" data-crew="8">8</button><button type="button" data-crew="12">12</button><button type="button" data-crew="20">20</button>
 </div>
 </div>
@@ -109,7 +194,7 @@
 </div>
 </div>
 <p id="formError" style="display:none;color:#9a1b1b;font-weight:600;font-size:.92rem;margin:14px 0 0" role="alert"></p>
-<div style="margin-top:22px"><button class="btn" type="submit" style="width:100%">Send booking enquiry</button></div>
+<div style="margin-top:22px"><button class="btn btn-gold" type="submit" style="width:100%">Send booking enquiry</button></div>
 <p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy/">Privacy notice</a></p>
 </form></div><aside class="contact" aria-label="Contact Dorado Crew directly">
 <h3>Rather just talk?</h3>
@@ -117,8 +202,46 @@
 <a class="big" href="https://wa.me/447908221647?text=Hi%20Dorado%20Crew%2C%20I%20need%20crew%20for%20a%20job%20in%20London.%20Can%20you%20help%3F" target="_blank" rel="noopener"><small>WhatsApp us</small><span style="display:inline-flex;align-items:center;gap:10px"><img src="/whatsapp-logo-white.svg" alt="" style="height:24px;width:auto" width="24" height="24" decoding="async"> WhatsApp</span></a>
 <a class="big" href="mailto:hello@doradocrew.com"><small>Email</small>hello@doradocrew.com</a>
 <ul><li>Same-day quote</li><li>£5m public liability · £10m employers’ liability</li><li>London &amp; the South East</li><li>Crew chief on every job of 5 or more</li></ul>
-</aside></div></section>
-</main><footer><div class="wrap"><div><strong>Dorado Crew</strong><br>Stage, theatre and event crew in London.<br>Dorado Crew Limited · Company no. 17212281<br>REGISTERED IN ENGLAND AND WALES</div><div><a href="/">Home</a> · <a href="/event-crew-london/">Event crew in London</a> · <a href="/stage-crew-london/">Stage crew in London</a> · <a href="/theatre-crew-london/">Theatre crew in London</a> · <a href="/brand-activation-crew-london/">Brand activation crew in London</a> · <a href="/exhibition-crew-london/">Exhibition crew in London</a> · <a href="/festival-crew-london/">Festival crew in London</a></div><div><a href="mailto:hello@doradocrew.com">hello@doradocrew.com</a> · <a href="https://share.google/Y6YEUGwV5YSkTP3El">Instagram</a> · <a href="/privacy.html">Privacy notice</a></div></div><nav aria-label="Crew services" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:18px 16px;font-size:14px"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="/brand-activation-crew-london/">Brand activation crew</a><a href="/exhibition-crew-london/">Exhibition crew</a><a href="/festival-crew-london/">Festival crew</a><a href="/event-crew-cost-london/">Event crew cost guide</a><a href="/privacy/">Privacy</a></nav></footer>
+</aside></div></div></section>
+</main><footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/logo-mark.webp" width="34" height="56" loading="lazy" alt="Dorado Crew" decoding="async">
+        <div>
+          <img src="/logo-wordmark.png" width="229" height="32" alt="Dorado Crew" style="height:32px;width:auto;display:block" decoding="async">
+          <p><strong>Dorado Crew</strong><br>Stage, theatre and event crew in London.<br>Dorado Crew Limited · Company no. 17212281<br>REGISTERED IN ENGLAND AND WALES</p>
+        </div>
+      </div>
+      <div class="foot-links"><a href="/">Home</a> · <a href="/event-crew-london/">Event crew in London</a> · <a href="/stage-crew-london/">Stage crew in London</a> · <a href="/theatre-crew-london/">Theatre crew in London</a> · <a href="/brand-activation-crew-london/">Brand activation crew in London</a> · <a href="/exhibition-crew-london/">Exhibition crew in London</a> · <a href="/festival-crew-london/">Festival crew in London</a></div>
+      <div class="foot-legal"><a href="mailto:hello@doradocrew.com">hello@doradocrew.com</a> · <a href="https://share.google/Y6YEUGwV5YSkTP3El">Instagram</a> · <a href="/privacy.html">Privacy notice</a></div>
+    </div>
+  </div>
+<nav aria-label="Crew services" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:18px 16px;font-size:14px"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="/brand-activation-crew-london/">Brand activation crew</a><a href="/exhibition-crew-london/">Exhibition crew</a><a href="/festival-crew-london/">Festival crew</a><a href="/event-crew-cost-london/">Event crew cost guide</a><a href="/privacy/">Privacy</a></nav></footer>
+<div class="callbar" aria-label="Quick contact">
+  <a class="btn btn-white" href="https://wa.me/447908221647" target="_blank" rel="noopener" style="flex:.8;display:inline-flex;align-items:center;justify-content:center;gap:8px"><img src="/whatsapp-logo.svg" alt="" style="height:20px;width:auto" width="24" height="24" decoding="async"> WhatsApp</a>
+  <a class="btn btn-gold" href="#book" style="flex:1.4">Book crew</a>
+</div>
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  function closeMenu(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='Menu'; }
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+  });
+  nav.addEventListener('click', function(e){ if (e.target.tagName === 'A') closeMenu(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); btn.focus(); }
+  });
+})();
+</script>
 <script src="/booking.js" defer></script>
 </body>
 </html>
