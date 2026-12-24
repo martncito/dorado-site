@@ -44,59 +44,7 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
-<style>
-  :root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--soft:#f4f4f1;--soft-2:#e6e6e1;--ink:#1c1a17;--ink-2:#111110;--muted:#45443f;--faint:#5c5b55;--gold:#7a5f1e;--gold-soft:#b08d3a;--line:#dcdcd6;--radius:12px;--brand:#f1b024;--brand-dark:#dd9d12;--shadow-sm:0 4px 16px rgba(28,26,23,.06);--font-display:"Jost","Inter",sans-serif;--font-body:"Inter",system-ui,-apple-system,sans-serif}
-  *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
-  img{max-width:100%}a{color:var(--gold);font-weight:600;text-underline-offset:3px}
-  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-  #nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 22px}
-  .brand{display:flex;align-items:center;gap:10px}.brand img:first-child{height:44px;width:auto}.brand img:last-child{height:26px;width:auto}
-  .nav-links{display:flex;gap:20px;align-items:center;font-weight:600;font-size:.95rem;white-space:nowrap}
-  .nav-links a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-  .nav-links a:hover{color:var(--gold)}
-  .nav-cta{background:var(--brand);color:var(--ink-2)!important;padding:11px 20px;border-radius:8px;font-weight:700}
-  .menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:8px;min-width:44px;min-height:44px;font-size:1.1rem;cursor:pointer}
-  .hero{background:var(--soft);border-bottom:1px solid var(--line);position:relative}
-  .hero-bg{display:none}
-  .hero-inner{max-width:1180px;margin:auto;padding:52px 22px 56px}
-  .hero-logo{display:flex;align-items:center;gap:12px}.hero-logo img:first-child{height:56px;width:auto}.hero-logo img:last-child{height:32px;width:auto}
-  .hero-tag{letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;font-size:.8rem;margin-top:18px}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-right:8px}
-  h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.5rem,5.2vw,4.1rem);line-height:1.04;letter-spacing:-.015em;margin:12px 0 18px;color:var(--ink-2)}
-  h1 em,.sec-title em{font-style:normal;color:var(--gold)}
-  .lede{font-size:1.15rem;color:var(--muted);max-width:62ch}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:8px;min-height:50px;border:1px solid transparent}
-  .btn-primary{background:var(--brand);color:var(--ink-2)}.btn-primary:hover{background:var(--brand-dark)}
-  .btn-ghost{background:#fff;color:var(--ink-2);border-color:var(--line)}
-  .wrap{max-width:1180px;margin:auto;padding:0 22px}
-  .sec-pad{padding:52px 0}
-  .sec-pad.why{background:var(--soft)}
-  .eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;font-size:.8rem;margin:26px 0 8px}
-  .sec-title{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;margin:0 0 14px;color:var(--ink-2)}
-  h2{font-family:var(--font-display);color:var(--ink-2)}h3{font-family:var(--font-display);font-weight:600;font-size:1.2rem;margin:0 0 8px;color:var(--ink-2)}
-  p{color:var(--muted)} .sec-intro{max-width:68ch}
-  .svc-grid,.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:22px}
-  .svc,.why-pt{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
-  .svc p,.why-pt p{margin:0}
-  .ic{color:var(--gold);font-size:1.1rem;margin-bottom:10px}
-  .why-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
-  .n{font-family:var(--font-display);color:var(--gold);font-weight:600}
-  .faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:12px 0}
-  details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:12px 0}
-  summary{font-weight:700;cursor:pointer;color:var(--ink-2)}
-  .cta-band{background:var(--ink-2);color:#fff}
-  .cta-band h2,.cta-band .sec-title{color:#fff}.cta-band p{color:#e8e6e1}
-  footer{background:var(--soft);border-top:1px solid var(--line);padding:40px 0 32px;color:var(--muted);font-size:.92rem}
-  .foot-top{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
-  .foot-brand{display:flex;align-items:center;gap:10px}.foot-brand img:first-child{height:40px;width:auto}.foot-brand img:last-child{height:24px;width:auto}
-  .foot-cols{display:flex;flex-wrap:wrap;gap:20px 44px}
-  .fcol{display:flex;flex-direction:column;gap:8px}
-  footer a{color:var(--ink);text-decoration:none}
-  .foot-bottom{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-  @media(max-width:860px){.nav-links{display:none;position:absolute;top:100%;right:12px;background:#fff;border:1px solid var(--line);border-radius:12px;flex-direction:column;align-items:stretch;padding:12px 18px;box-shadow:var(--shadow-sm)}.menu-toggle{display:block}.hero-inner{padding:38px 16px 42px}.wrap{padding:0 16px}.sec-pad{padding:40px 0}}
-</style>
+<link rel="stylesheet" href="/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -107,35 +55,10 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 </head>
 <body>
-
-<nav id="nav">
-  <a href="https://www.doradocrew.com/" class="brand" aria-label="Dorado Crew">
-    <img src="/logo-mark.webp" alt="" width="44" height="72" decoding="async"><img src="/logo-wordmark.png" alt="Dorado Crew" width="243" height="34" decoding="async">
-  </a>
-  <div class="nav-links">
-    <a href="https://www.doradocrew.com/#about">About</a>
-    <a href="https://www.doradocrew.com/#services">Services</a><a href="/stage-crew-london/">Stage Crew</a><a href="/theatre-crew-london/">Theatre Crew</a>
-    <a href="https://www.doradocrew.com/#why">Why Dorado</a>
-    <a href="https://www.doradocrew.com/#book" class="nav-cta">Book Crew</a>
-  </div>
-  <button class="menu-toggle" onclick="document.querySelector('.nav-links').style.display='flex'">☰</button>
-</nav>
-
-<header class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-inner">
-    <div class="hero-logo"><img src="/logo-mark.webp" alt="" width="44" height="72" decoding="async"><img src="/logo-wordmark.png" alt="Dorado Crew" width="243" height="34" decoding="async"></div>
-    <div class="hero-tag"><span class="dot"></span> Event Crew · London</div>
-    <h1>Event Crew in <em>London</em></h1>
-    <p class="lede">Dorado Crew supplies event crew in London for festivals, exhibitions, brand activations, corporate events and live productions. Whether you need a small team for a single evening or a large crew for a multi-day build, we provide reliable, hard-working people at short notice , and we usually reply with availability and a quote the same day.</p>
-    <div class="hero-actions">
-      <a href="https://www.doradocrew.com/#book" class="btn btn-primary">Book Crew</a>
-      <a href="https://www.doradocrew.com/" class="btn btn-ghost">Back to Homepage</a>
-    </div>
-  </div>
-</header>
-
+<header><div class="bar"><a class="logo" href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#17130c"><img src="/logo-mark.webp" alt="" width="44" height="72" decoding="async"><span><img src="/logo-wordmark.png" alt="Dorado Crew" style="height:26px" width="243" height="34" decoding="async"><br><small style="letter-spacing:.14em;font-weight:700">STAGE · FESTIVAL · FILM, LONDON</small></span></a><nav><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="#faq">FAQ</a><a class="cta" href="/#book">Book crew</a></nav></div></header>
 <main>
+<div class="hero"><p class="eyebrow">Event crew · London</p><h1>Event Crew in <em>London</em></h1><p class="lead">Dorado Crew supplies event crew in London for festivals, exhibitions, brand activations, corporate events and live productions. Whether you need a small team for a single evening or a large crew for a multi-day build, we provide reliable, hard-working people at short notice , and we usually reply with availability and a quote the same day.</p><p class="trust">Insured £5m / £10m · VAT registered · Same-day quote · 2 to 20+ crew</p><div class="buttons"><a class="btn" href="/#book">Book crew</a><a class="btn alt" href="https://wa.me/447908221647" aria-label="Message Dorado Crew on WhatsApp"><img src="/whatsapp-logo-white.svg" alt="" width="24" height="24" decoding="async">WhatsApp</a></div></div>
+<img class="heroimg" src="/og-image.jpg" alt="Dorado Crew" loading="lazy" width="1200" height="630" decoding="async">
 <section class="sec-pad">
   <div class="wrap page">
     <p>Our crew are based in and around the capital, so they know London venues, loading bays, access routes and early call times. That local knowledge keeps load-ins moving, avoids delays at the door and helps your schedule stay on track, from the first call to the final load-out.</p>
@@ -211,54 +134,8 @@
     <p><a href="https://www.doradocrew.com/">Back to the Dorado Crew homepage</a> or <a href="https://www.doradocrew.com/#book">book crew using the homepage booking form</a>.</p>
   </div>
 </section>
+<div class="book"><h2>Need event crew in <em>London?</em></h2><p>Tell us about the job and we will come back with availability and a quote , usually same day.</p><div class="buttons"><a class="btn" href="/#book">Book crew</a><a class="btn alt" href="https://wa.me/447908221647" aria-label="Message Dorado Crew on WhatsApp"><img src="/whatsapp-logo-white.svg" alt="" width="24" height="24" decoding="async">WhatsApp</a></div></div>
 </main>
-
-<section class="cta-band sec-pad">
-  <div class="wrap">
-    <h2 class="sec-title">Need event crew in <em>London?</em></h2>
-    <p>Tell us about the job and we will come back with availability and a quote , usually same day.</p>
-    <div class="hero-actions">
-      <a href="https://www.doradocrew.com/#book" class="btn btn-primary">Book Crew</a>
-      <a href="https://www.doradocrew.com/" class="btn btn-ghost">Visit Homepage</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a href="https://www.doradocrew.com/" class="brand" aria-label="Dorado Crew">
-          <img src="/logo-mark.webp" alt="" width="44" height="72" decoding="async"><img src="/logo-wordmark.png" alt="Dorado Crew" width="243" height="34" decoding="async">
-        </a>
-        <p>Stage and event crew. Festivals, brand activations, theatre &amp; studio. London &amp; the South East.</p>
-      </div>
-      <div class="foot-cols">
-        <div class="fcol">
-          <h5>Services</h5>
-          <a href="https://www.doradocrew.com/#services">Festivals</a>
-          <a href="https://www.doradocrew.com/#services">Brand Activations</a>
-          <a href="https://www.doradocrew.com/#services">Theatre</a>
-          <a href="https://www.doradocrew.com/#services">Studio Support</a>
-        </div>
-        <div class="fcol">
-          <h5>Contact</h5>
-          <a href="mailto:hello@doradocrew.com">hello@doradocrew.com</a>
-          <p>London &amp; South East</p>
-          <a href="https://www.doradocrew.com/#book">Book Crew</a>
-        </div>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <div>© 2026 Dorado Crew Limited · Company No. 17212281</div>
-      <div>Company insured · Public &amp; Employers Liability</div>
-    </div>
-  </div>
-<p style="text-align:center;padding:0 20px 24px"><a href="/">Home</a> · <a href="/event-crew-london/">Event crew in London</a> · <a href="/stage-crew-london/">Stage crew in London</a> · <a href="/theatre-crew-london/">Theatre crew in London</a></p><nav aria-label="Crew services" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:18px 16px;font-size:14px"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="/brand-activation-crew-london/">Brand activation crew</a><a href="/exhibition-crew-london/">Exhibition crew</a><a href="/festival-crew-london/">Festival crew</a><a href="/event-crew-cost-london/">Event crew cost guide</a><a href="/privacy/">Privacy</a></nav></footer>
-
-<script>
-  const nav=document.getElementById('nav');
-  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40)});
-</script>
+<footer><div class="wrap"><div><strong>Dorado Crew</strong><br>Stage, theatre and event crew in London.<br>Dorado Crew Limited · Company no. 17212281<br>REGISTERED IN ENGLAND AND WALES</div><div><a href="/">Home</a> · <a href="/event-crew-london/">Event crew in London</a> · <a href="/stage-crew-london/">Stage crew in London</a> · <a href="/theatre-crew-london/">Theatre crew in London</a> · <a href="/brand-activation-crew-london/">Brand activation crew in London</a> · <a href="/exhibition-crew-london/">Exhibition crew in London</a> · <a href="/festival-crew-london/">Festival crew in London</a></div><div><a href="mailto:hello@doradocrew.com">hello@doradocrew.com</a> · <a href="https://share.google/Y6YEUGwV5YSkTP3El">Instagram</a> · <a href="/privacy.html">Privacy notice</a></div></div><nav aria-label="Crew services" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:18px 16px;font-size:14px"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="/brand-activation-crew-london/">Brand activation crew</a><a href="/exhibition-crew-london/">Exhibition crew</a><a href="/festival-crew-london/">Festival crew</a><a href="/event-crew-cost-london/">Event crew cost guide</a><a href="/privacy/">Privacy</a></nav></footer>
 </body>
 </html>

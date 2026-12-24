@@ -18,6 +18,16 @@
           "type": "cookie"
         }
       ]
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy/",
+      "permanent": true
     }
   ],
   "rewrites": [
