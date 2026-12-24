@@ -1,0 +1,94 @@
+/* Dorado Crew shared booking system. Used by every service page so the
+   booking form stays identical everywhere. Matches homepage booking. */
+html{scroll-padding-top:92px}
+.book-section{margin-top:48px;background:var(--soft);border-radius:16px;padding:38px}
+.book-section .book-head{max-width:680px;margin-bottom:28px}
+.book-section .book-head h2{margin:0}
+.book-section .book-head h2 em{font-style:normal;color:var(--gold)}
+.book-section .book-head p{margin:12px 0 0;color:var(--muted)}
+.book-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+@media(max-width:960px){.book-grid{grid-template-columns:1fr}}
+form.book-form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;box-shadow:0 10px 30px rgba(90,68,28,.10)}
+@media(max-width:560px){.book-section{padding:26px 14px}form.book-form{padding:14px 12px}}
+form.book-form.flash{border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(176,141,58,.22)}
+.book-step{padding:24px 0;border-top:1px solid var(--line)}
+.book-step:first-of-type{padding-top:2px;border-top:none}
+.book-step-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.book-step-num{font-family:var(--font-display);font-weight:600;color:var(--gold);font-size:1rem}
+.book-step-head h3{margin:0;font-family:var(--font-display);font-size:1.18rem;font-weight:600;color:var(--ink-2)}
+.crew-pill{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;height:50px;padding:3px;max-width:340px}
+.crew-pill button{width:44px;height:42px;flex:none;border:none;background:transparent;color:var(--ink-2);border-radius:50%;font-size:1.1rem;font-weight:500;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.crew-pill button:hover{background:#fff}
+.crew-pill output{font-weight:600;font-size:.95rem;color:var(--ink-2);text-align:center;white-space:nowrap;line-height:1}
+.crew-pill output small{display:inline;font-size:.76rem;font-weight:500;color:var(--faint);line-height:1;margin-left:4px}
+.crew-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.crew-chips button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;padding:5px 12px;font-size:.8rem;font-weight:600;cursor:pointer;min-height:44px;min-width:48px;font-family:inherit}
+.crew-chips button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.date-row{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:8px;flex-wrap:wrap}
+.date-row label{font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.date-pick{position:relative;display:flex;align-items:center;gap:8px;flex:1;min-width:170px;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:3px 12px 3px 10px;min-height:44px;cursor:pointer}
+.date-pick svg{flex:none;width:18px;height:18px;color:var(--gold)}
+.date-pick input{flex:1;border:none!important;background:transparent!important;box-shadow:none!important;padding:4px 0;font-size:16px;font-weight:600;color:var(--ink-2);min-height:30px;min-width:0;width:auto}
+.date-pick .date-hint{position:absolute;left:38px;right:30px;top:50%;transform:translateY(-50%);font-weight:600;font-size:.92rem;color:var(--ink-2);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.date-pick.has-date .date-hint{display:none}
+.date-pick:not(.has-date) input{opacity:0}
+.date-pick .chev{flex:none;color:var(--faint);font-weight:600}
+.date-crew{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px;flex:none}
+.date-crew button{width:44px;height:44px;border:none;background:transparent;color:var(--ink-2);border-radius:50%;font-size:1rem;font-weight:600;line-height:1;cursor:pointer;font-family:inherit}
+.date-crew output{font-weight:600;font-size:.85rem;color:var(--ink-2);min-width:52px;text-align:center}
+.date-crew output small{font-weight:500;color:var(--faint)}
+.date-row .remove-date{width:44px;height:44px;flex:none;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:50%;font-size:1rem;cursor:pointer;line-height:1;font-family:inherit}
+.date-row:only-child .date-crew,.date-row:only-child .remove-date{display:none}
+.date-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:4px}
+.text-btn{background:none;border:none;padding:8px 2px;color:var(--gold);font-weight:600;font-size:.92rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-family:inherit;white-space:nowrap}
+.run-picker{display:none;margin-top:10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.run-picker.open{display:block}
+.run-picker .run-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.run-picker .run-grid{grid-template-columns:1fr}}
+.run-picker label{font-size:.86rem;font-weight:600;color:var(--ink)}
+.run-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-white{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
+.btn-small{padding:9px 16px;min-height:44px;font-size:.9rem}
+.date-summary{font-size:.9rem;color:var(--muted);margin:12px 0 0;background:var(--soft);border-radius:12px;padding:10px 14px}
+.date-summary strong{color:var(--ink-2)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.f-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.book-form label{font-weight:600;font-size:.9rem;color:var(--ink-2)}
+.book-form label small{color:var(--faint);font-weight:500}
+.book-form input,.book-form select,.book-form textarea,.run-picker input{background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink-2);padding:8px 12px;font-size:16px;width:100%;min-height:46px;font-family:inherit}
+.book-form input::placeholder,.book-form textarea::placeholder{color:#6f6a5e}
+.book-form input:focus,.book-form select:focus,.book-form textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(176,141,58,.2)}
+.book-form textarea{min-height:96px;resize:vertical}
+.book-form .field .bad{border-color:#9a1b1b}
+.form-privacy{margin:12px 0 0;font-size:.84rem;color:var(--muted);text-align:center}
+.form-privacy a{color:var(--ink-2);font-weight:600}
+.venue-field{position:relative}
+.venue-suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(90,68,28,.10);overflow:hidden}
+.venue-suggest button{display:block;width:100%;text-align:left;background:#fff;border:none;border-bottom:1px solid var(--line);padding:10px 12px;font-size:.92rem;cursor:pointer;color:var(--ink-2);min-height:44px;font-family:inherit}
+.venue-suggest button:last-child{border-bottom:none}
+.venue-suggest button:hover{background:var(--soft)}
+aside.contact{position:sticky;top:100px;background:var(--ink);color:#fff;border-radius:14px;padding:26px}
+aside.contact h3{font-family:var(--font-display);font-size:1.4rem;margin:0 0 6px;font-weight:600;color:#fff}
+aside.contact p{margin:0 0 16px;font-size:.96rem;color:#e8e2d4}
+aside.contact a.big{display:block;color:#fff;text-decoration:none;font-weight:700;font-size:1.15rem;padding:13px 4px;border-top:1px solid rgba(255,255,255,.25);overflow-wrap:anywhere}
+aside.contact a.big small{display:block;font-size:.86rem;font-weight:500;color:#cfcfc8;margin-bottom:3px}
+aside.contact ul{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.25);display:grid;gap:7px;font-size:.92rem;font-weight:500;color:#fff}
+aside.contact ul li::before{content:"✓ ";font-weight:700}
+.sent-box{border:2px solid var(--ink);border-radius:14px;padding:28px 24px;background:#fff}
+.sent-box h3{font-family:var(--font-display);font-size:1.5rem;font-weight:600;margin:0 0 8px;color:var(--ink-2)}
+.sent-box p{margin:0 0 18px;color:var(--muted)}
+.sent-tick{display:block;width:56px;height:56px;margin:0 0 14px}
+.sent-tick circle{fill:var(--brand)}
+.sent-tick path{fill:none;stroke:var(--ink-2);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+#crewCount{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+#crewCount.pop{animation:bk-pop .24s cubic-bezier(.2,.8,.3,1)}
+.shake{animation:bk-shake .38s ease-out}
+.book-form .btn:active{transform:scale(.98)}
+}
+@keyframes bk-pop{from{transform:translateY(7px) scale(.8);opacity:.2}to{transform:none;opacity:1}}
+@keyframes bk-shake{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}88%{transform:translateX(1px)}}
