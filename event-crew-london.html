@@ -112,6 +112,74 @@
       <p>Insured £5m / £10m · VAT registered · Same-day quote · 2 to 20+ crew</p>
     </div>
   </div>
+<section id="book"><div class="wrap"><div class="sec-head"><h2>Need event crew in <em>London?</em></h2><p>Tell us about the job and we will come back with availability and a quote , usually same day.</p></div><div class="book-grid"><div><div class="sent-box" id="sentBox" tabindex="-1" role="status" hidden>
+<svg class="sent-tick" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28"/><path d="M17 29l8 8 15-17"/></svg>
+<h3>Enquiry sent</h3>
+<p>We’ll come back with availability and a quote, usually the same day.</p>
+<a class="btn btn-ink" href="/event-crew-london/#book">Send another enquiry</a>
+</div>
+<form class="book" id="bookForm" action="https://formsubmit.co/hello@doradocrew.com" method="POST">
+<input type="hidden" name="_subject" value="New crew enquiry , doradocrew.com (Event crew in London)" />
+<input type="hidden" name="_next" value="https://www.doradocrew.com/event-crew-london/?sent=1#book" />
+<input type="hidden" name="_captcha" value="false" />
+<input type="hidden" name="_template" value="table" />
+<input type="hidden" name="source_page" value="Event crew in London , https://www.doradocrew.com/event-crew-london/" />
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+<input type="hidden" id="datesSummary" name="dates_summary" value="" />
+<input type="hidden" id="datesCrew" name="dates_and_crew" value="" />
+<div class="book-step">
+<div class="book-step-head"><span class="book-step-num">1</span><h3>How many crew?</h3></div>
+<div class="crew-pill" role="group" aria-label="Crew needed">
+<button type="button" id="crewMinus" aria-label="One fewer crew member">−</button>
+<output id="crewOutput"><span id="crewCount">4</span> crew<small>per date</small></output>
+<button type="button" id="crewPlus" aria-label="One more crew member">+</button>
+</div>
+<input type="hidden" id="fCrew" name="crew_count" value="4" />
+<div class="crew-chips" role="group" aria-label="Quick crew sizes" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+<button type="button" data-crew="2">2</button><button type="button" data-crew="4">4</button><button type="button" data-crew="6">6</button><button type="button" data-crew="8">8</button><button type="button" data-crew="12">12</button><button type="button" data-crew="20">20</button>
+</div>
+</div>
+<div class="book-step">
+<div class="book-step-head"><span class="book-step-num">2</span><h3>Which dates?</h3></div>
+<div id="dateList"></div>
+<div class="date-actions">
+<button type="button" class="text-btn" id="addDateBtn">+ Add another date</button>
+<button type="button" class="text-btn" id="addRunBtn">+ Add a run of dates</button>
+</div>
+<div class="run-picker" id="runPicker">
+<div class="run-grid">
+<label>From <input id="runStart" type="date" style="margin-top:6px" /></label>
+<label>To <input id="runEnd" type="date" style="margin-top:6px" /></label>
+</div>
+<div class="run-actions">
+<button type="button" class="btn btn-ink btn-small" id="addRunConfirm">Add these dates</button>
+<button type="button" class="btn btn-white btn-small" id="addRunCancel">Cancel</button>
+</div>
+</div>
+<p class="date-summary" id="dateSummary">Pick a date to get started.</p>
+</div>
+<div class="book-step">
+<div class="book-step-head"><span class="book-step-num">3</span><h3>The job</h3></div>
+<div class="f-grid">
+<div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Morgan" maxlength="100" /></div>
+<div class="field"><label for="fCompany">Company <small>(if any)</small></label><input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Production company / venue" maxlength="120" /></div>
+<div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.co.uk" maxlength="254" /></div>
+<div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" maxlength="30" /></div>
+<div class="field"><label for="fType">Type of job</label><select id="fType" name="type"><option>Theatre: get-in / get-out</option><option>Theatre: fit-up / stagehands</option><option selected>Festival / live event</option><option>Exhibition</option><option>Brand activation</option><option>Film / studio &amp; set support</option><option>Council / public works</option><option>Heavy &amp; furniture</option><option>Something else</option></select></div>
+<div class="field venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
+<div class="field full"><label for="fDetails">Anything else? <small>Call time, hours, heavy loads, parking…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
+</div>
+</div>
+<p id="formError" style="display:none;color:#9a1b1b;font-weight:600;font-size:.92rem;margin:14px 0 0" role="alert"></p>
+<div style="margin-top:22px"><button class="btn btn-gold" type="submit" style="width:100%">Send booking enquiry</button></div>
+<p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy/">Privacy notice</a></p>
+</form></div><aside class="contact" aria-label="Contact Dorado Crew directly">
+<h3>Rather just talk?</h3>
+<p>Send a message with whatever you know so far. The same person looks after your booking all the way through.</p>
+<a class="big" href="https://wa.me/447908221647?text=Hi%20Dorado%20Crew%2C%20I%20need%20crew%20for%20a%20job%20in%20London.%20Can%20you%20help%3F" target="_blank" rel="noopener"><small>WhatsApp us</small><span style="display:inline-flex;align-items:center;gap:10px"><img src="/whatsapp-logo-white.svg" alt="" style="height:24px;width:auto" width="24" height="24" decoding="async"> WhatsApp</span></a>
+<a class="big" href="mailto:hello@doradocrew.com"><small>Email</small>hello@doradocrew.com</a>
+<ul><li>Same-day quote</li><li>£5m public liability · £10m employers’ liability</li><li>London &amp; the South East</li><li>Crew chief on every job of 5 or more</li></ul>
+</aside></div></div></section>
 <section>
   <div class="wrap">
     <p>Our crew are based in and around the capital, so they know London venues, loading bays, access routes and early call times. That local knowledge keeps load-ins moving, avoids delays at the door and helps your schedule stay on track, from the first call to the final load-out.</p>
@@ -189,74 +257,6 @@
     </div>
   </div>
 </section>
-<section id="book"><div class="wrap"><div class="sec-head"><h2>Need event crew in <em>London?</em></h2><p>Tell us about the job and we will come back with availability and a quote , usually same day.</p></div><div class="book-grid"><div><div class="sent-box" id="sentBox" tabindex="-1" role="status" hidden>
-<svg class="sent-tick" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28"/><path d="M17 29l8 8 15-17"/></svg>
-<h3>Enquiry sent</h3>
-<p>We’ll come back with availability and a quote, usually the same day.</p>
-<a class="btn btn-ink" href="/event-crew-london/#book">Send another enquiry</a>
-</div>
-<form class="book" id="bookForm" action="https://formsubmit.co/hello@doradocrew.com" method="POST">
-<input type="hidden" name="_subject" value="New crew enquiry , doradocrew.com (Event crew in London)" />
-<input type="hidden" name="_next" value="https://www.doradocrew.com/event-crew-london/?sent=1#book" />
-<input type="hidden" name="_captcha" value="false" />
-<input type="hidden" name="_template" value="table" />
-<input type="hidden" name="source_page" value="Event crew in London , https://www.doradocrew.com/event-crew-london/" />
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-<input type="hidden" id="datesSummary" name="dates_summary" value="" />
-<input type="hidden" id="datesCrew" name="dates_and_crew" value="" />
-<div class="book-step">
-<div class="book-step-head"><span class="book-step-num">1</span><h3>How many crew?</h3></div>
-<div class="crew-pill" role="group" aria-label="Crew needed">
-<button type="button" id="crewMinus" aria-label="One fewer crew member">−</button>
-<output id="crewOutput"><span id="crewCount">4</span> crew<small>per date</small></output>
-<button type="button" id="crewPlus" aria-label="One more crew member">+</button>
-</div>
-<input type="hidden" id="fCrew" name="crew_count" value="4" />
-<div class="crew-chips" role="group" aria-label="Quick crew sizes" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-<button type="button" data-crew="2">2</button><button type="button" data-crew="4">4</button><button type="button" data-crew="6">6</button><button type="button" data-crew="8">8</button><button type="button" data-crew="12">12</button><button type="button" data-crew="20">20</button>
-</div>
-</div>
-<div class="book-step">
-<div class="book-step-head"><span class="book-step-num">2</span><h3>Which dates?</h3></div>
-<div id="dateList"></div>
-<div class="date-actions">
-<button type="button" class="text-btn" id="addDateBtn">+ Add another date</button>
-<button type="button" class="text-btn" id="addRunBtn">+ Add a run of dates</button>
-</div>
-<div class="run-picker" id="runPicker">
-<div class="run-grid">
-<label>From <input id="runStart" type="date" style="margin-top:6px" /></label>
-<label>To <input id="runEnd" type="date" style="margin-top:6px" /></label>
-</div>
-<div class="run-actions">
-<button type="button" class="btn btn-ink btn-small" id="addRunConfirm">Add these dates</button>
-<button type="button" class="btn btn-white btn-small" id="addRunCancel">Cancel</button>
-</div>
-</div>
-<p class="date-summary" id="dateSummary">Pick a date to get started.</p>
-</div>
-<div class="book-step">
-<div class="book-step-head"><span class="book-step-num">3</span><h3>The job</h3></div>
-<div class="f-grid">
-<div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Morgan" maxlength="100" /></div>
-<div class="field"><label for="fCompany">Company <small>(if any)</small></label><input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Production company / venue" maxlength="120" /></div>
-<div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.co.uk" maxlength="254" /></div>
-<div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" maxlength="30" /></div>
-<div class="field"><label for="fType">Type of job</label><select id="fType" name="type"><option>Theatre: get-in / get-out</option><option>Theatre: fit-up / stagehands</option><option selected>Festival / live event</option><option>Exhibition</option><option>Brand activation</option><option>Film / studio &amp; set support</option><option>Council / public works</option><option>Heavy &amp; furniture</option><option>Something else</option></select></div>
-<div class="field venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
-<div class="field full"><label for="fDetails">Anything else? <small>Call time, hours, heavy loads, parking…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
-</div>
-</div>
-<p id="formError" style="display:none;color:#9a1b1b;font-weight:600;font-size:.92rem;margin:14px 0 0" role="alert"></p>
-<div style="margin-top:22px"><button class="btn btn-gold" type="submit" style="width:100%">Send booking enquiry</button></div>
-<p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy/">Privacy notice</a></p>
-</form></div><aside class="contact" aria-label="Contact Dorado Crew directly">
-<h3>Rather just talk?</h3>
-<p>Send a message with whatever you know so far. The same person looks after your booking all the way through.</p>
-<a class="big" href="https://wa.me/447908221647?text=Hi%20Dorado%20Crew%2C%20I%20need%20crew%20for%20a%20job%20in%20London.%20Can%20you%20help%3F" target="_blank" rel="noopener"><small>WhatsApp us</small><span style="display:inline-flex;align-items:center;gap:10px"><img src="/whatsapp-logo-white.svg" alt="" style="height:24px;width:auto" width="24" height="24" decoding="async"> WhatsApp</span></a>
-<a class="big" href="mailto:hello@doradocrew.com"><small>Email</small>hello@doradocrew.com</a>
-<ul><li>Same-day quote</li><li>£5m public liability · £10m employers’ liability</li><li>London &amp; the South East</li><li>Crew chief on every job of 5 or more</li></ul>
-</aside></div></div></section>
 </main>
 <footer>
   <div class="wrap">
