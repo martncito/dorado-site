@@ -17,12 +17,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" />
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/site.css"><style>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/home.css"><style>
   main .wrap{width:min(720px,100%);margin-inline:auto}
   .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
   .kicker::before{content:"";width:28px;height:1.5px;background:var(--gold-soft)}
   main{padding-top:44px}main h1{font-size:clamp(2rem,6vw,2.8rem)}main h2{font-size:1.35rem;margin:34px 0 8px}
   .back{display:inline-flex;align-items:center;min-height:44px;margin-top:26px}
+  .header-book{margin-left:8px;padding:11px 18px;min-height:44px;font-size:.92rem}
+  @media (max-width:860px){ .header-book{margin:6px 0 2px} }
+  footer .foot-links{color:var(--muted)} footer .foot-links a{color:var(--muted);text-decoration:none;font-weight:500}
+  main .wrap p,main .wrap li{color:var(--muted);line-height:1.7} main .wrap a{color:var(--ink-2);font-weight:600;text-underline-offset:3px}
 </style>
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="/site.webmanifest">
@@ -37,9 +42,18 @@
 </head>
 <body>
 
-<header><div class="bar"><a class="logo" href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#17130c"><img src="/logo-mark.webp" alt="" width="44" height="72" decoding="async"><span><img src="/logo-wordmark.png" alt="Dorado Crew" style="height:26px" width="243" height="34" decoding="async"><br><small style="letter-spacing:.14em;font-weight:700">STAGE · FESTIVAL · FILM, LONDON</small></span></a><nav><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="#faq">FAQ</a><a class="cta" href="/#book">Book crew</a></nav></div></header>
+<header class="site" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="/" aria-label="Dorado Crew home">
+      <img src="/logo-mark.webp" width="22" height="36" class="brand-mark" alt="Dorado Crew" style="height:36px;width:auto" decoding="async">
+      <span><span class="shine"><img src="/logo-wordmark.png" width="243" height="34" class="brand-wordmark" alt="Dorado Crew" style="height:34px;width:auto;display:block" decoding="async"></span><span class="brand-sub">STAGE · FESTIVAL · FILM, LONDON</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="#faq">FAQ</a><a class="btn btn-gold header-book" href="/#book">Book crew</a></nav>
+  </div>
+</header>
 
-<main>
+<main id="top">
   <div class="wrap">
     <span class="kicker">Privacy notice</span>
     <h1>Your details, kept simple</h1>
@@ -75,7 +89,45 @@
   </div>
 </main>
 
-<footer><div class="wrap"><div><strong>Dorado Crew</strong><br>Stage, theatre and event crew in London.<br>Dorado Crew Limited · Company no. 17212281<br>REGISTERED IN ENGLAND AND WALES</div><div><a href="/">Home</a> · <a href="/event-crew-london/">Event crew in London</a> · <a href="/stage-crew-london/">Stage crew in London</a> · <a href="/theatre-crew-london/">Theatre crew in London</a> · <a href="/brand-activation-crew-london/">Brand activation crew in London</a> · <a href="/exhibition-crew-london/">Exhibition crew in London</a> · <a href="/festival-crew-london/">Festival crew in London</a></div><div><a href="mailto:hello@doradocrew.com">hello@doradocrew.com</a> · <a href="https://share.google/Y6YEUGwV5YSkTP3El">Instagram</a> · <a href="/privacy.html">Privacy notice</a></div></div><nav aria-label="Crew services" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:18px 16px;font-size:14px"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="/brand-activation-crew-london/">Brand activation crew</a><a href="/exhibition-crew-london/">Exhibition crew</a><a href="/festival-crew-london/">Festival crew</a><a href="/event-crew-cost-london/">Event crew cost guide</a><a href="/privacy/">Privacy</a></nav></footer>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/logo-mark.webp" width="34" height="56" loading="lazy" alt="Dorado Crew" decoding="async">
+        <div>
+          <img src="/logo-wordmark.png" width="229" height="32" alt="Dorado Crew" style="height:32px;width:auto;display:block" decoding="async">
+          <p><strong>Dorado Crew</strong><br>Stage, theatre and event crew in London.<br>Dorado Crew Limited · Company no. 17212281<br>REGISTERED IN ENGLAND AND WALES</p>
+        </div>
+      </div>
+      <div class="foot-links"><a href="/">Home</a> · <a href="/event-crew-london/">Event crew in London</a> · <a href="/stage-crew-london/">Stage crew in London</a> · <a href="/theatre-crew-london/">Theatre crew in London</a> · <a href="/brand-activation-crew-london/">Brand activation crew in London</a> · <a href="/exhibition-crew-london/">Exhibition crew in London</a> · <a href="/festival-crew-london/">Festival crew in London</a></div>
+      <div class="foot-legal"><a href="mailto:hello@doradocrew.com">hello@doradocrew.com</a> · <a href="https://share.google/Y6YEUGwV5YSkTP3El">Instagram</a> · <a href="/privacy.html">Privacy notice</a></div>
+    </div>
+  </div>
+<nav aria-label="Crew services" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:18px 16px;font-size:14px"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="/brand-activation-crew-london/">Brand activation crew</a><a href="/exhibition-crew-london/">Exhibition crew</a><a href="/festival-crew-london/">Festival crew</a><a href="/event-crew-cost-london/">Event crew cost guide</a><a href="/privacy/">Privacy</a></nav></footer>
 
+<div class="callbar" aria-label="Quick contact">
+  <a class="btn btn-white" href="https://wa.me/447908221647" target="_blank" rel="noopener" style="flex:.8;display:inline-flex;align-items:center;justify-content:center;gap:8px"><img src="/whatsapp-logo.svg" alt="" style="height:20px;width:auto" width="24" height="24" decoding="async"> WhatsApp</a>
+  <a class="btn btn-gold" href="/#book" style="flex:1.4">Book crew</a>
+</div>
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  function closeMenu(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='Menu'; }
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+  });
+  nav.addEventListener('click', function(e){ if (e.target.tagName === 'A') closeMenu(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); btn.focus(); }
+  });
+})();
+</script>
 </body>
 </html>

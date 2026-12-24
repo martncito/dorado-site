@@ -45,7 +45,29 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/booking.css">
+<link rel="stylesheet" href="/home.css">
+<style>
+  /* Page mapping only: event content built from homepage components in home.css */
+  h1 em{font-style:normal;color:inherit}
+  h2 em{font-style:normal;color:var(--gold)}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  .eyebrow::before{content:"";width:24px;height:1.5px;background:var(--gold-soft)}
+  section .wrap>p{color:var(--muted);max-width:62ch}
+  section .wrap>p a{color:var(--ink-2);font-weight:600;text-underline-offset:3px}
+  section .wrap>p strong{color:var(--ink-2)}
+  .sec-intro{color:var(--muted);font-size:1.02rem;max-width:58ch;margin:14px 0 0}
+  .svc-body{padding:24px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .why h4{font-family:var(--font-display);font-size:1.5rem;font-weight:600;margin:0 0 8px;color:var(--ink-2)}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:12px 0}
+  .faq-item:first-of-type{margin-top:36px}
+  .faq-item h3{margin:0;font-size:1.08rem;font-weight:600;color:var(--ink-2);display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:52px}.faq-item h3::after{content:"+";color:var(--gold);font-size:1.35rem;font-weight:500;line-height:1}
+  .faq-item p{margin:0;max-width:62ch;padding:0 0 6px;color:var(--muted)}
+  .header-book{margin-left:8px;padding:11px 18px;min-height:44px;font-size:.92rem}
+  @media (max-width:860px){ .header-book{margin:6px 0 2px} }
+  footer .foot-links{color:var(--muted)}
+  footer .foot-links a{color:var(--muted);text-decoration:none;font-weight:500}
+  footer .foot-links a:hover{color:var(--ink-2)}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,67 +78,95 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#17130c"><img src="/logo-mark.webp" alt="" width="44" height="72" decoding="async"><span><img src="/logo-wordmark.png" alt="Dorado Crew" style="height:26px" width="243" height="34" decoding="async"><br><small style="letter-spacing:.14em;font-weight:700">STAGE · FESTIVAL · FILM, LONDON</small></span></a><nav><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="#faq">FAQ</a><a class="cta" href="#book">Book crew</a></nav></div></header>
-<main>
-<div class="hero"><p class="eyebrow">Event crew · London</p><h1>Event Crew in <em>London</em></h1><p class="lead">Dorado Crew supplies event crew in London for festivals, exhibitions, brand activations, corporate events and live productions. Whether you need a small team for a single evening or a large crew for a multi-day build, we provide reliable, hard-working people at short notice , and we usually reply with availability and a quote the same day.</p><p class="trust">Insured £5m / £10m · VAT registered · Same-day quote · 2 to 20+ crew</p><div class="buttons"><a class="btn" href="#book">Book crew</a><a class="btn alt" href="https://wa.me/447908221647" aria-label="Message Dorado Crew on WhatsApp"><img src="/whatsapp-logo-white.svg" alt="" width="24" height="24" decoding="async">WhatsApp</a></div></div>
-<img class="heroimg" src="/og-image.jpg" alt="Dorado Crew" loading="lazy" width="1200" height="630" decoding="async">
-<section class="sec-pad">
-  <div class="wrap page">
+<header class="site" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="/" aria-label="Dorado Crew home">
+      <img src="/logo-mark.webp" width="22" height="36" class="brand-mark" alt="Dorado Crew" style="height:36px;width:auto" decoding="async">
+      <span><span class="shine"><img src="/logo-wordmark.png" width="243" height="34" class="brand-wordmark" alt="Dorado Crew" style="height:34px;width:auto;display:block" decoding="async"></span><span class="brand-sub">STAGE · FESTIVAL · FILM, LONDON</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="#faq">FAQ</a><a class="btn btn-gold header-book" href="#book">Book crew</a></nav>
+  </div>
+</header>
+<main id="top">
+<div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-kicker">Event crew · London</p>
+          <h1>Event Crew in <em>London</em></h1>
+          <p class="hero-sub">Dorado Crew supplies event crew in London for festivals, exhibitions, brand activations, corporate events and live productions. Whether you need a small team for a single evening or a large crew for a multi-day build, we provide reliable, hard-working people at short notice , and we usually reply with availability and a quote the same day.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-gold" href="#book">Book crew</a>
+            <a class="btn btn-wa" href="https://wa.me/447908221647" aria-label="Message Dorado Crew on WhatsApp"><img src="/whatsapp-logo-white.svg" alt="" style="height:22px;width:auto" width="24" height="24" decoding="async">WhatsApp</a>
+          </div>
+        </div>
+        <figure class="hero-photo" style="margin:0">
+          <img src="/images/hero.jpg" srcset="/images/hero-750.webp 750w, /images/hero.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="900" alt="Dorado Crew" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="trust" aria-label="Key facts">
+    <div class="wrap">
+      <p>Insured £5m / £10m · VAT registered · Same-day quote · 2 to 20+ crew</p>
+    </div>
+  </div>
+<section>
+  <div class="wrap">
     <p>Our crew are based in and around the capital, so they know London venues, loading bays, access routes and early call times. That local knowledge keeps load-ins moving, avoids delays at the door and helps your schedule stay on track, from the first call to the final load-out.</p>
     <div class="eyebrow">What We Do</div>
-    <h2 class="sec-title">What our event crew <em>do.</em></h2>
+    <h2>What our event crew <em>do.</em></h2>
     <p>Every job is different, so we match the crew to the work. Our teams are used to busy sites, tight schedules and changing plans, and they arrive ready to work.</p>
     <div class="svc-grid">
-      <div class="svc"><div class="ic">✦</div><h3>Setup and build</h3><p>Putting together staging, seating, barriers, flooring and structures, and getting a site ready for doors.</p></div>
-      <div class="svc"><div class="ic">✦</div><h3>Load-in and load-out</h3><p>Moving equipment, cases and materials in and out safely, quickly and without damage to the venue.</p></div>
-      <div class="svc"><div class="ic">✦</div><h3>Breakdown</h3><p>Striking sets, clearing sites and returning venues to their original condition after the event.</p></div>
-      <div class="svc"><div class="ic">✦</div><h3>Heavy lifting</h3><p>Strong, careful hands for heavy loads, furniture moves, decking and staging.</p></div>
-      <div class="svc"><div class="ic">✦</div><h3>Stage and set support</h3><p>Supporting stage managers, carpenters and production teams during builds, shows and changeovers.</p></div>
-      <div class="svc"><div class="ic">✦</div><h3>General event support</h3><p>Helping wherever the day needs it, from site preparation to keeping back-of-house areas running smoothly.</p></div>
+      <article class="svc"><div class="svc-body"><h3>Setup and build</h3><p>Putting together staging, seating, barriers, flooring and structures, and getting a site ready for doors.</p></div></article>
+      <article class="svc"><div class="svc-body"><h3>Load-in and load-out</h3><p>Moving equipment, cases and materials in and out safely, quickly and without damage to the venue.</p></div></article>
+      <article class="svc"><div class="svc-body"><h3>Breakdown</h3><p>Striking sets, clearing sites and returning venues to their original condition after the event.</p></div></article>
+      <article class="svc"><div class="svc-body"><h3>Heavy lifting</h3><p>Strong, careful hands for heavy loads, furniture moves, decking and staging.</p></div></article>
+      <article class="svc"><div class="svc-body"><h3>Stage and set support</h3><p>Supporting stage managers, carpenters and production teams during builds, shows and changeovers.</p></div></article>
+      <article class="svc"><div class="svc-body"><h3>General event support</h3><p>Helping wherever the day needs it, from site preparation to keeping back-of-house areas running smoothly.</p></div></article>
     </div>
   </div>
 </section>
 
-<section class="sec-pad why">
-  <div class="wrap page">
+<section class="work">
+  <div class="wrap">
     <div class="eyebrow">Festivals</div>
-    <h2 class="sec-title">Festival <em>crew.</em></h2>
+    <h2>Festival <em>crew.</em></h2>
     <p>Festival work is fast, physical and often outdoors. We supply build, break and load crew for festival sites across London and the South East, from the first day of the build to the final load-out. Our crew are used to long days, uneven ground, changing weather and early starts, and they keep working safely when the schedule is tight.</p>
     <div class="eyebrow">Exhibitions &amp; brand activations</div>
-    <h2 class="sec-title">Exhibitions &amp; <em>brand activations.</em></h2>
+    <h2>Exhibitions &amp; <em>brand activations.</em></h2>
     <p>Exhibition and brand activation builds often run to a strict deadline, with a venue handover that cannot move. We provide crew for stand builds, installs, pop-ups and experiential work, helping production teams fit out spaces, move materials and finish on time. Our teams work tidily in public venues and take care around finished displays.</p>
     <div class="eyebrow">Corporate &amp; private events</div>
-    <h2 class="sec-title">Corporate &amp; <em>private events.</em></h2>
+    <h2>Corporate &amp; <em>private events.</em></h2>
     <p>For corporate launches, conferences, awards evenings and private events, presentation matters as much as strength. Our crew arrive smart, polite and ready to work discreetly around guests. We help with setup, furniture moves, staging and breakdown, so your event looks right and runs smoothly.</p>
     <div class="eyebrow">Short-notice &amp; overnight work</div>
-    <h2 class="sec-title">Short-notice &amp; <em>overnight work.</em></h2>
+    <h2>Short-notice &amp; <em>overnight work.</em></h2>
     <p>Plans change, and sometimes crew are needed at very short notice. We regularly supply event crew in London at short notice, including same-day calls, evening work and overnight shifts. Tell us the dates, call time, location and numbers you need, and we will confirm availability quickly , usually the same day.</p>
   </div>
 </section>
 
-<section class="sec-pad">
+<section>
   <div class="wrap">
     <div class="eyebrow">Why Dorado</div>
-    <h2 class="sec-title">Why choose <em>Dorado Crew.</em></h2>
+    <h2>Why choose <em>Dorado Crew.</em></h2>
     <p class="sec-intro">We are a small, hands-on crew company. We know the people we send, we pay them properly, and we stay in touch from booking to breakdown.</p>
     <div class="why-grid">
-      <div class="why-row">
-        <div class="why-pt"><div class="n">01</div><div><h4>100% reliability</h4><p>If we confirm crew, they turn up. We plan carefully, confirm every booking and stay contactable throughout the job.</p></div></div>
-        <div class="why-pt"><div class="n">02</div><div><h4>Vetted crew</h4><p>Every crew member is known to us and matched to the right work, so you get people who can do the job well.</p></div></div>
-        <div class="why-pt"><div class="n">03</div><div><h4>One contact</h4><p>You deal with one person who knows your job, from the first enquiry to the final load-out. No call centres.</p></div></div>
-        <div class="why-pt"><div class="n">04</div><div><h4>Insured</h4><p>Dorado Crew is insured with Hiscox , £5m Public Liability and £10m Employers Liability , for peace of mind on site.</p></div></div>
-      </div>
+        <div class="why"><div class="n">01</div><div><h4>100% reliability</h4><p>If we confirm crew, they turn up. We plan carefully, confirm every booking and stay contactable throughout the job.</p></div></div>
+        <div class="why"><div class="n">02</div><div><h4>Vetted crew</h4><p>Every crew member is known to us and matched to the right work, so you get people who can do the job well.</p></div></div>
+        <div class="why"><div class="n">03</div><div><h4>One contact</h4><p>You deal with one person who knows your job, from the first enquiry to the final load-out. No call centres.</p></div></div>
+        <div class="why"><div class="n">04</div><div><h4>Insured</h4><p>Dorado Crew is insured with Hiscox , £5m Public Liability and £10m Employers Liability , for peace of mind on site.</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="sec-pad why">
-  <div class="wrap page">
+<section class="work">
+  <div class="wrap">
     <div class="eyebrow">Areas Covered</div>
-    <h2 class="sec-title">Areas we <em>cover.</em></h2>
+    <h2>Areas we <em>cover.</em></h2>
     <p>We cover Central London, the West End, South, East and North London, and the wider South East. Our crew regularly work in theatres, exhibition centres, conference venues, studios, parks and outdoor sites, including West End theatres such as the Noel Coward Theatre and outdoor spaces such as Wimbledon Park. If your venue is just outside London, ask us , we often cover jobs across the South East too.</p>
     <div class="eyebrow">How To Book</div>
-    <h2 class="sec-title">How to <em>book.</em></h2>
+    <h2>How to <em>book.</em></h2>
     <p><strong>1. Tell us about the job.</strong> Use the <a href="https://www.doradocrew.com/#book">booking form on our homepage</a>, call us or email us with the dates, location, call time and numbers you need.</p>
     <p><strong>2. Get a same-day quote.</strong> We check availability and reply, usually the same day, with a clear quote and confirmation.</p>
     <p><strong>3. Crew on site.</strong> Your crew arrive on time, briefed and ready to work, with one contact throughout the job.</p>
@@ -124,24 +174,28 @@
   </div>
 </section>
 
-<section class="sec-pad">
-  <div class="wrap page">
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
     <div class="eyebrow">FAQ</div>
-    <h2 class="sec-title">Frequently asked <em>questions.</em></h2>
+    <h2>Frequently asked <em>questions.</em></h2>
+    </div>
+    <div class="faq">
     <div class="faq-item"><h3>How fast can you supply crew?</h3><p>Often the same day. For short-notice work, contact us as early as you can with the dates, call time, location and numbers needed, and we will confirm availability quickly.</p></div>
     <div class="faq-item"><h3>How many crew can you supply?</h3><p>From a single pair of hands to a full build team. Tell us the size of the job and we will put together the right team for it.</p></div>
     <div class="faq-item"><h3>Do you work overnight or at short notice?</h3><p>Yes. We regularly cover evening, overnight and short-notice shifts across London, including weekends.</p></div>
     <div class="faq-item"><h3>What venues have you worked?</h3><p>We work in West End theatres, exhibition centres, conference venues, studios, festival sites and outdoor spaces across London, including the Noel Coward Theatre and Wimbledon Park.</p></div>
     <p><a href="https://www.doradocrew.com/">Back to the Dorado Crew homepage</a> or <a href="https://www.doradocrew.com/#book">book crew using the homepage booking form</a>.</p>
+    </div>
   </div>
 </section>
-<section id="book" class="book-section"><div class="book-head"><h2>Need event crew in <em>London?</em></h2><p>Tell us about the job and we will come back with availability and a quote , usually same day.</p></div><div class="book-grid"><div><div class="sent-box" id="sentBox" tabindex="-1" role="status" hidden>
+<section id="book"><div class="wrap"><div class="sec-head"><h2>Need event crew in <em>London?</em></h2><p>Tell us about the job and we will come back with availability and a quote , usually same day.</p></div><div class="book-grid"><div><div class="sent-box" id="sentBox" tabindex="-1" role="status" hidden>
 <svg class="sent-tick" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28"/><path d="M17 29l8 8 15-17"/></svg>
 <h3>Enquiry sent</h3>
 <p>We’ll come back with availability and a quote, usually the same day.</p>
-<a class="btn" href="/event-crew-london/#book">Send another enquiry</a>
+<a class="btn btn-ink" href="/event-crew-london/#book">Send another enquiry</a>
 </div>
-<form class="book-form" id="bookForm" action="https://formsubmit.co/hello@doradocrew.com" method="POST">
+<form class="book" id="bookForm" action="https://formsubmit.co/hello@doradocrew.com" method="POST">
 <input type="hidden" name="_subject" value="New crew enquiry , doradocrew.com (Event crew in London)" />
 <input type="hidden" name="_next" value="https://www.doradocrew.com/event-crew-london/?sent=1#book" />
 <input type="hidden" name="_captcha" value="false" />
@@ -158,7 +212,7 @@
 <button type="button" id="crewPlus" aria-label="One more crew member">+</button>
 </div>
 <input type="hidden" id="fCrew" name="crew_count" value="4" />
-<div class="crew-chips" role="group" aria-label="Quick crew sizes">
+<div class="crew-chips" role="group" aria-label="Quick crew sizes" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
 <button type="button" data-crew="2">2</button><button type="button" data-crew="4">4</button><button type="button" data-crew="6">6</button><button type="button" data-crew="8">8</button><button type="button" data-crew="12">12</button><button type="button" data-crew="20">20</button>
 </div>
 </div>
@@ -194,7 +248,7 @@
 </div>
 </div>
 <p id="formError" style="display:none;color:#9a1b1b;font-weight:600;font-size:.92rem;margin:14px 0 0" role="alert"></p>
-<div style="margin-top:22px"><button class="btn" type="submit" style="width:100%">Send booking enquiry</button></div>
+<div style="margin-top:22px"><button class="btn btn-gold" type="submit" style="width:100%">Send booking enquiry</button></div>
 <p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy/">Privacy notice</a></p>
 </form></div><aside class="contact" aria-label="Contact Dorado Crew directly">
 <h3>Rather just talk?</h3>
@@ -202,9 +256,47 @@
 <a class="big" href="https://wa.me/447908221647?text=Hi%20Dorado%20Crew%2C%20I%20need%20crew%20for%20a%20job%20in%20London.%20Can%20you%20help%3F" target="_blank" rel="noopener"><small>WhatsApp us</small><span style="display:inline-flex;align-items:center;gap:10px"><img src="/whatsapp-logo-white.svg" alt="" style="height:24px;width:auto" width="24" height="24" decoding="async"> WhatsApp</span></a>
 <a class="big" href="mailto:hello@doradocrew.com"><small>Email</small>hello@doradocrew.com</a>
 <ul><li>Same-day quote</li><li>£5m public liability · £10m employers’ liability</li><li>London &amp; the South East</li><li>Crew chief on every job of 5 or more</li></ul>
-</aside></div></section>
+</aside></div></div></section>
 </main>
-<footer><div class="wrap"><div><strong>Dorado Crew</strong><br>Stage, theatre and event crew in London.<br>Dorado Crew Limited · Company no. 17212281<br>REGISTERED IN ENGLAND AND WALES</div><div><a href="/">Home</a> · <a href="/event-crew-london/">Event crew in London</a> · <a href="/stage-crew-london/">Stage crew in London</a> · <a href="/theatre-crew-london/">Theatre crew in London</a> · <a href="/brand-activation-crew-london/">Brand activation crew in London</a> · <a href="/exhibition-crew-london/">Exhibition crew in London</a> · <a href="/festival-crew-london/">Festival crew in London</a></div><div><a href="mailto:hello@doradocrew.com">hello@doradocrew.com</a> · <a href="https://share.google/Y6YEUGwV5YSkTP3El">Instagram</a> · <a href="/privacy.html">Privacy notice</a></div></div><nav aria-label="Crew services" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:18px 16px;font-size:14px"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="/brand-activation-crew-london/">Brand activation crew</a><a href="/exhibition-crew-london/">Exhibition crew</a><a href="/festival-crew-london/">Festival crew</a><a href="/event-crew-cost-london/">Event crew cost guide</a><a href="/privacy/">Privacy</a></nav></footer>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/logo-mark.webp" width="34" height="56" loading="lazy" alt="Dorado Crew" decoding="async">
+        <div>
+          <img src="/logo-wordmark.png" width="229" height="32" alt="Dorado Crew" style="height:32px;width:auto;display:block" decoding="async">
+          <p><strong>Dorado Crew</strong><br>Stage, theatre and event crew in London.<br>Dorado Crew Limited · Company no. 17212281<br>REGISTERED IN ENGLAND AND WALES</p>
+        </div>
+      </div>
+      <div class="foot-links"><a href="/">Home</a> · <a href="/event-crew-london/">Event crew in London</a> · <a href="/stage-crew-london/">Stage crew in London</a> · <a href="/theatre-crew-london/">Theatre crew in London</a> · <a href="/brand-activation-crew-london/">Brand activation crew in London</a> · <a href="/exhibition-crew-london/">Exhibition crew in London</a> · <a href="/festival-crew-london/">Festival crew in London</a></div>
+      <div class="foot-legal"><a href="mailto:hello@doradocrew.com">hello@doradocrew.com</a> · <a href="https://share.google/Y6YEUGwV5YSkTP3El">Instagram</a> · <a href="/privacy.html">Privacy notice</a></div>
+    </div>
+  </div>
+<nav aria-label="Crew services" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:18px 16px;font-size:14px"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="/brand-activation-crew-london/">Brand activation crew</a><a href="/exhibition-crew-london/">Exhibition crew</a><a href="/festival-crew-london/">Festival crew</a><a href="/event-crew-cost-london/">Event crew cost guide</a><a href="/privacy/">Privacy</a></nav></footer>
+<div class="callbar" aria-label="Quick contact">
+  <a class="btn btn-white" href="https://wa.me/447908221647" target="_blank" rel="noopener" style="flex:.8;display:inline-flex;align-items:center;justify-content:center;gap:8px"><img src="/whatsapp-logo.svg" alt="" style="height:20px;width:auto" width="24" height="24" decoding="async"> WhatsApp</a>
+  <a class="btn btn-gold" href="#book" style="flex:1.4">Book crew</a>
+</div>
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  function closeMenu(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='Menu'; }
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+  });
+  nav.addEventListener('click', function(e){ if (e.target.tagName === 'A') closeMenu(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); btn.focus(); }
+  });
+})();
+</script>
 <script src="/booking.js" defer></script>
 </body>
 </html>
