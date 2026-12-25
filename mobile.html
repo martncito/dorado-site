@@ -567,7 +567,6 @@
       <a href="/festival-crew-london/">Festival crew in London</a>
       <a href="/privacy.html">Privacy notice</a>
       <span>© 2026 Dorado Crew Limited</span>
-      <a href="/" id="desktopLink">View desktop site</a>
     </div>
   </div>
 <nav aria-label="Crew services" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:18px 16px;font-size:14px"><a href="/event-crew-london/">Event crew</a><a href="/stage-crew-london/">Stage crew</a><a href="/theatre-crew-london/">Theatre crew</a><a href="/brand-activation-crew-london/">Brand activation crew</a><a href="/exhibition-crew-london/">Exhibition crew</a><a href="/festival-crew-london/">Festival crew</a><a href="/event-crew-cost-london/">Event crew cost guide</a><a href="/privacy/">Privacy</a></nav></footer>
@@ -596,13 +595,7 @@
 
 <script>
 (function(){
-  /* ---- "View desktop site": set a cookie so the server redirect does not bounce them back ---- */
-  var desktopLink = document.getElementById('desktopLink');
-  if (desktopLink) {
-    desktopLink.addEventListener('click', function(){
-      document.cookie = 'preferDesktop=1; path=/; max-age=31536000; SameSite=Lax';
-    });
-  }
+  document.cookie = 'preferDesktop=; path=/; max-age=0; SameSite=Lax';
 
   /* ---- Crew: one pill in step 1, per-date steppers in step 2 ---- */
   var crewHidden = document.getElementById('fCrew');

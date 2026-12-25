@@ -6,14 +6,15 @@
   if (!form) return;
   var style = document.createElement('style');
   style.textContent =
-    '.date-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}' +
-    '.date-times label{font-size:.82rem;font-weight:600;color:var(--muted,#4a453c);display:block}' +
-    '.date-times input[type=time],.date-times input[type=text]{width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid var(--line,#e3d7bd);border-radius:10px;font-size:16px;background:#fff;color:var(--ink,#1c1a17);box-sizing:border-box}' +
+    '.date-times{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0 4px;flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box}' +
+    '.date-times label{font-size:.82rem;font-weight:600;color:var(--muted,#4a453c);display:block;min-width:0;white-space:normal}' +
+    '.date-times input[type=time],.date-times input[type=text]{width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid var(--line,#e3d7bd);border-radius:10px;font-size:16px;background:#fff;color:var(--ink,#1c1a17);box-sizing:border-box;min-width:0;max-width:100%}' +
     '.date-times .overnight{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.9rem}' +
     '.date-times .overnight input{width:20px;height:20px;accent-color:#b08d3a}' +
     '.book-summary{margin:18px 0 0;border:1px solid var(--line,#e3d7bd);border-radius:14px;overflow:hidden;background:#fff}' +
     '.book-summary h3{margin:0;padding:12px 14px 8px;font-size:1rem}' +
-    '.book-summary table{width:100%;border-collapse:collapse;font-size:.92rem}' +
+    '.book-summary table{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:auto}' +
+    '@media (max-width:400px){.date-times{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.book-summary th,.book-summary td{padding:8px 8px}}' +
     '.book-summary th,.book-summary td{padding:8px 14px;text-align:left;border-top:1px solid var(--line,#e3d7bd)}' +
     '.book-summary th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#4a453c)}' +
     '.book-clarify{font-size:.9rem;color:var(--muted,#4a453c);margin:12px 0 0}';

@@ -11,12 +11,6 @@
           "type": "header",
           "value": ".*(iPhone|iPod|Android.*Mobile).*"
         }
-      ],
-      "missing": [
-        {
-          "key": "preferDesktop",
-          "type": "cookie"
-        }
       ]
     },
     {
