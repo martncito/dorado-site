@@ -1,6 +1,6 @@
-/* Dorado Crew shared chat bot: homepage and the 7 service pages.
-   Markup (#chatLaunch/#chatPanel) lives in each page, styles in home.css
-   (chat above the mobile call bar at <=760px, exactly as the homepage).
+/* Dorado Crew shared chat bot: homepage, phone homepage (/mobile/) and the 7 service pages.
+   Markup (#chatLaunch/#chatPanel) lives in each page, styles in chat.css
+   (chat above the sticky call bar, exactly as the homepage).
    Sends via FormSubmit's random-string endpoint so the inbox address is
    not in the form action; mailto fallback to hello@doradocrew.com stays. */
 /* ---- Chat bot: poll first, name + contact before anything is sent ---- */

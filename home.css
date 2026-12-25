@@ -282,34 +282,6 @@
   .collab-logos a img{height:56px;width:56px;border-radius:12px;object-fit:cover;display:block}
   .collab-names{margin:10px 0 0;font-weight:600;color:var(--ink-2);font-size:.92rem}
 
-  /* Chat bot , small bubble, panel above the sticky call bar on phone */
-  .chat-launch{position:fixed;right:16px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600;font-size:.92rem;cursor:pointer;box-shadow:0 8px 24px rgba(28,26,23,.25)}
-  .chat-launch svg{width:20px;height:20px;flex:none}
-  .chat-panel{position:fixed;right:16px;bottom:76px;z-index:71;width:min(360px,calc(100vw - 32px));max-height:min(560px,72vh);max-height:min(560px,72svh);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 48px rgba(28,26,23,.22);overflow:hidden}
-  .chat-panel[hidden]{display:none}
-  .chat-head{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:12px 14px}
-  .chat-head img{height:32px;width:auto}
-  .chat-head b{display:block;font-size:.98rem}
-  .chat-head span{font-size:.78rem;color:#cfc7b4}
-  .chat-head button{margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:50%;width:44px;height:44px;font-size:1.1rem;cursor:pointer;flex:none}
-  .chat-body{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:var(--bg);flex:1}
-  .chat-msg{max-width:88%;padding:10px 12px;border-radius:10px;font-size:.92rem;line-height:1.5;background:#fff;border:1px solid var(--line);color:var(--ink)}
-  .chat-msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-color:var(--ink)}
-  .chat-opts{display:flex;flex-wrap:wrap;gap:6px}
-  .chat-opts button{border:1px solid var(--ink);background:#fff;color:var(--ink-2);border-radius:8px;padding:10px 14px;font-size:.9rem;font-weight:600;cursor:pointer;min-height:44px}
-  .chat-summary{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.9rem}
-  .chat-summary b{display:block;margin-bottom:6px}
-  .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
-  .chat-form input{flex:1;min-height:44px}
-  .chat-form button{flex:none;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer;min-height:44px}
-  .chat-launch{right:8px;width:44px;padding:0;justify-content:center}
-  .chat-launch span{display:none}
-  @media (max-width:760px){
-    .chat-launch{bottom:84px;right:12px;width:42px;height:42px;padding:0;justify-content:center;border-radius:50%}
-    .chat-launch span{display:none}
-    .chat-panel{right:12px;bottom:136px}
-  }
-
   /* Mobile call bar , white, ink button */
   .callbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(28,26,23,.08)}
   .callbar a{flex:1;text-align:center}
