@@ -145,11 +145,11 @@
 <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" maxlength="30" /></div>
 <div class="field"><label for="fType">Type of job</label><select id="fType" name="type"><option>Theatre: get-in / get-out</option><option>Theatre: fit-up / stagehands</option><option>Festival / live event</option><option selected>Exhibition</option><option>Brand activation</option><option>Film / studio &amp; set support</option><option>Council / public works</option><option>Heavy &amp; furniture</option><option>Something else</option></select></div>
 <div class="field venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
-<div class="field full"><label for="fDetails">Anything else? <small>Call time, hours, heavy loads, parking…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
+<div class="field full"><label for="fDetails">Anything else? <small>Heavy loads, parking, access…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
 </div>
 </div>
 <p id="formError" style="display:none;color:#9a1b1b;font-weight:600;font-size:.92rem;margin:14px 0 0" role="alert"></p>
-<div style="margin-top:22px"><button class="btn btn-gold" type="submit" style="width:100%">Send booking enquiry</button></div>
+<div style="margin-top:22px"><button class="btn btn-gold" type="submit" style="width:100%">Request Crew Availability &amp; Quote</button></div>
 <p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy/">Privacy notice</a></p>
 </form></div><aside class="contact" aria-label="Contact Dorado Crew directly">
 <h3>Rather just talk?</h3>
@@ -247,6 +247,7 @@
 })();
 </script>
 <script src="/booking.js" defer></script>
+<script src="/booking-times.js" defer></script>
 <script src="/chat.js" defer></script>
 </body>
 </html>

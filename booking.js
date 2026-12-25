@@ -263,7 +263,7 @@
     function fallback(){
       sending = false;
       send.disabled = false;
-      send.textContent = 'Send booking enquiry';
+      send.textContent = 'Request Crew Availability & Quote';
       var lines = [
         'Name: ' + val('fName'),
         'Company: ' + val('fCompany'),
@@ -300,6 +300,6 @@
   });
   window.addEventListener('pageshow', function(){
     var send = form.querySelector('button[type="submit"]');
-    if (send && !sending) { send.disabled = false; send.textContent = 'Send booking enquiry'; }
+    if (send && !sending) { send.disabled = false; send.textContent = 'Request Crew Availability & Quote'; }
   });
 })();

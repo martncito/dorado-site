@@ -306,10 +306,10 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <h1>Stage crew for London <span style="white-space:nowrap">get-ins</span> and <span style="white-space:nowrap">get-outs</span></h1>
-      <p class="hero-sub">We crew theatre, events and film, from 2 people to 20 or more. You deal with one person from the first message to the end of the job.</p>
+      <h1>London Stage &amp; Event Crew for Get-ins, Builds and Get-outs</h1>
+      <p class="hero-sub">From two crew to 20+, we supply reliable people for theatre, live events, festivals, exhibitions and production builds. One point of contact from your first enquiry to the final load-out.</p>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="#book">Book crew</a>
+        <a class="btn btn-gold" href="#book">Get a Crew Quote</a>
       </div>
       <figure class="hero-photo" style="margin:20px 0 0">
         <img src="/images/hero-750.webp" srcset="/images/hero-750.webp 750w, /images/hero.jpg 1600w" sizes="(max-width: 640px) 100vw, 640px" width="1600" height="900" fetchpriority="high" alt="Crew working under warm stage lights during a theatre build" / decoding="async">
@@ -396,13 +396,13 @@
               </select>
             </div>
             <div class="field full venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
-            <div class="field full"><label for="fDetails">Anything else? <small>Call time, hours, heavy loads, parking…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
+            <div class="field full"><label for="fDetails">Anything else? <small>Heavy loads, parking, access…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
           </div>
         </div>
 
         <p id="formError" style="display:none;color:#9a1b1b;font-weight:600;font-size:.92rem;margin:14px 0 0" role="alert"></p>
         <div style="margin-top:22px">
-          <button class="btn btn-gold" type="submit" style="width:100%">Send booking enquiry</button>
+          <button class="btn btn-gold" type="submit" style="width:100%">Request Crew Availability &amp; Quote</button>
         </div>
         <p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy.html">Privacy notice</a></p>
       </form>
@@ -884,11 +884,12 @@
   /* Coming back with the browser's Back button: make the button usable again */
   window.addEventListener('pageshow', function(){
     var send = form.querySelector('button[type="submit"]');
-    send.disabled = false; send.textContent = 'Send booking enquiry';
+    send.disabled = false; send.textContent = 'Request Crew Availability & Quote';
   });
 })();
 </script>
 
+<script src="/booking-times.js" defer></script>
 <script src="/chat.js" defer></script>
 </body>
 </html>

@@ -168,11 +168,11 @@
 <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" maxlength="30" /></div>
 <div class="field"><label for="fType">Type of job</label><select id="fType" name="type"><option>Theatre: get-in / get-out</option><option>Theatre: fit-up / stagehands</option><option selected>Festival / live event</option><option>Exhibition</option><option>Brand activation</option><option>Film / studio &amp; set support</option><option>Council / public works</option><option>Heavy &amp; furniture</option><option>Something else</option></select></div>
 <div class="field venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
-<div class="field full"><label for="fDetails">Anything else? <small>Call time, hours, heavy loads, parking…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
+<div class="field full"><label for="fDetails">Anything else? <small>Heavy loads, parking, access…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
 </div>
 </div>
 <p id="formError" style="display:none;color:#9a1b1b;font-weight:600;font-size:.92rem;margin:14px 0 0" role="alert"></p>
-<div style="margin-top:22px"><button class="btn btn-gold" type="submit" style="width:100%">Send booking enquiry</button></div>
+<div style="margin-top:22px"><button class="btn btn-gold" type="submit" style="width:100%">Request Crew Availability &amp; Quote</button></div>
 <p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy/">Privacy notice</a></p>
 </form></div><aside class="contact" aria-label="Contact Dorado Crew directly">
 <h3>Rather just talk?</h3>
@@ -221,7 +221,7 @@
     <h2>Why choose <em>Dorado Crew.</em></h2>
     <p class="sec-intro">We are a small, hands-on crew company. We know the people we send, we pay them properly, and we stay in touch from booking to breakdown.</p>
     <div class="why-grid">
-        <div class="why"><div class="n">01</div><div><h4>100% reliability</h4><p>If we confirm crew, they turn up. We plan carefully, confirm every booking and stay contactable throughout the job.</p></div></div>
+        <div class="why"><div class="n">01</div><div><h4>Confirmed crew, clear communication</h4><p>If we confirm crew, they turn up. We plan carefully, confirm every booking and stay contactable throughout the job.</p></div></div>
         <div class="why"><div class="n">02</div><div><h4>Vetted crew</h4><p>Every crew member is known to us and matched to the right work, so you get people who can do the job well.</p></div></div>
         <div class="why"><div class="n">03</div><div><h4>One contact</h4><p>You deal with one person who knows your job, from the first enquiry to the final load-out. No call centres.</p></div></div>
         <div class="why"><div class="n">04</div><div><h4>Insured</h4><p>Dorado Crew is insured with Hiscox , £5m Public Liability and £10m Employers Liability , for peace of mind on site.</p></div></div>
@@ -314,6 +314,7 @@
 })();
 </script>
 <script src="/booking.js" defer></script>
+<script src="/booking-times.js" defer></script>
 <script src="/chat.js" defer></script>
 </body>
 </html>

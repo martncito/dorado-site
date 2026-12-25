@@ -68,7 +68,7 @@
     transcript = [];
     sending = false;
     stage = 'greeting';
-    botMsg('Hi, what do you need? Paste the job details if you have them.');
+    botMsg('Need crew for a job? Send me the date, venue and rough numbers. If you don\'t have everything yet, that\'s fine.');
     opts([
       { label: 'Book crew', onClick: function(){ answers.type = 'Get a quote / book crew'; ask('How many crew, and when? Paste it all in one go if easier.', 'quote-crew', 'e.g. 4 crew, Friday 10pm-2am'); } },
       { label: 'Pricing', onClick: function(){ answers.type = 'Pricing'; botMsg('Every job is quoted individually, no commitment. Tell me crew, date and venue and we will price it.'); stage = 'greeting'; } },
