@@ -1,0 +1,167 @@
+/* Dorado Crew shared chat bot: homepage and the 7 service pages.
+   Markup (#chatLaunch/#chatPanel) lives in each page, styles in home.css
+   (chat above the mobile call bar at <=760px, exactly as the homepage).
+   Sends via FormSubmit's random-string endpoint so the inbox address is
+   not in the form action; mailto fallback to hello@doradocrew.com stays. */
+/* ---- Chat bot: poll first, name + contact before anything is sent ---- */
+(function(){
+  var launch = document.getElementById('chatLaunch');
+  var panel = document.getElementById('chatPanel');
+  var body = document.getElementById('chatBody');
+  var form = document.getElementById('chatForm');
+  var input = document.getElementById('chatText');
+  var closeBtn = document.getElementById('chatClose');
+  if (!launch || !panel) return;
+
+  var stage = 'idle';
+  var answers = {};
+  var started = false;
+  var openedAt = 0;
+  var sending = false;
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function botMsg(text){ body.appendChild(el('div', 'chat-msg', text)); body.scrollTop = body.scrollHeight; }
+  function meMsg(text){ body.appendChild(el('div', 'chat-msg me', text)); body.scrollTop = body.scrollHeight; }
+  function opts(list){
+    var wrap = el('div', 'chat-opts');
+    list.forEach(function(item){
+      var b = el('button', null, item.label);
+      b.type = 'button';
+      b.addEventListener('click', function(){ wrap.remove(); meMsg(item.label); item.onClick(); });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+    body.scrollTop = body.scrollHeight;
+  }
+  function ask(text, nextStage, placeholder){
+    botMsg(text);
+    stage = nextStage;
+    if (placeholder) input.placeholder = placeholder;
+    input.focus();
+  }
+  function start(){
+    body.innerHTML = '';
+    answers = {};
+    stage = 'greeting';
+    botMsg("Hi, thanks for messaging Dorado Crew. What do you need?");
+    opts([
+      { label: 'Get a quote / book crew', onClick: function(){ answers.type = 'Get a quote / book crew'; ask('Where is the job? Venue and area?', 'quote-location', 'e.g. Noël Coward Theatre, West End'); } },
+      { label: 'Just ask a question', onClick: function(){ answers.type = 'Just ask a question'; ask("No problem, just ask away, we'll get back to you shortly.", 'question', 'Type your question…'); } },
+      { label: 'Pricing', onClick: function(){ answers.type = 'Pricing'; botMsg('We quote every job individually, so if you tell us the location and dates we\'ll give you a clear price, no commitment.'); ask("No problem, just ask away, we'll get back to you shortly.", 'question', 'Type your question…'); } }
+    ]);
+    input.placeholder = 'Type your message…';
+  }
+  function askIdentity(){
+    ask("What's your name?", 'identity-name', 'Your name');
+  }
+  function showSummary(){
+    if (!answers.name || !answers.contact) { askIdentity(); return; }
+    var card = el('div', 'chat-summary');
+    var rows = [];
+    rows.push(['Name', answers.name]);
+    rows.push(['Contact', answers.contact]);
+    rows.push(['What they need', answers.type || '']);
+    if (answers.location) rows.push(['Location', answers.location]);
+    if (answers.dates) rows.push(['Dates', answers.dates]);
+    if (answers.crew) rows.push(['Crew', answers.crew]);
+    if (answers.need) rows.push(['Job', answers.need]);
+    if (answers.question) rows.push(['Question', answers.question]);
+    var html = '<b>Here\u2019s what you told us</b>';
+    rows.forEach(function(r){ html += '<div><strong>' + r[0] + ':</strong> ' + escapeHtml(r[1]) + '</div>'; });
+    card.innerHTML = html;
+    var sendBtn = el('button', 'btn btn-ink', 'Send this to Dorado Crew');
+    sendBtn.type = 'button';
+    sendBtn.style.marginTop = '10px';
+    sendBtn.addEventListener('click', function(){ sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; sendChat(sendBtn); });
+    card.appendChild(sendBtn);
+    var again = el('button', 'btn btn-white', 'Start again');
+    again.type = 'button';
+    again.style.marginTop = '8px';
+    again.addEventListener('click', start);
+    card.appendChild(again);
+    body.appendChild(card);
+    body.scrollTop = body.scrollHeight;
+    stage = 'done';
+  }
+  function escapeHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function sendChat(btn){
+    var honey = document.getElementById('chatHoney');
+    if (sending) return;
+    if ((honey && honey.value) || (openedAt && Date.now() - openedAt < 3000)) { if (btn) { btn.disabled = false; btn.textContent = 'Send this to Dorado Crew'; } return; }
+    sending = true;
+    var lines = [];
+    lines.push('Name: ' + answers.name);
+    lines.push('Contact: ' + answers.contact);
+    lines.push('What they need: ' + (answers.type || ''));
+    if (answers.location) lines.push('Location: ' + answers.location);
+    if (answers.dates) lines.push('Dates: ' + answers.dates);
+    if (answers.crew) lines.push('Crew: ' + answers.crew);
+    if (answers.need) lines.push('Job: ' + answers.need);
+    if (answers.question) lines.push('Question: ' + answers.question);
+    var payload = {
+      _subject: 'New chat enquiry , doradocrew.com',
+      _captcha: 'false',
+      _template: 'table',
+      _honey: '',
+      name: answers.name,
+      contact: answers.contact,
+      enquiry_type: answers.type || '',
+      location: answers.location || '',
+      dates: answers.dates || '',
+      crew: answers.crew || '',
+      job: answers.need || '',
+      question: answers.question || '',
+      message: lines.join('\n')
+    };
+    fetch('https://formsubmit.co/ajax/5a191f763e7e35414cce080c74d0a5bc', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json().then(function(data){ if (!r.ok || !data || (data.success !== true && data.success !== 'true')) throw new Error('send failed'); return data; }); }).then(function(){
+      var first = answers.name.split(' ')[0];
+      botMsg('Thanks ' + first + ', we\'ll get back to you shortly.');
+      stage = 'sent';
+    }).catch(function(){
+      sending = false;
+      var mailto = 'mailto:hello@doradocrew.com?subject=' + encodeURIComponent('New chat enquiry , doradocrew.com') + '&body=' + encodeURIComponent(lines.join('\n'));
+      var p = el('div', 'chat-msg', 'Could not send automatically. Tap below to send it by email instead.');
+      var a = document.createElement('a');
+      a.href = mailto; a.textContent = 'Send by email'; a.style.fontWeight = '600';
+      p.appendChild(document.createElement('br')); p.appendChild(a);
+      body.appendChild(p);
+      body.scrollTop = body.scrollHeight;
+      if (btn) { btn.disabled = false; btn.textContent = 'Send this to Dorado Crew'; }
+    });
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) return;
+    meMsg(text);
+    input.value = '';
+    if (stage === 'quote-location') { answers.location = text; ask('What dates?', 'quote-dates', 'e.g. 12 to 13 Dec'); }
+    else if (stage === 'quote-dates') { answers.dates = text; ask('How many crew? You can give different numbers per day, e.g. 2 on 5 Dec, 7 on 12 Dec.', 'quote-crew', 'e.g. 2 on 5 Dec, 7 on 12 Dec'); }
+    else if (stage === 'quote-crew') { answers.crew = text; ask('What do you need them for?', 'quote-need', 'e.g. Get-out'); }
+    else if (stage === 'quote-need') { answers.need = text; askIdentity(); }
+    else if (stage === 'question') { answers.question = text; askIdentity(); }
+    else if (stage === 'identity-name') { answers.name = text; ask("What's the best way to reach you? Your email or WhatsApp number?", 'identity-contact', 'Email or WhatsApp number'); }
+    else if (stage === 'identity-contact') { answers.contact = text; showSummary(); }
+    else if (stage === 'greeting') { botMsg('Tap one of the options above, or tell me if you want a quote, have a question, or want pricing.'); }
+    else { botMsg("Thanks, we'll get back to you shortly."); }
+  });
+  function openChat(){
+    openedAt = Date.now();
+    panel.hidden = false;
+    launch.setAttribute('aria-expanded', 'true');
+    if (!started) { started = true; start(); }
+    input.focus();
+  }
+  function closeChat(){
+    panel.hidden = true;
+    launch.setAttribute('aria-expanded', 'false');
+  }
+  launch.addEventListener('click', function(){ if (panel.hidden) openChat(); else closeChat(); });
+  closeBtn.addEventListener('click', closeChat);
+})();

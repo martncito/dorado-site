@@ -1,8 +1,8 @@
 /* Dorado Crew shared booking system for service pages.
    Same behaviour as the homepage booking form: crew pill + chips set crew
    for every date, multi-date picker with per-date crew, venue suggestions
-   from OpenStreetMap, FormSubmit to hello@doradocrew.com with success
-   check and email fallback. */
+   from OpenStreetMap, FormSubmit's random-string endpoint with success
+   check and mailto fallback to hello@doradocrew.com. */
 (function(){
   var form = document.getElementById('bookForm');
   if (!form) return;
@@ -283,7 +283,7 @@
       }
     }
 
-    fetch('https://formsubmit.co/ajax/hello@doradocrew.com', {
+    fetch('https://formsubmit.co/ajax/5a191f763e7e35414cce080c74d0a5bc', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
