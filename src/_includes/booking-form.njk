@@ -8,50 +8,63 @@
 <input type="text" id="bookingHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-label="Leave this field empty" />
 <input type="hidden" id="datesSummary" name="dates_summary" value="" />
 <input type="hidden" id="datesCrew" name="dates_and_crew" value="" />
-<div class="book-step">
-<div class="book-step-head"><span class="book-step-num">1</span><h3>How many crew?</h3></div>
-<div class="crew-pill" role="group" aria-label="Crew needed">
-<button type="button" id="crewMinus" aria-label="One fewer crew member">−</button>
-<output id="crewOutput"><span id="crewCount">4</span> crew<small>per date</small></output>
-<button type="button" id="crewPlus" aria-label="One more crew member">+</button>
-</div>
+<input type="hidden" id="bookingSummary" name="booking_summary" value="" />
 <input type="hidden" id="fCrew" name="crew_count" value="4" />
-<div class="crew-chips" role="group" aria-label="Quick crew sizes" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-<button type="button" data-crew="2">2</button><button type="button" data-crew="4">4</button><button type="button" data-crew="6">6</button><button type="button" data-crew="8">8</button><button type="button" data-crew="12">12</button><button type="button" data-crew="20">20</button>
-</div>
-</div>
-<div class="book-step">
-<div class="book-step-head"><span class="book-step-num">2</span><h3>Which dates?</h3></div>
+
+<div class="bk-progress" id="bkProgress" role="progressbar" aria-label="Booking form progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="on"></span><span></span><span></span></div>
+<p class="bk-step-count" id="bkStepCount" aria-live="polite">Step 1 of 3</p>
+<section class="bk-panel active" data-step="1" aria-labelledby="bkTitle1">
+<h3 class="bk-title" id="bkTitle1" tabindex="-1">When do you need crew?</h3>
 <div id="dateList"></div>
-<div class="date-actions">
-<button type="button" class="text-btn" id="addDateBtn">+ Add another date</button>
-<button type="button" class="text-btn" id="addRunBtn">+ Add a run of dates</button>
-</div>
+<button type="button" class="bk-add" id="addDateBtn">+ Add another date</button>
+<button type="button" class="bk-add" id="addRunBtn" aria-expanded="false" aria-controls="runPicker">+ Add a run of dates</button>
 <div class="run-picker" id="runPicker">
 <div class="run-grid">
-<label>From <input id="runStart" type="date" style="margin-top:6px" /></label>
-<label>To <input id="runEnd" type="date" style="margin-top:6px" /></label>
+<label>From <input id="runStart" type="date" /></label>
+<label>To <input id="runEnd" type="date" /></label>
 </div>
 <div class="run-actions">
 <button type="button" class="btn btn-ink btn-small" id="addRunConfirm">Add these dates</button>
 <button type="button" class="btn btn-white btn-small" id="addRunCancel">Cancel</button>
 </div>
 </div>
-<p class="date-summary" id="dateSummary">Pick a date to get started.</p>
+<p class="bk-error" id="stepError1" role="alert"></p>
+<div class="bk-nav">
+<button type="button" class="bk-next" id="nextToCrew">Next: crew numbers</button>
+<a class="bk-wa" href="https://wa.me/447908221647?text=Hi%20Dorado%20Crew%2C%20I%20need%20crew%20for%20a%20job%20in%20London.%20Can%20you%20help%3F" target="_blank" rel="noopener">Rather just message? WhatsApp us</a>
 </div>
-<div class="book-step">
-<div class="book-step-head"><span class="book-step-num">3</span><h3>The job</h3></div>
+</section>
+<section class="bk-panel" data-step="2" aria-labelledby="bkTitle2">
+<h3 class="bk-title" id="bkTitle2" tabindex="-1">How many crew each day?</h3>
+<div id="crewList"></div>
+<p class="bk-chief">A crew chief comes on every job of 5 or more.</p>
+<p class="bk-error" id="stepError2" role="alert"></p>
+<div class="bk-nav">
+<button type="button" class="bk-next" id="nextToDetails">Next: your details</button>
+<button type="button" class="bk-back" id="backToDates">Back to dates</button>
+</div>
+</section>
+<section class="bk-panel" data-step="3" aria-labelledby="bkTitle3">
+<h3 class="bk-title" id="bkTitle3" tabindex="-1">You and the job</h3>
+<div class="bk-summary-pill"><span id="summaryPillText">Pick a date to get started.</span><button type="button" id="summaryEdit">Edit</button></div>
+<div class="book-summary" id="bookSummary"><h3>Your enquiry</h3><table><thead><tr><th>Date</th><th>Crew</th><th>Call</th><th>Finish</th></tr></thead><tbody id="bookSummaryBody"><tr><td colspan="4">Pick a date and your enquiry will show here.</td></tr></tbody></table></div>
 <div class="f-grid">
 <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Morgan" maxlength="100" /></div>
 <div class="field"><label for="fCompany">Company <small>(if any)</small></label><input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Production company / venue" maxlength="120" /></div>
 <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.co.uk" maxlength="254" /></div>
 <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" maxlength="30" /></div>
 <div class="field"><label for="fType">Type of job</label><select id="fType" name="type"><option{{ " selected" if bookingType == "Theatre: get-in / get-out" }}>Theatre: get-in / get-out</option><option{{ " selected" if bookingType == "Theatre: fit-up / stagehands" }}>Theatre: fit-up / stagehands</option><option{{ " selected" if bookingType == "Festival / live event" }}>Festival / live event</option><option{{ " selected" if bookingType == "Exhibition" }}>Exhibition</option><option{{ " selected" if bookingType == "Brand activation" }}>Brand activation</option><option{{ " selected" if bookingType == "Film / studio &amp; set support" }}>Film / studio &amp; set support</option><option{{ " selected" if bookingType == "Council / public works" }}>Council / public works</option><option{{ " selected" if bookingType == "Heavy &amp; furniture" }}>Heavy &amp; furniture</option><option{{ " selected" if bookingType == "Something else" }}>Something else</option></select></div>
-<div class="field venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
+<div class="field venue-field"><label for="fVenue">Venue or rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
 <div class="field full"><label for="fDetails">Anything else? <small>Heavy loads, parking, access…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
 </div>
-</div>
-<p id="formError" style="display:none;color:#9a1b1b;font-weight:600;font-size:.92rem;margin:14px 0 0" role="alert"></p>
-<div style="margin-top:22px"><button class="btn btn-gold" type="submit" style="width:100%">Request Crew Availability &amp; Quote</button></div>
+<p class="book-clarify">We’ll check availability and respond with a clear quotation, usually the same day. Your booking is not confirmed until we agree the details.</p>
+<p class="bk-error" id="stepError3" role="alert"></p>
+<p class="bk-error" id="formError" role="alert"></p>
+<div class="bk-nav">
+<button class="bk-submit" type="submit">Get my quote</button>
 <p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy/">Privacy notice</a></p>
+<button type="button" class="bk-back" id="backToCrew">Back to crew numbers</button>
+</div>
+
+</section>
 </form>
