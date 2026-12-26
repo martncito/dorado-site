@@ -26,7 +26,7 @@ form.book-form.flash{border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(176
 .crew-chips button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .date-row{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:8px;flex-wrap:wrap}
 .date-row label{font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap}
-.date-pick{position:relative;display:flex;align-items:center;gap:8px;flex:1;min-width:170px;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:3px 12px 3px 10px;min-height:44px;cursor:pointer}
+.date-pick{position:relative;display:flex;align-items:center;gap:8px;flex:1;min-width:min(170px,100%);background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:3px 12px 3px 10px;min-height:44px;cursor:pointer}
 .date-pick svg{flex:none;width:18px;height:18px;color:var(--gold)}
 .date-pick input{flex:1;border:none!important;background:transparent!important;box-shadow:none!important;padding:4px 0;font-size:16px;font-weight:600;color:var(--ink-2);min-height:30px;min-width:0;width:auto}
 .date-pick .date-hint{position:absolute;left:38px;right:30px;top:50%;transform:translateY(-50%);font-weight:600;font-size:.92rem;color:var(--ink-2);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
