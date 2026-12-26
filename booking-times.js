@@ -11,13 +11,15 @@
     '.date-times input[type=time],.date-times input[type=text]{width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid var(--line,#e3d7bd);border-radius:10px;font-size:16px;background:#fff;color:var(--ink,#1c1a17);box-sizing:border-box;min-width:0;max-width:100%}' +
     '.date-times .overnight{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.9rem}' +
     '.date-times .overnight input{width:20px;height:20px;accent-color:#b08d3a}' +
-    '.book-summary{margin:18px 0 0;border:1px solid var(--line,#e3d7bd);border-radius:14px;overflow:hidden;background:#fff}' +
+    '.book-summary{margin:18px 0 0;border:1px solid var(--line,#e3d7bd);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink-2,#1c1a17)}' +
+    'form.book .book-summary td{color:var(--ink-2,#1c1a17)}' +
     '.book-summary h3{margin:0;padding:12px 14px 8px;font-size:1rem}' +
     '.book-summary table{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:auto}' +
     '@media (max-width:400px){.date-times{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.book-summary th,.book-summary td{padding:8px 8px}}' +
     '.book-summary th,.book-summary td{padding:8px 14px;text-align:left;border-top:1px solid var(--line,#e3d7bd)}' +
     '.book-summary th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#4a453c)}' +
-    '.book-clarify{font-size:.9rem;color:var(--muted,#4a453c);margin:12px 0 0}';
+    'form.book .book-clarify,.book-clarify{font-size:.9rem;color:var(--muted,#4a453c);margin:12px 0 0}' +
+    'form.book .form-privacy{color:var(--muted,#4a453c)}';
   document.head.appendChild(style);
 
   var hidden = document.createElement('input');
@@ -25,8 +27,8 @@
   form.appendChild(hidden);
 
   var summary = document.createElement('div');
-  summary.className = 'book-summary'; summary.id = 'bookSummary'; summary.hidden = true;
-  summary.innerHTML = '<h3>Your enquiry</h3><table><thead><tr><th>Date</th><th>Crew</th><th>Call</th><th>Finish</th></tr></thead><tbody></tbody></table>';
+  summary.className = 'book-summary'; summary.id = 'bookSummary';
+  summary.innerHTML = '<h3>Your enquiry</h3><table><thead><tr><th>Date</th><th>Crew</th><th>Call</th><th>Finish</th></tr></thead><tbody><tr><td colspan="4">Pick a date above and your enquiry will show here.</td></tr></tbody></table>';
   var clarify = document.createElement('p');
   clarify.className = 'book-clarify';
   clarify.textContent = 'We’ll check availability and respond with a clear quotation, usually the same day. Your booking is not confirmed until we agree the details.';
@@ -68,13 +70,20 @@
       if (overnight && finish) row.querySelector('.dt-overnight').checked = true;
       entries.push({
         iso: date.value,
-        crew: row.getAttribute('data-crew') || '',
+        crew: row.getAttribute('data-crew') ||
+          (document.getElementById('fCrew') || {}).value || '',
         call: call, finish: finish, overnight: overnight,
         breaks: row.querySelector('.dt-breaks').value.trim()
       });
     });
     entries.sort(function(a,b){ return a.iso < b.iso ? -1 : 1; });
-    summary.hidden = !entries.length;
+    summary.hidden = false;
+    if (!entries.length) {
+      summary.querySelector('tbody').innerHTML =
+        '<tr><td colspan="4">Pick a date above and your enquiry will show here.</td></tr>';
+      hidden.value = '';
+      return;
+    }
     summary.querySelector('tbody').innerHTML = entries.map(function(e){
       return '<tr><td>' + fmt(e.iso) + '</td><td>' + e.crew + '</td><td>' + (e.call || 'TBC') +
         '</td><td>' + (e.finish || 'TBC') + (e.overnight && e.finish ? ' (overnight)' : '') + '</td></tr>';
@@ -88,6 +97,8 @@
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   form.addEventListener('click', function(){ setTimeout(update, 50); });
+  form.addEventListener('submit', update, true);
+  window.addEventListener('pageshow', update);
   new MutationObserver(update).observe(document.getElementById('dateList') || form, { childList:true });
   update();
 })();
