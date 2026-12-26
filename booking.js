@@ -255,7 +255,7 @@
     var fd = new FormData(form);
     var payload = {};
     fd.forEach(function(v, k){
-      if (k === 'dates') { payload[k] = payload[k] ? payload[k] + ', ' + v : v; }
+      if (k === 'dates') { if (v) payload[k] = payload[k] ? payload[k] + ', ' + v : v; }
       else payload[k] = v;
     });
     delete payload._next;
@@ -277,14 +277,17 @@
       ];
       var mailto = 'mailto:hello@doradocrew.com?subject=' + encodeURIComponent(payload._subject || 'New crew enquiry , doradocrew.com') + '&body=' + encodeURIComponent(lines.join('\n'));
       if (err) {
-        err.innerHTML = 'Could not send automatically. <a href="' + mailto + '">Send by email instead</a> or message us on WhatsApp.';
+        err.innerHTML = 'Could not send automatically. Your details are still here. <a href="https://wa.me/447908221647?text=' + encodeURIComponent(lines.join('\n')) + '" target="_blank" rel="noopener">Send on WhatsApp</a> or <a href="' + mailto + '">send by email</a>, filled in for you.';
         err.style.display = 'block';
         err.scrollIntoView({ block:'center' });
       }
     }
 
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 12000) : null;
     fetch('https://formsubmit.co/ajax/5a191f763e7e35414cce080c74d0a5bc', {
       method: 'POST',
+      signal: controller ? controller.signal : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function(r){
@@ -296,7 +299,7 @@
       showSent();
       var sb = document.getElementById('sentBox');
       if (sb) sb.scrollIntoView({ block:'center' });
-    }).catch(fallback);
+    }).catch(fallback).then(function(){ if (timer) clearTimeout(timer); });
   });
   window.addEventListener('pageshow', function(){
     var send = form.querySelector('button[type="submit"]');

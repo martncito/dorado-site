@@ -778,8 +778,9 @@
     if (answers.need) rows.push(['Job', answers.need]);
     if (otherBooking && otherState === 'added') rows.push(['Second job', otherBooking.summary || parsedSummary(otherBooking)]);
     if (answers.question) rows.push(['Question', answers.question]);
-    rows.push(['Name', answers.name]);
-    rows.push(['Contact', answers.contact]);
+    if (!rows.length && answers.original) rows.push(['Details', answers.original]);
+    rows.push(['Name', answers.name || '']);
+    rows.push(['Contact', answers.contact || '']);
     var html = '<b>Check this looks right</b>';
     rows.forEach(function(r){ html += '<div class="row"><strong>' + r[0] + '</strong><span>' + escapeHtml(r[1]) + '</span></div>'; });
     if (otherBooking && otherState === 'declined') {
@@ -842,26 +843,34 @@
       original_message: answers.original || '',
       message: lines.join('\n')
     };
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 12000) : null;
     fetch('https://formsubmit.co/ajax/5a191f763e7e35414cce080c74d0a5bc', {
       method: 'POST',
+      signal: controller ? controller.signal : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function(r){ return r.json().then(function(data){ if (!r.ok || !data || (data.success !== true && data.success !== 'true')) throw new Error('send failed'); return data; }); }).then(function(){
-      var first = answers.name.split(' ')[0];
+      var first = (answers.name || '').split(' ')[0];
       botMsg('Thanks ' + first + ', sent. We will get back to you shortly, usually the same day.');
       stage = 'sent';
+      sending = false;
       if (btn) btn.textContent = 'Sent';
     }).catch(function(){
       sending = false;
       var mailto = 'mailto:hello@doradocrew.com?subject=' + encodeURIComponent('New chat enquiry , doradocrew.com') + '&body=' + encodeURIComponent(lines.join('\n'));
-      var p = el('div', 'chat-msg', 'Could not send automatically. Tap below to send it by email instead.');
+      var wa = 'https://wa.me/447908221647?text=' + encodeURIComponent(lines.join('\n'));
+      var p = el('div', 'chat-msg', 'Could not send automatically. Your details are saved above. Tap WhatsApp or email and they will be filled in for you.');
       var a = document.createElement('a');
-      a.href = mailto; a.textContent = 'Send by email'; a.style.fontWeight = '600';
+      a.href = wa; a.textContent = 'Send on WhatsApp'; a.style.fontWeight = '600'; a.target = '_blank'; a.rel = 'noopener';
+      var b = document.createElement('a');
+      b.href = mailto; b.textContent = 'Send by email'; b.style.fontWeight = '600';
       p.appendChild(document.createElement('br')); p.appendChild(a);
+      p.appendChild(document.createElement('br')); p.appendChild(b);
       body.appendChild(p);
       scroll();
-      if (btn) { btn.disabled = false; btn.textContent = 'Send to Dorado Crew'; }
-    });
+      if (btn) { btn.disabled = false; btn.textContent = 'Try sending again'; }
+    }).then(function(){ if (timer) clearTimeout(timer); });
   }
 
   var COMMANDS = /^(send|send it|yes|yeah|yep|no|nope|confirm|correct|that'?s right|start again|restart|cancel|help|pricing|price|cost|how much)\.?$/i;
