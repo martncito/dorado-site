@@ -23,27 +23,8 @@
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/home.css">
 <link rel="stylesheet" href="/chat.css">
+<link rel="stylesheet" href="/service.css">
 <style>
-  /* Page mapping only: event content built from homepage components in home.css */
-  h1 em{font-style:normal;color:inherit}
-  h2 em{font-style:normal;color:var(--gold)}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
-  .eyebrow::before{content:"";width:24px;height:1.5px;background:var(--gold-soft)}
-  section .wrap>p{color:var(--muted);max-width:62ch}
-  section .wrap>p a{color:var(--ink-2);font-weight:600;text-underline-offset:3px}
-  section .wrap>p strong{color:var(--ink-2)}
-  .sec-intro{color:var(--muted);font-size:1.02rem;max-width:58ch;margin:14px 0 0}
-  .svc-body{padding:24px;display:flex;flex-direction:column;gap:9px;flex:1}
-  .why h4{font-family:var(--font-display);font-size:1.5rem;font-weight:600;margin:0 0 8px;color:var(--ink-2)}
-  .faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:12px 0}
-  .faq-item:first-of-type{margin-top:36px}
-  .faq-item h3{margin:0;font-size:1.08rem;font-weight:600;color:var(--ink-2);display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:52px}.faq-item h3::after{content:"+";color:var(--gold);font-size:1.35rem;font-weight:500;line-height:1}
-  .faq-item p{margin:0;max-width:62ch;padding:0 0 6px;color:var(--muted)}
-  .header-book{margin-left:8px;padding:11px 18px;min-height:44px;font-size:.92rem}
-  @media (max-width:860px){ .header-book{margin:6px 0 2px} }
-  footer .foot-links{color:var(--muted)}
-  footer .foot-links a{color:var(--muted);text-decoration:none;font-weight:500}
-  footer .foot-links a:hover{color:var(--ink-2)}
   section .wrap>ul{color:var(--muted);max-width:62ch;line-height:1.7}
   .faq-item ul{color:var(--muted)}
 </style>
@@ -253,26 +234,7 @@
     <button type="submit">Send</button>
   </form>
 </div>
-<script>
-(function(){
-  var header = document.getElementById('siteHeader');
-  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive:true });
-  onScroll();
-  var btn = document.getElementById('menuBtn');
-  var nav = document.getElementById('mainNav');
-  function closeMenu(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='Menu'; }
-  btn.addEventListener('click', function(){
-    var open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? 'Close' : 'Menu';
-  });
-  nav.addEventListener('click', function(e){ if (e.target.tagName === 'A') closeMenu(); });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); btn.focus(); }
-  });
-})();
-</script>
+<script src="/menu.js"></script>
 <script src="/booking.js" defer></script>
 <script src="/booking-times.js" defer></script>
 <script src="/chat.js" defer></script>

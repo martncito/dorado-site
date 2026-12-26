@@ -110,25 +110,6 @@
   <a class="btn btn-white" href="https://wa.me/447908221647" target="_blank" rel="noopener" style="flex:.8;display:inline-flex;align-items:center;justify-content:center;gap:8px"><img src="/whatsapp-logo.svg" alt="" style="height:20px;width:auto" width="24" height="24" decoding="async"> WhatsApp</a>
   <a class="btn btn-gold" href="/#book" style="flex:1.4">Book crew</a>
 </div>
-<script>
-(function(){
-  var header = document.getElementById('siteHeader');
-  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive:true });
-  onScroll();
-  var btn = document.getElementById('menuBtn');
-  var nav = document.getElementById('mainNav');
-  function closeMenu(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='Menu'; }
-  btn.addEventListener('click', function(){
-    var open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? 'Close' : 'Menu';
-  });
-  nav.addEventListener('click', function(e){ if (e.target.tagName === 'A') closeMenu(); });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); btn.focus(); }
-  });
-})();
-</script>
+<script src="/menu.js"></script>
 </body>
 </html>
