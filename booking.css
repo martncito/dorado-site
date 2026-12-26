@@ -107,3 +107,11 @@ form.book .date-pick .date-hint{left:8px;right:8px}
 form.book .bk-times-grid input[type=time]{padding:8px 5px}
 form.book .bk-remove{width:44px}
 }
+form.book .bk-stepper button:disabled{opacity:.35;cursor:not-allowed}
+form.book .bk-stepper button:disabled:hover{border-color:var(--bk-line)}
+form.book .bk-times-grid .bk-time-note{grid-column:1/-1;margin:0;color:#9a1b1b;font-weight:600;font-size:.9rem}
+form.book .book-summary{background:#fff;color:#111110}
+form.book .book-summary h3,form.book .book-summary td{color:#111110}
+form.book .bk-summary-pill span{color:#111110}
+form.book #dateList>.bk-date-row>input[type=date]{width:100%}
+form.book .bk-noscript{color:var(--bk-muted);font-size:.94rem;margin:0 0 14px}

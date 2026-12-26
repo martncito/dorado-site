@@ -347,7 +347,8 @@
 <p class="bk-step-count" id="bkStepCount" aria-live="polite">Step 1 of 3</p>
 <section class="bk-panel active" data-step="1" aria-labelledby="bkTitle1">
 <h3 class="bk-title" id="bkTitle1" tabindex="-1">When do you need crew?</h3>
-<div id="dateList"></div>
+<div id="dateList"><div class="bk-date-row"><label for="bkDate0">Date</label><input id="bkDate0" name="dates" type="date" required aria-label="Date" /></div></div>
+<noscript><p class="bk-noscript">Pick your date above, then fill in your details at the bottom and tap Get my quote. For more dates, tell us in Anything else.</p></noscript>
 <button type="button" class="bk-add" id="addDateBtn">+ Add another date</button>
 <button type="button" class="bk-add" id="addRunBtn" aria-expanded="false" aria-controls="runPicker">+ Add a run of dates</button>
 <div class="run-picker" id="runPicker">
@@ -384,9 +385,9 @@
 <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Morgan" maxlength="100" /></div>
 <div class="field"><label for="fCompany">Company <small>(if any)</small></label><input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Production company / venue" maxlength="120" /></div>
 <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.co.uk" maxlength="254" /></div>
-<div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" maxlength="30" /></div>
+<div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+?[0-9 ()-]{7,20}" title="A phone number, or leave blank" placeholder="Best number to reach you (optional)" maxlength="30" /></div>
 <div class="field"><label for="fType">Type of job</label><select id="fType" name="type"><option>Theatre: get-in / get-out</option> <option>Theatre: fit-up / stagehands</option> <option>Festival / live event</option> <option>Film / studio &amp; set support</option> <option>Brand activation</option> <option>Council / public works</option> <option>Heavy &amp; furniture</option> <option>Something else</option></select></div>
-<div class="field full venue-field"><label for="fVenue">Venue or rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
+<div class="field full venue-field"><label for="fVenue">Venue or rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" required placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
 <div class="field full"><label for="fDetails">Anything else? <small>Heavy loads, parking, access…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
 </div>
 <p class="book-clarify">We’ll check availability and respond with a clear quotation, usually the same day. Your booking is not confirmed until we agree the details.</p>

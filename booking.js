@@ -25,10 +25,16 @@
   function val(id){ var e = el(id); return e ? e.value.trim() : ''; }
 
   /* ---- State ---- */
-  function blankEntry(iso){ return { iso: iso || '', crew: 4, call: '', finish: '', overnight: false, breaks: '' }; }
+  function blankEntry(iso){ return { iso: iso || '', crew: 4, call: '', finish: '', overnight: false, overnightAuto: false, overnightManual: false, breaks: '' }; }
   var entries = [blankEntry('')];
   var step = 1;
-  var FIELD_IDS = ['fName','fCompany','fEmail','fPhone','fType','fVenue','fDetails'];
+  var FIELD_IDS = ['fName','fCompany','fEmail','fPhone','fType','fVenue','fVenueMap','fDetails'];
+  function syncVenueMap(){
+    var venue = el('fVenue'), mapHidden = el('fVenueMap');
+    if (!venue || !mapHidden) return;
+    var q = venue.value.trim();
+    mapHidden.value = q.length >= 3 ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) : '';
+  }
   var storeKey = 'dorado-booking-v1:' + location.pathname;
   function save(){
     try {
@@ -44,7 +50,10 @@
       var data = JSON.parse(raw);
       if (data.entries && data.entries.length) {
         entries = data.entries.filter(function(e){ return e && (!e.iso || e.iso >= todayIso); })
-          .map(function(e){ var b = blankEntry(e.iso || ''); b.crew = Math.max(1, Math.min(60, parseInt(e.crew,10) || 4)); b.call = e.call || ''; b.finish = e.finish || ''; b.overnight = !!e.overnight; b.breaks = e.breaks || ''; return b; });
+          .map(function(e){ var b = blankEntry(e.iso || ''); b.crew = Math.max(1, Math.min(60, parseInt(e.crew,10) || 4)); b.call = e.call || ''; b.finish = e.finish || ''; b.overnight = !!e.overnight;
+            b.overnightAuto = typeof e.overnightAuto === 'boolean' ? e.overnightAuto : (b.overnight && !!b.call && !!b.finish && b.finish < b.call);
+            b.overnightManual = typeof e.overnightManual === 'boolean' ? e.overnightManual : (b.overnight && !b.overnightAuto);
+            b.breaks = e.breaks || ''; return b; });
         if (!entries.length) entries = [blankEntry('')];
       }
       if (data.fields) FIELD_IDS.forEach(function(id){
@@ -52,6 +61,7 @@
         if (e && typeof data.fields[id] === 'string' && data.fields[id]) e.value = data.fields[id];
       });
       if (data.step >= 1 && data.step <= 3 && entries.some(function(e){ return e.iso; })) step = data.step;
+      syncVenueMap();
     } catch(e){}
   }
   function clearSaved(){ try { sessionStorage.removeItem(storeKey); } catch(e){} }
@@ -127,6 +137,11 @@
       pick.insertBefore(inp, pick.querySelector('.chev'));
       inp.addEventListener('change', function(){
         var v = inp.value;
+        if (v && v < todayIso) {
+          pick.classList.add('has-date');
+          showError(1, fmtDate(v, true) + ' is in the past. Pick a date from today onwards.', inp);
+          return;
+        }
         if (v && entries.some(function(e, j){ return j !== i && e.iso === v; })) {
           inp.value = entry.iso || '';
           pick.classList.toggle('has-date', !!inp.value);
@@ -175,16 +190,19 @@
   el('addRunCancel').addEventListener('click', function(){ runPicker.classList.remove('open'); });
   el('addRunConfirm').addEventListener('click', function(){
     if (!runStart.value || !runEnd.value) { showError(1, 'Pick a start and end date for the run.', !runStart.value ? runStart : runEnd); return; }
+    if (runStart.value < todayIso) { showError(1, fmtDate(runStart.value, true) + ' is in the past. Pick a start date from today onwards.', runStart); return; }
+    if (runEnd.value < todayIso) { showError(1, fmtDate(runEnd.value, true) + ' is in the past. Pick an end date from today onwards.', runEnd); return; }
+    if (runEnd.value < runStart.value) { showError(1, 'The end date is before the start date. Check the run and try again.', runEnd); return; }
     var s = new Date(runStart.value + 'T12:00:00');
     var e = new Date(runEnd.value + 'T12:00:00');
-    if (e < s) { var t = s; s = e; e = t; }
+    var dayCount = Math.round((e - s) / 86400000) + 1;
+    if (dayCount > 62) { showError(1, 'That run is ' + dayCount + ' days. Add up to 62 days at a time, or message us for a longer run.', runEnd); return; }
     entries = entries.filter(function(x){ return x.iso; });
-    var cur = new Date(s), guard = 0, added = 0;
-    while (cur <= e && guard < 62) {
+    var cur = new Date(s), added = 0;
+    while (cur <= e) {
       var iso = isoOf(cur);
       if (!entries.some(function(x){ return x.iso === iso; })) { entries.push(blankEntry(iso)); added++; }
       cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1, 12);
-      guard++;
     }
     if (!entries.length) entries = [blankEntry('')];
     entries.sort(function(a,b){ return a.iso < b.iso ? -1 : 1; });
@@ -219,12 +237,18 @@
       var plus = document.createElement('button');
       plus.type = 'button'; plus.textContent = '+';
       plus.setAttribute('aria-label', 'One more crew on ' + fmtDate(entry.iso, true));
+      function paintStepper(){
+        minus.disabled = entry.crew <= 1;
+        plus.disabled = entry.crew >= 60;
+      }
       function bump(delta){
         entry.crew = Math.max(1, Math.min(60, entry.crew + delta));
         out.textContent = entry.crew;
         out.setAttribute('aria-label', entry.crew + ' crew');
+        paintStepper();
         updateSummary(); save();
       }
+      paintStepper();
       minus.addEventListener('click', function(){ bump(-1); });
       plus.addEventListener('click', function(){ bump(1); });
       stepper.appendChild(minus); stepper.appendChild(out); stepper.appendChild(plus);
@@ -243,21 +267,39 @@
         '<label>Call time<input type="time" class="dt-call" aria-label="Call time on ' + esc(fmtDate(entry.iso, true)) + '"></label>' +
         '<label>Expected finish<input type="time" class="dt-finish" aria-label="Expected finish on ' + esc(fmtDate(entry.iso, true)) + '"></label>' +
         '<label class="bk-overnight"><input type="checkbox" class="dt-overnight"> Overnight shift</label>' +
-        '<label class="bk-breaks-field">Breaks, if known<input type="text" class="dt-breaks" maxlength="120" placeholder="e.g. 30 mins paid"></label>';
+        '<label class="bk-breaks-field">Breaks, if known<input type="text" class="dt-breaks" maxlength="120" placeholder="e.g. 30 mins paid"></label>' +
+        '<p class="bk-time-note" role="alert" hidden></p>';
       var callInp = grid.querySelector('.dt-call');
       var finishInp = grid.querySelector('.dt-finish');
       var overInp = grid.querySelector('.dt-overnight');
       var breaksInp = grid.querySelector('.dt-breaks');
+      var timeNote = grid.querySelector('.bk-time-note');
       callInp.value = entry.call; finishInp.value = entry.finish;
       overInp.checked = entry.overnight; breaksInp.value = entry.breaks;
-      function syncTimes(){
+      function paintTimeNote(){
+        var clash = entry.call && entry.finish && entry.finish === entry.call;
+        timeNote.hidden = !clash;
+        if (clash) timeNote.textContent = 'Finish is the same as the call time. Check the times, that would be a 24-hour shift.';
+        finishInp.classList.toggle('bad', !!clash);
+      }
+      function syncTimes(ev){
         entry.call = callInp.value;
         entry.finish = finishInp.value;
-        if (entry.call && entry.finish && entry.finish <= entry.call) overInp.checked = true;
+        if (ev && ev.target === overInp) {
+          entry.overnightManual = true;
+          entry.overnightAuto = false;
+        } else if (entry.call && entry.finish && entry.finish < entry.call) {
+          if (!overInp.checked && !entry.overnightManual) { overInp.checked = true; entry.overnightAuto = true; }
+        } else if (entry.overnightAuto && !entry.overnightManual) {
+          overInp.checked = false;
+          entry.overnightAuto = false;
+        }
         entry.overnight = overInp.checked;
         entry.breaks = breaksInp.value.trim();
+        paintTimeNote();
         updateSummary(); save();
       }
+      paintTimeNote();
       grid.addEventListener('input', syncTimes);
       grid.addEventListener('change', syncTimes);
       details.appendChild(grid);
@@ -290,9 +332,15 @@
     }
   }
   function validateStep1(){
+    var inputs = el('dateList').querySelectorAll('input[type="date"]');
+    inputs.forEach(function(inp, i){ if (entries[i]) entries[i].iso = inp.value || ''; });
+    var pastIdx = entries.findIndex(function(e){ return e.iso && e.iso < todayIso; });
+    if (pastIdx !== -1) {
+      showError(1, fmtDate(entries[pastIdx].iso, true) + ' is in the past. Pick a date from today onwards.', inputs[pastIdx]);
+      return false;
+    }
     var emptyIdx = entries.findIndex(function(e){ return !e.iso; });
     if (!sortedEntries().length || emptyIdx !== -1) {
-      var inputs = el('dateList').querySelectorAll('input[type="date"]');
       showError(1, sortedEntries().length ? 'Pick a date for every row, or remove the empty one.' : 'Pick at least one date to continue.',
         inputs[Math.max(0, emptyIdx)] || inputs[0]);
       return false;
@@ -300,25 +348,39 @@
     clearErrors();
     return true;
   }
+  function validateStep2(){
+    var clash = sortedEntries().filter(function(e){ return e.call && e.finish && e.finish === e.call; })[0];
+    if (clash) {
+      showError(2, 'On ' + fmtDate(clash.iso, true) + ' the finish is the same as the call time (' + clash.call + '). Check the times, that would be a 24-hour shift.');
+      var cards = el('crewList').querySelectorAll('.bk-crew-card');
+      var idx = sortedEntries().indexOf(clash);
+      if (cards[idx]) {
+        var det = cards[idx].querySelector('.bk-times');
+        if (det) det.open = true;
+        var fin = cards[idx].querySelector('.dt-finish');
+        if (fin) fin.focus();
+      }
+      return false;
+    }
+    clearErrors();
+    return true;
+  }
   el('nextToCrew').addEventListener('click', function(){ if (validateStep1()) goToStep(2, true); });
   el('backToDates').addEventListener('click', function(){ clearErrors(); goToStep(1, true); });
-  el('nextToDetails').addEventListener('click', function(){ clearErrors(); goToStep(3, true); });
+  el('nextToDetails').addEventListener('click', function(){ if (validateStep2()) goToStep(3, true); });
   el('backToCrew').addEventListener('click', function(){ clearErrors(); goToStep(2, true); });
   var editBtn = el('summaryEdit');
   if (editBtn) editBtn.addEventListener('click', function(){ clearErrors(); goToStep(1, true); });
 
   /* ---- Venue / location search (OpenStreetMap Nominatim, no key) ---- */
   (function(){
-    var venue = el('fVenue'), box = el('venueSuggest'), mapHidden = el('fVenueMap');
+    var venue = el('fVenue'), box = el('venueSuggest');
     if (!venue || !box) return;
     var timer = null, seq = 0;
-    function setMaps(q){
-      if (mapHidden) mapHidden.value = (q && q.trim().length >= 3) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q.trim()) : '';
-    }
-    setMaps(venue.value);
+    syncVenueMap();
     venue.addEventListener('input', function(){
       var q = venue.value.trim();
-      setMaps(q);
+      syncVenueMap();
       if (timer) clearTimeout(timer);
       if (q.length < 3) { box.hidden = true; box.innerHTML = ''; return; }
       var mySeq = ++seq;
@@ -336,7 +398,7 @@
               b.addEventListener('click', function(){
                 venue.value = item.display_name;
                 box.hidden = true; box.innerHTML = '';
-                setMaps(item.display_name);
+                syncVenueMap();
                 venue.focus(); save();
               });
               box.appendChild(b);
@@ -380,6 +442,13 @@
   /* ---- Save details as they type (leave and return) ---- */
   form.addEventListener('input', function(){ var e = el('stepError' + step); if (e) e.style.display = 'none'; save(); });
   form.addEventListener('change', save);
+  /* Enter in a field must not jump steps or submit early (e.g. Breaks). */
+  form.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    var t = e.target;
+    if (!t || t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON') return;
+    if (step < 3 || t.id === 'fVenue') e.preventDefault();
+  });
 
   /* ---- Submit ---- */
   var sending = false;
@@ -388,14 +457,19 @@
     e.preventDefault();
     if (sending) return;
     if (step === 1) { if (validateStep1()) goToStep(2, true); return; }
-    if (step === 2) { goToStep(3, true); return; }
+    if (step === 2) { if (validateStep2()) goToStep(3, true); return; }
     clearErrors();
     if (!validateStep1()) { goToStep(1, true); return; }
+    if (!validateStep2()) { goToStep(2, true); validateStep2(); return; }
     if (!val('fName')) { showError(3, 'Please add your name so we know who to reply to.', el('fName')); return; }
     if (!val('fEmail') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('fEmail'))) {
       showError(3, 'Please add a valid email so we can reply to you.', el('fEmail')); return;
     }
+    if (val('fPhone') && !/^\+?\d{7,15}$/.test(val('fPhone').replace(/[\s().-]/g, ''))) {
+      showError(3, 'That phone number does not look right. Check it, or leave it blank and we will reply by email.', el('fPhone')); return;
+    }
     if (!val('fVenue')) { showError(3, 'Please add the venue or rough location. Where is the job?', el('fVenue')); return; }
+    syncVenueMap();
     updateSummary();
     var honey = form.querySelector('input[name="_honey"]');
     if ((honey && honey.value) || Date.now() - loadedAt < 3000) { clearSaved(); showSent(); return; }
