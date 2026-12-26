@@ -18,7 +18,8 @@
     '@media (max-width:400px){.date-times{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.book-summary th,.book-summary td{padding:8px 8px}}' +
     '.book-summary th,.book-summary td{padding:8px 14px;text-align:left;border-top:1px solid var(--line,#e3d7bd)}' +
     '.book-summary th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#4a453c)}' +
-    'form.book .book-clarify,.book-clarify{font-size:.9rem;color:var(--muted,#4a453c);margin:12px 0 0}';
+    'form.book .book-clarify,.book-clarify{font-size:.9rem;color:var(--muted,#4a453c);margin:12px 0 0}' +
+    'form.book .form-privacy{color:var(--muted,#4a453c)}';
   document.head.appendChild(style);
 
   var hidden = document.createElement('input');
