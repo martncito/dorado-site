@@ -55,6 +55,7 @@
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/home.css">
 <link rel="stylesheet" href="/chat.css">
+<link rel="stylesheet" href="/booking.css">
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" hreflang="en-gb" href="https://www.doradocrew.com/">
@@ -131,7 +132,7 @@
         <a class="btn btn-ink" href="/#book">Send another enquiry</a>
       </div>
         <form class="book" id="bookForm" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="0879e20b-e45c-4260-a3b3-17f41b67b61d" />
+<input type="hidden" name="access_key" value="0879e20b-e45c-4260-a3b3-17f41b67b61d" />
           <input type="hidden" name="subject" value="New crew enquiry , doradocrew.com" />
           <input type="hidden" name="from_name" value="Dorado Crew website" />
           <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -139,78 +140,67 @@
           <input type="text" id="bookingHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-label="Leave this field empty" />
           <input type="hidden" id="datesSummary" name="dates_summary" value="" />
           <input type="hidden" id="datesCrew" name="dates_and_crew" value="" />
+<input type="hidden" id="bookingSummary" name="booking_summary" value="" />
+<input type="hidden" id="fCrew" name="crew_count" value="4" />
+<input type="hidden" name="source_page" value="Homepage , https://www.doradocrew.com/" />
 
-          <!-- Step 1: the slim toggle -->
-          <div class="book-step">
-            <div class="book-step-head"><span class="book-step-num">1</span><h3>How many crew?</h3></div>
-            <div class="crew-pill" role="group" aria-label="Crew needed">
-              <button type="button" id="crewMinus" aria-label="One fewer crew member">−</button>
-              <output id="crewOutput"><span id="crewCount">4</span> crew<small>per date</small></output>
-              <button type="button" id="crewPlus" aria-label="One more crew member">+</button>
-            </div>
-            <input type="hidden" id="fCrew" name="crew_count" value="4" />
-            <div class="crew-chips" role="group" aria-label="Quick crew sizes" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-              <button type="button" data-crew="2">2</button>
-              <button type="button" data-crew="4">4</button>
-              <button type="button" data-crew="6">6</button>
-              <button type="button" data-crew="8">8</button>
-              <button type="button" data-crew="12">12</button>
-              <button type="button" data-crew="20">20</button>
-            </div>
-          </div>
+<div class="bk-progress" id="bkProgress" role="progressbar" aria-label="Booking form progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="on"></span><span></span><span></span></div>
+<p class="bk-step-count" id="bkStepCount" aria-live="polite">Step 1 of 3</p>
+<section class="bk-panel active" data-step="1" aria-labelledby="bkTitle1">
+<h3 class="bk-title" id="bkTitle1" tabindex="-1">When do you need crew?</h3>
+<div id="dateList"></div>
+<button type="button" class="bk-add" id="addDateBtn">+ Add another date</button>
+<button type="button" class="bk-add" id="addRunBtn" aria-expanded="false" aria-controls="runPicker">+ Add a run of dates</button>
+<div class="run-picker" id="runPicker">
+<div class="run-grid">
+<label>From <input id="runStart" type="date" /></label>
+<label>To <input id="runEnd" type="date" /></label>
+</div>
+<div class="run-actions">
+<button type="button" class="btn btn-ink btn-small" id="addRunConfirm">Add these dates</button>
+<button type="button" class="btn btn-white btn-small" id="addRunCancel">Cancel</button>
+</div>
+</div>
+<p class="bk-error" id="stepError1" role="alert"></p>
+<div class="bk-nav">
+<button type="button" class="bk-next" id="nextToCrew">Next: crew numbers</button>
+<a class="bk-wa" href="https://wa.me/447908221647?text=Hi%20Dorado%20Crew%2C%20I%20need%20crew%20for%20a%20job%20in%20London.%20Can%20you%20help%3F" target="_blank" rel="noopener">Rather just message? WhatsApp us</a>
+</div>
+</section>
+<section class="bk-panel" data-step="2" aria-labelledby="bkTitle2">
+<h3 class="bk-title" id="bkTitle2" tabindex="-1">How many crew each day?</h3>
+<div id="crewList"></div>
+<p class="bk-chief">A crew chief comes on every job of 5 or more.</p>
+<p class="bk-error" id="stepError2" role="alert"></p>
+<div class="bk-nav">
+<button type="button" class="bk-next" id="nextToDetails">Next: your details</button>
+<button type="button" class="bk-back" id="backToDates">Back to dates</button>
+</div>
+</section>
+<section class="bk-panel" data-step="3" aria-labelledby="bkTitle3">
+<h3 class="bk-title" id="bkTitle3" tabindex="-1">You and the job</h3>
+<div class="bk-summary-pill"><span id="summaryPillText">Pick a date to get started.</span><button type="button" id="summaryEdit">Edit</button></div>
+<div class="book-summary" id="bookSummary"><h3>Your enquiry</h3><table><thead><tr><th>Date</th><th>Crew</th><th>Call</th><th>Finish</th></tr></thead><tbody id="bookSummaryBody"><tr><td colspan="4">Pick a date and your enquiry will show here.</td></tr></tbody></table></div>
+<div class="f-grid">
+<div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Morgan" maxlength="100" /></div>
+<div class="field"><label for="fCompany">Company <small>(if any)</small></label><input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Production company / venue" maxlength="120" /></div>
+<div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.co.uk" maxlength="254" /></div>
+<div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" maxlength="30" /></div>
+<div class="field"><label for="fType">Type of job</label><select id="fType" name="type"><option>Theatre: get-in / get-out</option> <option>Theatre: fit-up / stagehands</option> <option>Festival / live event</option> <option>Film / studio &amp; set support</option> <option>Brand activation</option> <option>Council / public works</option> <option>Heavy &amp; furniture</option> <option>Something else</option></select></div>
+<div class="field venue-field"><label for="fVenue">Venue or rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
+<div class="field full"><label for="fDetails">Anything else? <small>Heavy loads, parking, access…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
+</div>
+<p class="book-clarify">We’ll check availability and respond with a clear quotation, usually the same day. Your booking is not confirmed until we agree the details.</p>
+<p class="bk-error" id="stepError3" role="alert"></p>
+<p class="bk-error" id="formError" role="alert"></p>
+<div class="bk-nav">
+<button class="bk-submit" type="submit">Get my quote</button>
+<p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy.html">Privacy notice</a></p>
+<button type="button" class="bk-back" id="backToCrew">Back to crew numbers</button>
+</div>
 
-          <!-- Step 2: dates, as many as needed -->
-          <div class="book-step">
-            <div class="book-step-head"><span class="book-step-num">2</span><h3>Which dates?</h3></div>
-            <div id="dateList"></div>
-            <div class="date-actions">
-              <button type="button" class="text-btn" id="addDateBtn">+ Add another date</button>
-              <button type="button" class="text-btn" id="addRunBtn">+ Add a run of dates</button>
-            </div>
-            <div class="run-picker" id="runPicker">
-              <div class="run-grid">
-                <label>From <input id="runStart" type="date" style="margin-top:6px" /></label>
-                <label>To <input id="runEnd" type="date" style="margin-top:6px" /></label>
-              </div>
-              <div class="run-actions">
-                <button type="button" class="btn btn-ink btn-small" id="addRunConfirm">Add these dates</button>
-                <button type="button" class="btn btn-white btn-small" id="addRunCancel">Cancel</button>
-              </div>
-            </div>
-            <p class="date-summary" id="dateSummary">Pick a date to get started.</p>
-          </div>
-
-          <!-- Step 3: the job -->
-          <div class="book-step">
-            <div class="book-step-head"><span class="book-step-num">3</span><h3>The job</h3></div>
-            <div class="f-grid">
-              <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Morgan" maxlength="100" /></div>
-              <div class="field"><label for="fCompany">Company <small>(if any)</small></label><input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Production company / venue" maxlength="120" /></div>
-              <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.co.uk" maxlength="254" /></div>
-              <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you" maxlength="30" /></div>
-              <div class="field"><label for="fType">Type of job</label>
-                <select id="fType" name="type">
-                  <option>Theatre: get-in / get-out</option>
-                  <option>Theatre: fit-up / stagehands</option>
-                  <option>Festival / live event</option>
-                  <option>Film / studio &amp; set support</option>
-                  <option>Brand activation</option>
-                  <option>Council / public works</option>
-                  <option>Heavy &amp; furniture</option>
-                  <option>Something else</option>
-                </select>
-              </div>
-              <div class="field venue-field"><label for="fVenue">Venue / rough location</label><input id="fVenue" name="location" type="text" autocomplete="off" placeholder="e.g. Noël Coward Theatre" maxlength="200" /><div id="venueSuggest" class="venue-suggest" hidden></div><input type="hidden" id="fVenueMap" name="venue_map_link" value="" /></div>
-              <div class="field full"><label for="fDetails">Anything else? <small>Heavy loads, parking, access…</small></label><textarea id="fDetails" name="details" placeholder="Tell us what the day looks like" maxlength="2000"></textarea></div>
-            </div>
-          </div>
-
-          <p id="formError" style="display:none;color:#9a1b1b;font-weight:600;font-size:.92rem;margin:14px 0 0" role="alert"></p>
-          <div style="margin-top:22px">
-            <button class="btn btn-gold" type="submit" style="width:100%">Request Crew Availability &amp; Quote</button>
-          </div>
-          <p class="form-privacy">We only use your details to quote and crew your job. <a href="/privacy.html">Privacy notice</a></p>
-        </form>
+</section>
+</form>
 
         <aside class="contact" aria-label="Contact Dorado Crew directly">
           <h3>Rather just talk?</h3>
@@ -473,279 +463,9 @@
     revealEls.forEach(function(el){ io.observe(el); });
   }
 
-  /* ---- Crew: one pill in step 1, per-date steppers in step 2 ---- */
-  var crewHidden = document.getElementById('fCrew');
-  var crewCountEl = document.getElementById('crewCount');
-  var crewVal = 4;
-  function renderCrew(){
-    crewVal = Math.max(1, Math.min(60, crewVal));
-    crewHidden.value = crewVal;
-    if (crewCountEl.textContent !== String(crewVal)) {
-      crewCountEl.textContent = crewVal;
-      crewCountEl.classList.remove('pop'); void crewCountEl.offsetWidth; crewCountEl.classList.add('pop');
-    }
-    document.querySelectorAll('.crew-chips button').forEach(function(b){ b.classList.toggle('active', Number.parseInt(b.getAttribute('data-crew'),10)===crewVal); });
-    // Step 1 sets the crew for EVERY date.
-    document.querySelectorAll('#dateList .date-row').forEach(function(row){
-      setRowCrew(row, crewVal);
-    });
-    updateSummary();
-  }
-  function setRowCrew(row, n){
-    n = Math.max(1, Math.min(60, n));
-    row.setAttribute('data-crew', String(n));
-    var out = row.querySelector('.date-crew output');
-    if (out) out.innerHTML = '<span>' + n + '</span> <small>crew</small>';
-  }
-  document.getElementById('crewMinus').addEventListener('click', function(){ crewVal -= 1; renderCrew(); });
-  document.getElementById('crewPlus').addEventListener('click', function(){ crewVal += 1; renderCrew(); });
-  document.querySelectorAll('.crew-chips button').forEach(function(b){ b.addEventListener('click', function(){ crewVal = Number.parseInt(b.getAttribute('data-crew'),10); renderCrew(); }); });
-
-  /* ---- Multi-date picker, each date with its own crew number ---- */
-  var today = new Date();
-  function isoOf(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-  var todayIso = isoOf(today);
-  var dateList = document.getElementById('dateList');
-  var dateSummary = document.getElementById('dateSummary');
-
-  function fmtDate(iso){
-    if (!iso) return '';
-    var parts = iso.split('-');
-    var d = new Date(Number.parseInt(parts[0],10), Number.parseInt(parts[1],10)-1, Number.parseInt(parts[2],10));
-    return d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
-  }
-  function getDateEntries(){
-    var entries = [];
-    dateList.querySelectorAll('.date-row').forEach(function(row){
-      var inp = row.querySelector('input[type="date"]');
-      if (inp && inp.value) entries.push({ iso: inp.value, crew: Number.parseInt(row.getAttribute('data-crew') || crewVal, 10) });
-    });
-    entries.sort(function(a,b){ return a.iso < b.iso ? -1 : 1; });
-    return entries;
-  }
-  function getDates(){ return getDateEntries().map(function(e){ return e.iso; }); }
-  function perDateText(entries){
-    return entries.map(function(e){ return fmtDate(e.iso) + ', ' + e.crew + ' crew'; }).join(' \u00b7 ');
-  }
-  function updateSummary(){
-    var entries = getDateEntries();
-    var dsHidden = document.getElementById('datesSummary');
-    var dcHidden = document.getElementById('datesCrew');
-    if (!entries.length) {
-      dateSummary.innerHTML = 'Pick a date to get started.';
-      if (dsHidden) dsHidden.value = '';
-      if (dcHidden) dcHidden.value = '';
-      return;
-    }
-    var text = perDateText(entries);
-    if (dsHidden) dsHidden.value = text;
-    if (dcHidden) dcHidden.value = text;
-    dateSummary.innerHTML = '<strong>' + text + '</strong>';
-  }
-  var CAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
-  function addDateRow(value, crew){
-    var existing = getDates();
-    if (value && existing.indexOf(value) !== -1) return null;
-    var row = document.createElement('div');
-    row.className = 'date-row';
-    row.setAttribute('data-crew', String(crew || crewVal));
-    var count = dateList.children.length + 1;
-    var label = document.createElement('label');
-    label.textContent = 'Date ' + count;
-    var pick = document.createElement('span');
-    pick.className = 'date-pick';
-    pick.innerHTML = CAL_SVG + '<span class="date-hint">Choose a date</span><span class="chev">\u2304</span>';
-    var inp = document.createElement('input');
-    inp.type = 'date'; inp.name = 'dates'; inp.min = todayIso; inp.setAttribute('aria-label', 'Job date ' + count);
-    if (value) inp.value = value;
-    pick.insertBefore(inp, pick.querySelector('.chev'));
-    function refreshPick(){ pick.classList.toggle('has-date', !!inp.value); }
-    inp.addEventListener('change', function(){
-      var all = getDates();
-      var dup = all.filter(function(v){ return v === inp.value; }).length > 1;
-      if (dup) { inp.value = ''; }
-      refreshPick(); renumber(); updateSummary();
-    });
-    inp.addEventListener('input', refreshPick);
-    pick.addEventListener('click', function(){
-      inp.focus();
-      if (inp.showPicker) { try { inp.showPicker(); } catch(e){} }
-    });
-    var stepper = document.createElement('span');
-    stepper.className = 'date-crew';
-    stepper.innerHTML = '<button type="button" aria-label="One fewer crew on this date">\u2212</button><output></output><button type="button" aria-label="One more crew on this date">+</button>';
-    var minusBtn = stepper.querySelectorAll('button')[0];
-    var plusBtn = stepper.querySelectorAll('button')[1];
-    function bump(delta){
-      var n = Number.parseInt(row.getAttribute('data-crew') || crewVal, 10) + delta;
-      setRowCrew(row, n);
-      updateSummary();
-    }
-    minusBtn.addEventListener('click', function(){ bump(-1); });
-    plusBtn.addEventListener('click', function(){ bump(1); });
-    var rm = document.createElement('button');
-    rm.type = 'button'; rm.className = 'remove-date'; rm.textContent = '\u00d7'; rm.setAttribute('aria-label','Remove this date');
-    rm.addEventListener('click', function(){
-      if (dateList.children.length <= 1) { inp.value = ''; refreshPick(); updateSummary(); return; }
-      row.remove(); renumber(); updateSummary();
-    });
-    row.appendChild(label); row.appendChild(pick); row.appendChild(stepper); row.appendChild(rm);
-    dateList.appendChild(row);
-    setRowCrew(row, crew || crewVal);
-    refreshPick(); renumber(); updateSummary();
-    return inp;
-  }
-  function renumber(){
-    var rows = dateList.querySelectorAll('.date-row');
-    rows.forEach(function(r, idx){ var l = r.querySelector('label'); if (l) l.textContent = 'Date ' + (idx+1); });
-  }
-  addDateRow('');
-
-  document.getElementById('addDateBtn').addEventListener('click', function(){
-    var inp = addDateRow('');
-    if (inp) {
-      var pick = inp.closest('.date-pick');
-      if (pick) pick.click();
-    }
-  });
-
-  var runPicker = document.getElementById('runPicker');
-  var runStart = document.getElementById('runStart');
-  var runEnd = document.getElementById('runEnd');
-  runStart.min = todayIso; runEnd.min = todayIso;
-  document.getElementById('addRunBtn').addEventListener('click', function(){
-    runPicker.classList.toggle('open');
-    if (runPicker.classList.contains('open')) runStart.focus();
-  });
-  document.getElementById('addRunCancel').addEventListener('click', function(){ runPicker.classList.remove('open'); });
-  document.getElementById('addRunConfirm').addEventListener('click', function(){
-    if (!runStart.value || !runEnd.value) return;
-    var s = new Date(runStart.value + 'T12:00:00');
-    var e = new Date(runEnd.value + 'T12:00:00');
-    if (e < s) { var t = s; s = e; e = t; }
-    var cur = new Date(s); var guard = 0;
-    if (getDates().length === 0 && dateList.children.length === 1) dateList.innerHTML = '';
-    while (cur <= e && guard < 62) { addDateRow(isoOf(cur)); cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1, 12); guard++; }
-    if (!dateList.children.length) addDateRow('');
-    runPicker.classList.remove('open');
-    updateSummary();
-  });
-
-  renderCrew();
-
-  /* ---- Venue / location search (OpenStreetMap Nominatim, no key) ---- */
-  (function(){
-    var venue = document.getElementById('fVenue');
-    var box = document.getElementById('venueSuggest');
-    var mapsLink = document.getElementById('venueMapsLink');
-    var mapHidden = document.getElementById('fVenueMap');
-    if (!venue) return;
-    var timer = null, seq = 0;
-    function setMaps(q){
-      var href = (q && q.trim().length >= 3) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q.trim()) : '';
-      if (mapsLink) { mapsLink.href = href; mapsLink.hidden = !href; }
-      if (mapHidden) mapHidden.value = href;
-    }
-    venue.addEventListener('input', function(){
-      var q = venue.value.trim();
-      setMaps(q);
-      if (timer) clearTimeout(timer);
-      if (q.length < 3) { box.hidden = true; box.innerHTML = ''; return; }
-      var mySeq = ++seq;
-      timer = setTimeout(function(){
-        fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=gb&q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } })
-          .then(function(r){ return r.json(); })
-          .then(function(list){
-            if (mySeq !== seq) return;
-            if (!list || !list.length) { box.hidden = true; box.innerHTML = ''; return; }
-            box.innerHTML = '';
-            list.forEach(function(item){
-              var b = document.createElement('button');
-              b.type = 'button';
-              b.textContent = item.display_name;
-              b.addEventListener('click', function(){
-                venue.value = item.display_name;
-                box.hidden = true; box.innerHTML = '';
-                setMaps(item.display_name);
-                venue.focus();
-              });
-              box.appendChild(b);
-            });
-            box.hidden = false;
-          })
-          .catch(function(){ box.hidden = true; });
-      }, 300);
-    });
-    document.addEventListener('click', function(e){
-      if (!venue.parentElement.contains(e.target)) { box.hidden = true; }
-    });
-  })();
-
-  /* ---- Back from form provider: confirm the enquiry went ---- */
-  if (/[?&]sent=1/.test(location.search)) {
-    var sentBox = document.getElementById('sentBox');
-    sentBox.hidden = false;
-    document.getElementById('bookForm').hidden = true;
-    sentBox.scrollIntoView({ block:'center' });
-    sentBox.focus({ preventScroll:true });
-  }
-
-  /* ---- "Book this" shortcuts ---- */
-  var typeSelect = document.getElementById('fType');
-  var form = document.getElementById('bookForm');
-  document.querySelectorAll('[data-book-type]').forEach(function(link){
-    link.addEventListener('click', function(){
-      var label = link.getAttribute('data-book-type');
-      for (var i = 0; i < typeSelect.options.length; i++) {
-        if (typeSelect.options[i].text === label) { typeSelect.selectedIndex = i; break; }
-      }
-      form.classList.add('flash');
-      setTimeout(function(){ form.classList.remove('flash'); }, 1600);
-    });
-  });
-
-  /* ---- Submit handled by booking-times.js (Web3Forms AJAX); native POST is fallback only ---- */
-  form.addEventListener('submit', function(e){
-    e.preventDefault(); /* AJAX send in booking-times.js */
-    function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
-    var err = document.getElementById('formError');
-    function showErr(msg, focusId){
-      if (err) { err.textContent = msg; err.style.display = 'block'; }
-      var bad = focusId && document.getElementById(focusId);
-      if (bad) {
-        bad.focus();
-        bad.classList.add('bad');
-        bad.addEventListener('input', function(){ bad.classList.remove('bad'); }, { once:true });
-      }
-      [err, bad].forEach(function(el){ if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } });
-    }
-    if (err) err.style.display = 'none';
-    if (!val('fName') || !val('fEmail')) {
-      e.preventDefault();
-      showErr('Please add your name and email so we can reply to you.', !val('fName') ? 'fName' : 'fEmail');
-      return;
-    }
-    if (!getDateEntries().length) {
-      e.preventDefault();
-      showErr('Please pick at least one date. Tap a date to choose it.');
-      var firstPick = document.querySelector('#dateList .date-pick');
-      if (firstPick) firstPick.click();
-      return;
-    }
-    if (!val('fVenue')) {
-      e.preventDefault();
-      showErr('Please add the venue or rough location. Where is the job?', 'fVenue');
-      return;
-    }
-    updateSummary();
-  });
-  /* Coming back with the browser's Back button: make the button usable again */
-  window.addEventListener('pageshow', function(){
-    var send = form.querySelector('button[type="submit"]');
-    send.disabled = false; send.textContent = 'Request Crew Availability & Quote';
-  });
 })();
 </script>
+<script src="/booking.js" defer></script>
 <script src="/booking-times.js" defer></script>
 <script src="/chat.js" defer></script>
 </body>

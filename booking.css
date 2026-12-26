@@ -1,94 +1,109 @@
-/* Dorado Crew shared booking system. Used by every service page so the
-   booking form stays identical everywhere. Matches homepage booking. */
-html{scroll-padding-top:92px}
-.book-section{margin-top:48px;background:var(--soft);border-radius:16px;padding:38px}
-.book-section .book-head{max-width:680px;margin-bottom:28px}
-.book-section .book-head h2{margin:0}
-.book-section .book-head h2 em{font-style:normal;color:var(--gold)}
-.book-section .book-head p{margin:12px 0 0;color:var(--muted)}
-.book-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
-@media(max-width:960px){.book-grid{grid-template-columns:1fr}}
-form.book-form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;box-shadow:0 10px 30px rgba(90,68,28,.10)}
-@media(max-width:560px){.book-section{padding:26px 14px}form.book-form{padding:14px 12px}}
-form.book-form.flash{border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(176,141,58,.22)}
-.book-step{padding:24px 0;border-top:1px solid var(--line)}
-.book-step:first-of-type{padding-top:2px;border-top:none}
-.book-step-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
-.book-step-num{font-family:var(--font-display);font-weight:600;color:var(--gold);font-size:1rem}
-.book-step-head h3{margin:0;font-family:var(--font-display);font-size:1.18rem;font-weight:600;color:var(--ink-2)}
-.crew-pill{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;height:50px;padding:3px;max-width:340px}
-.crew-pill button{width:44px;height:42px;flex:none;border:none;background:transparent;color:var(--ink-2);border-radius:50%;font-size:1.1rem;font-weight:500;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
-.crew-pill button:hover{background:#fff}
-.crew-pill output{font-weight:600;font-size:.95rem;color:var(--ink-2);text-align:center;white-space:nowrap;line-height:1}
-.crew-pill output small{display:inline;font-size:.76rem;font-weight:500;color:var(--faint);line-height:1;margin-left:4px}
-.crew-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.crew-chips button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;padding:5px 12px;font-size:.8rem;font-weight:600;cursor:pointer;min-height:44px;min-width:48px;font-family:inherit}
-.crew-chips button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.date-row{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:8px;flex-wrap:wrap}
-.date-row label{font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap}
-.date-pick{position:relative;display:flex;align-items:center;gap:8px;flex:1;min-width:min(170px,100%);background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:3px 12px 3px 10px;min-height:44px;cursor:pointer}
-.date-pick svg{flex:none;width:18px;height:18px;color:var(--gold)}
-.date-pick input{flex:1;border:none!important;background:transparent!important;box-shadow:none!important;padding:4px 0;font-size:16px;font-weight:600;color:var(--ink-2);min-height:30px;min-width:0;width:auto}
-.date-pick .date-hint{position:absolute;left:38px;right:30px;top:50%;transform:translateY(-50%);font-weight:600;font-size:.92rem;color:var(--ink-2);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.date-pick.has-date .date-hint{display:none}
-.date-pick:not(.has-date) input{opacity:0}
-.date-pick .chev{flex:none;color:var(--faint);font-weight:600}
-.date-crew{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px;flex:none}
-.date-crew button{width:44px;height:44px;border:none;background:transparent;color:var(--ink-2);border-radius:50%;font-size:1rem;font-weight:600;line-height:1;cursor:pointer;font-family:inherit}
-.date-crew output{font-weight:600;font-size:.85rem;color:var(--ink-2);min-width:52px;text-align:center}
-.date-crew output small{font-weight:500;color:var(--faint)}
-.date-row .remove-date{width:44px;height:44px;flex:none;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:50%;font-size:1rem;cursor:pointer;line-height:1;font-family:inherit}
-.date-row:only-child .date-crew,.date-row:only-child .remove-date{display:none}
-.date-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:4px}
-.text-btn{background:none;border:none;padding:8px 2px;color:var(--gold);font-weight:600;font-size:.92rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-family:inherit;white-space:nowrap}
-.run-picker{display:none;margin-top:10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.run-picker.open{display:block}
-.run-picker .run-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:480px){.run-picker .run-grid{grid-template-columns:1fr}}
-.run-picker label{font-size:.86rem;font-weight:600;color:var(--ink)}
-.run-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.btn-ink{background:var(--ink);color:#fff}
-.btn-white{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
-.btn-small{padding:9px 16px;min-height:44px;font-size:.9rem}
-.date-summary{font-size:.9rem;color:var(--muted);margin:12px 0 0;background:var(--soft);border-radius:12px;padding:10px 14px}
-.date-summary strong{color:var(--ink-2)}
-.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:600px){.f-grid{grid-template-columns:1fr}}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-.book-form label{font-weight:600;font-size:.9rem;color:var(--ink-2)}
-.book-form label small{color:var(--faint);font-weight:500}
-.book-form input,.book-form select,.book-form textarea,.run-picker input{background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink-2);padding:8px 12px;font-size:16px;width:100%;min-height:46px;font-family:inherit}
-.book-form input::placeholder,.book-form textarea::placeholder{color:#6f6a5e}
-.book-form input:focus,.book-form select:focus,.book-form textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(176,141,58,.2)}
-.book-form textarea{min-height:96px;resize:vertical}
-.book-form .field .bad{border-color:#9a1b1b}
-.form-privacy{margin:12px 0 0;font-size:.84rem;color:var(--muted);text-align:center}
-.form-privacy a{color:var(--ink-2);font-weight:600}
-.venue-field{position:relative}
-.venue-suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(90,68,28,.10);overflow:hidden}
-.venue-suggest button{display:block;width:100%;text-align:left;background:#fff;border:none;border-bottom:1px solid var(--line);padding:10px 12px;font-size:.92rem;cursor:pointer;color:var(--ink-2);min-height:44px;font-family:inherit}
-.venue-suggest button:last-child{border-bottom:none}
-.venue-suggest button:hover{background:var(--soft)}
-aside.contact{position:sticky;top:100px;background:var(--ink);color:#fff;border-radius:14px;padding:26px}
-aside.contact h3{font-family:var(--font-display);font-size:1.4rem;margin:0 0 6px;font-weight:600;color:#fff}
-aside.contact p{margin:0 0 16px;font-size:.96rem;color:#e8e2d4}
-aside.contact a.big{display:block;color:#fff;text-decoration:none;font-weight:700;font-size:1.15rem;padding:13px 4px;border-top:1px solid rgba(255,255,255,.25);overflow-wrap:anywhere}
-aside.contact a.big small{display:block;font-size:.86rem;font-weight:500;color:#cfcfc8;margin-bottom:3px}
-aside.contact ul{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.25);display:grid;gap:7px;font-size:.92rem;font-weight:500;color:#fff}
-aside.contact ul li::before{content:"✓ ";font-weight:700}
-.sent-box{border:2px solid var(--ink);border-radius:14px;padding:28px 24px;background:#fff}
-.sent-box h3{font-family:var(--font-display);font-size:1.5rem;font-weight:600;margin:0 0 8px;color:var(--ink-2)}
-.sent-box p{margin:0 0 18px;color:var(--muted)}
-.sent-tick{display:block;width:56px;height:56px;margin:0 0 14px}
-.sent-tick circle{fill:var(--brand)}
-.sent-tick path{fill:none;stroke:var(--ink-2);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-[hidden]{display:none!important}
-#crewCount{display:inline-block}
+/* Dorado Crew 3-step booking form. Shared by homepage, mobile and every
+   service page so the form cannot drift. Loaded after home.css/service.css
+   and the mobile page styles; brand colours/fonts come from those sheets. */
+form.book{--bk-gold:var(--brand,#f1b024);--bk-gold-dark:var(--brand-dark,#dd9d12);--bk-ink:var(--ink-2,#111110);--bk-muted:var(--muted,#45443f);--bk-line:var(--line,#dcdcd6);--bk-soft:var(--soft,#f4f4f1);box-sizing:border-box}
+form.book *,form.book *::before,form.book *::after{box-sizing:border-box}
+form.book .bk-progress{display:flex;gap:8px;margin:2px 0 10px}
+form.book .bk-progress span{flex:1;height:5px;border-radius:99px;background:#e3e3de}
+form.book .bk-progress span.on{background:var(--bk-gold)}
+form.book .bk-step-count{margin:0 0 14px;font-size:.92rem;color:var(--bk-muted)}
+form.book .bk-panel{padding:0;border:none}
+form.book.js-steps .bk-panel{display:none}
+form.book.js-steps .bk-panel.active{display:block}
+form.book .bk-title{margin:0 0 20px;font-family:var(--font-display,"Jost","Inter",sans-serif);font-size:clamp(1.7rem,6vw,2.15rem);line-height:1.12;font-weight:600;color:var(--bk-ink);outline:none}
+form.book .bk-title:focus-visible{outline:2px solid var(--gold,#7a5f1e);outline-offset:4px;border-radius:6px}
+form.book .bk-date-row{margin-bottom:16px}
+form.book .bk-date-row>label{display:block;font-weight:600;font-size:.95rem;color:var(--bk-ink);margin-bottom:7px}
+form.book .bk-date-line{display:flex;gap:8px;align-items:stretch}
+form.book .date-pick{position:relative;display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:#fff;border:1px solid var(--bk-line);border-radius:12px;padding:3px 14px 3px 12px;min-height:56px;cursor:pointer}
+form.book .date-pick svg{flex:none;width:18px;height:18px;color:var(--gold,#7a5f1e)}
+form.book .date-pick input{flex:1;border:none!important;background:transparent!important;box-shadow:none!important;padding:4px 0;font-size:16px;font-weight:500;color:var(--bk-ink);min-height:44px;min-width:0;width:auto;text-align:center}
+form.book .date-pick .date-hint{position:absolute;left:38px;right:34px;top:50%;transform:translateY(-50%);font-weight:500;font-size:1rem;color:var(--bk-muted);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+form.book .date-pick.has-date .date-hint{display:none}
+form.book .date-pick:not(.has-date) input{opacity:0}
+form.book .date-pick .chev{flex:none;color:var(--faint,#5c5b55);font-weight:600}
+form.book .date-pick:focus-within{border-color:var(--gold,#7a5f1e);box-shadow:0 0 0 3px rgba(176,141,58,.2)}
+form.book .bk-remove{flex:none;width:48px;min-height:56px;background:#fff;border:1px solid var(--bk-line);color:var(--bk-ink);border-radius:12px;font-size:1.15rem;cursor:pointer;line-height:1;font-family:inherit}
+form.book .bk-remove:hover{border-color:var(--bk-ink)}
+form.book .bk-add{display:block;width:100%;min-height:56px;margin-top:12px;background:#fff;border:1.5px dashed #c9a44e;border-radius:12px;color:var(--gold,#7a5f1e);font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;padding:12px 10px;white-space:nowrap}
+form.book .bk-add:hover{background:#fdf8ec}
+form.book .run-picker{display:none;margin-top:14px;padding:16px;border:1px solid var(--bk-line);border-radius:12px;background:var(--bk-soft)}
+form.book .run-picker.open{display:block}
+form.book .run-picker .run-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:400px){form.book .run-picker .run-grid{grid-template-columns:minmax(0,1fr)}}
+form.book .run-picker label{font-size:.9rem;font-weight:600;color:var(--bk-ink);display:block}
+form.book .run-picker input{margin-top:6px;width:100%;min-height:48px;border:1px solid var(--bk-line);border-radius:10px;padding:8px 10px;font-size:16px;background:#fff;color:var(--bk-ink);font-family:inherit}
+form.book .run-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+form.book .bk-crew-card{background:var(--bk-soft);border-radius:14px;padding:14px;margin-bottom:12px}
+form.book .bk-crew-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+form.book .bk-crew-date{font-weight:700;font-size:1.02rem;color:var(--bk-ink);min-width:0;overflow-wrap:anywhere}
+form.book .bk-stepper{display:inline-flex;align-items:center;gap:8px;flex:none}
+form.book .bk-stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--bk-line);background:#fff;color:var(--bk-ink);font-size:1.25rem;font-weight:500;line-height:1;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center}
+form.book .bk-stepper button:hover{border-color:var(--bk-ink)}
+form.book .bk-stepper output{font-weight:700;font-size:1.35rem;color:var(--bk-ink);min-width:34px;text-align:center;line-height:1}
+form.book .bk-times{margin-top:6px;background:transparent;border:none;border-radius:0;padding:0}
+form.book .bk-times summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--gold,#7a5f1e);min-height:44px;display:flex;align-items:center;list-style:none}
+form.book .bk-times summary::-webkit-details-marker{display:none}
+form.book .bk-times summary::after{content:"+";margin-left:8px;font-size:1.1rem;line-height:1}
+form.book .bk-times[open] summary::after{content:"\2212"}
+form.book .bk-times-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding-top:4px;align-items:start}
+form.book .bk-times-grid .bk-overnight{grid-column:1/-1}
+form.book .bk-times-grid .bk-breaks-field{grid-column:1/-1}
+@media(max-width:700px){form.book .bk-nav{bottom:84px}}
+@media(max-width:360px){form.book .bk-stepper button{width:44px;height:44px}form.book .bk-stepper{gap:5px}form.book .bk-stepper output{min-width:28px;font-size:1.2rem}form.book .bk-crew-date{font-size:.95rem;white-space:nowrap}form.book .bk-crew-card{padding:12px}}
+form.book .bk-times-grid label{font-size:.84rem;font-weight:600;color:var(--bk-muted);display:block;min-width:0}
+form.book .bk-times-grid input[type=time],form.book .bk-times-grid input[type=text]{width:100%;min-height:48px;margin-top:5px;padding:8px 10px;border:1px solid var(--bk-line);border-radius:10px;font-size:16px;background:#fff;color:var(--bk-ink);font-family:inherit;min-width:0;max-width:100%}
+form.book .bk-times-grid .bk-overnight{display:flex;align-items:center;gap:9px;min-height:48px;font-size:.94rem;color:var(--bk-ink)}
+form.book .bk-times-grid .bk-overnight input{width:22px;height:22px;flex:none;accent-color:#b08d3a;margin:0}
+form.book .bk-chief{margin:6px 0 0;font-size:.96rem;color:var(--bk-muted)}
+form.book .bk-nav{position:sticky;bottom:10px;margin-top:26px;padding-top:14px;border-top:1px solid var(--bk-line);background:#fff;z-index:5}
+form.book .bk-next,form.book .bk-submit{display:block;width:100%;min-height:58px;border:none;border-radius:12px;background:var(--bk-gold);color:var(--bk-ink);font-weight:700;font-size:1.06rem;cursor:pointer;font-family:inherit;padding:14px 12px;white-space:nowrap}
+form.book .bk-next:hover,form.book .bk-submit:hover{background:var(--bk-gold-dark)}
+form.book .bk-submit:disabled{opacity:.65;cursor:wait}
+form.book .bk-back{display:block;width:100%;min-height:48px;margin-top:6px;background:none;border:none;color:var(--gold,#7a5f1e);font-weight:600;font-size:.98rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit;padding:10px}
+form.book .bk-wa{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:6px;color:var(--gold,#7a5f1e);font-weight:600;font-size:.98rem;text-underline-offset:3px;text-align:center}
+form.book .bk-summary-pill{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bk-soft);border-radius:12px;padding:13px 16px;margin-bottom:20px}
+form.book .bk-summary-pill span{color:var(--bk-ink);font-weight:600;font-size:.98rem;min-width:0;overflow-wrap:anywhere}
+form.book .bk-summary-pill button{flex:none;background:none;border:none;color:var(--gold,#7a5f1e);font-weight:700;font-size:.98rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit;min-height:44px;padding:8px 2px}
+form.book .book-summary{margin:0 0 20px;border:1px solid var(--bk-line);border-radius:14px;overflow:hidden;background:#fff;color:var(--bk-ink)}
+form.book .book-summary h3{margin:0;padding:12px 14px 8px;font-size:1rem;color:var(--bk-ink)}
+form.book .book-summary table{width:100%;border-collapse:collapse;font-size:.92rem}
+form.book .book-summary th,form.book .book-summary td{padding:8px 12px;text-align:left;border-top:1px solid var(--bk-line);color:var(--bk-ink)}
+form.book .book-summary th{font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--bk-muted)}
+@media(max-width:400px){form.book .book-summary th,form.book .book-summary td{padding:8px 7px;font-size:.88rem}}
+form.book .f-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){form.book .f-grid{grid-template-columns:minmax(0,1fr)}}
+form.book .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+form.book .field.full{grid-column:1/-1}
+form.book label{font-weight:600;font-size:.95rem;color:var(--bk-ink)}
+form.book label small{color:var(--faint,#5c5b55);font-weight:500}
+form.book input,form.book select,form.book textarea{background:#fff;border:1px solid var(--bk-line);border-radius:12px;color:var(--bk-ink);padding:10px 14px;font-size:16px;width:100%;min-height:54px;font-family:inherit;min-width:0}
+form.book textarea{min-height:96px;resize:vertical}
+form.book input::placeholder,form.book textarea::placeholder{color:#6f6a5e}
+form.book input:focus,form.book select:focus,form.book textarea:focus{border-color:var(--gold,#7a5f1e);outline:none;box-shadow:0 0 0 3px rgba(176,141,58,.2)}
+form.book .field .bad,form.book input.bad{border-color:#9a1b1b}
+form.book .bk-error{display:none;color:#9a1b1b;font-weight:600;font-size:.94rem;margin:16px 0 0}
+form.book .bk-error a{color:#9a1b1b}
+form.book .book-clarify{font-size:.92rem;color:var(--bk-muted);margin:18px 0 0}
+form.book .form-privacy{margin:12px 0 0;font-size:.86rem;color:var(--bk-muted);text-align:center}
+form.book .form-privacy a{color:var(--bk-ink);font-weight:600}
+form.book .venue-field{position:relative}
+form.book .venue-suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid var(--bk-line);border-radius:12px;box-shadow:0 10px 30px rgba(90,68,28,.12);overflow:hidden}
+form.book .venue-suggest button{display:block;width:100%;text-align:left;background:#fff;border:none;border-bottom:1px solid var(--bk-line);padding:11px 12px;font-size:.92rem;cursor:pointer;color:var(--bk-ink);min-height:44px;font-family:inherit}
+form.book .venue-suggest button:last-child{border-bottom:none}
+form.book .venue-suggest button:hover{background:var(--bk-soft)}
+form.book [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){
-#crewCount.pop{animation:bk-pop .24s cubic-bezier(.2,.8,.3,1)}
-.shake{animation:bk-shake .38s ease-out}
-.book-form .btn:active{transform:scale(.98)}
+form.book .shake{animation:bk-shake .38s ease-out}
+form.book .bk-next:active,form.book .bk-submit:active{transform:scale(.99)}
 }
-@keyframes bk-pop{from{transform:translateY(7px) scale(.8);opacity:.2}to{transform:none;opacity:1}}
 @keyframes bk-shake{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}88%{transform:translateX(1px)}}
+form.book .book-summary td{overflow-wrap:anywhere}
+@media(max-width:380px){
+form.book .date-pick{padding:3px 8px;gap:5px}
+form.book .date-pick svg{display:none}
+form.book .date-pick .chev{display:none}
+form.book .date-pick .date-hint{left:8px;right:8px}
+form.book .bk-times-grid input[type=time]{padding:8px 5px}
+form.book .bk-remove{width:44px}
+}
