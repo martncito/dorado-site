@@ -101,4 +101,76 @@
   window.addEventListener('pageshow', update);
   new MutationObserver(update).observe(document.getElementById('dateList') || form, { childList:true });
   update();
+
+  /* Homepage/mobile AJAX send via Web3Forms, staying on site.
+     Service pages are handled by booking.js (data-ajax-handler).
+     No visible captcha widget: honeypot + timing + provider spam
+     filter protect the form without breaking the design. */
+  if (form.getAttribute('data-ajax-handler') !== 'booking-js') {
+    var loadedAt = Date.now();
+    var sending = false;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (sending) return;
+      function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+      if (!val('fName') || !val('fEmail') || !val('fVenue')) return; /* inline handler shows the error */
+      if (!rows().some(function(r){ var d = r.querySelector('input[type="date"]'); return d && d.value; })) return;
+      update();
+      var honey = form.querySelector('input[name="_honey"]');
+      var send = submitBtn;
+      function showSent(){
+        var sentBox = document.getElementById('sentBox');
+        if (sentBox) { sentBox.hidden = false; sentBox.scrollIntoView({ block:'center' }); sentBox.focus({ preventScroll:true }); }
+        form.hidden = true;
+      }
+      if ((honey && honey.value) || Date.now() - loadedAt < 3000) { showSent(); return; }
+      sending = true;
+      if (send) { send.disabled = true; send.textContent = 'Sending…'; }
+      var payload = {};
+      new FormData(form).forEach(function(v, k){
+        if (k === 'dates') { if (v) payload[k] = payload[k] ? payload[k] + ', ' + v : v; }
+        else payload[k] = v;
+      });
+      delete payload.redirect;
+      delete payload._honey;
+      delete payload.botcheck;
+      payload.replyto = payload.email || '';
+      var lines = [
+        'Name: ' + val('fName'), 'Company: ' + val('fCompany'),
+        'Email: ' + val('fEmail'), 'Phone: ' + val('fPhone'),
+        'Type of job: ' + val('fType'), 'Crew per date: ' + val('fCrew'),
+        'Dates: ' + (hidden.value || val('datesSummary')),
+        'Venue: ' + val('fVenue'), 'Details: ' + val('fDetails')
+      ];
+      function fallback(){
+        sending = false;
+        if (send) { send.disabled = false; send.textContent = 'Request Crew Availability & Quote'; }
+        var err = document.getElementById('formError');
+        var mailto = 'mailto:hello@doradocrew.com?subject=' +
+          encodeURIComponent(payload.subject || 'New crew enquiry , doradocrew.com') +
+          '&body=' + encodeURIComponent(lines.join('\n'));
+        if (err) {
+          err.innerHTML = 'Could not send automatically. Your details are still here. <a href="https://wa.me/447908221647?text=' +
+            encodeURIComponent(lines.join('\n')) + '" target="_blank" rel="noopener">Send on WhatsApp</a> or <a href="' +
+            mailto + '">send by email</a>, filled in for you.';
+          err.style.display = 'block';
+          err.scrollIntoView({ block:'center' });
+        }
+      }
+      var controller = ('AbortController' in window) ? new AbortController() : null;
+      var timer = controller ? setTimeout(function(){ controller.abort(); }, 12000) : null;
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        signal: controller ? controller.signal : undefined,
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(r){
+        return r.json().then(function(data){
+          if (!r.ok || !data || data.success !== true) throw new Error('send failed');
+          return data;
+        });
+      }).then(showSent).catch(fallback)
+        .then(function(){ if (timer) clearTimeout(timer); });
+    });
+  }
 })();

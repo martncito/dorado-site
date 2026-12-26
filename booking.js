@@ -1,7 +1,7 @@
 /* Dorado Crew shared booking system for service pages.
    Same behaviour as the homepage booking form: crew pill + chips set crew
    for every date, multi-date picker with per-date crew, venue suggestions
-   from OpenStreetMap, FormSubmit's random-string endpoint with success
+   from OpenStreetMap, Web3Forms with success
    check and mailto fallback to hello@doradocrew.com. */
 (function(){
   var form = document.getElementById('bookForm');
@@ -211,7 +211,7 @@
     if (sb) sb.scrollIntoView({ block:'center' });
   }
 
-  /* ---- Submit: validate, then FormSubmit AJAX with success check ---- */
+  /* ---- Submit: validate, then Web3Forms AJAX with success check ---- */
   var sending = false;
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -258,7 +258,10 @@
       if (k === 'dates') { if (v) payload[k] = payload[k] ? payload[k] + ', ' + v : v; }
       else payload[k] = v;
     });
-    delete payload._next;
+    delete payload.redirect;
+    delete payload._honey;
+    delete payload.botcheck;
+    payload.replyto = payload.email || '';
 
     function fallback(){
       sending = false;
@@ -275,7 +278,7 @@
         'Venue: ' + val('fVenue'),
         'Details: ' + val('fDetails')
       ];
-      var mailto = 'mailto:hello@doradocrew.com?subject=' + encodeURIComponent(payload._subject || 'New crew enquiry , doradocrew.com') + '&body=' + encodeURIComponent(lines.join('\n'));
+      var mailto = 'mailto:hello@doradocrew.com?subject=' + encodeURIComponent(payload.subject || 'New crew enquiry , doradocrew.com') + '&body=' + encodeURIComponent(lines.join('\n'));
       if (err) {
         err.innerHTML = 'Could not send automatically. Your details are still here. <a href="https://wa.me/447908221647?text=' + encodeURIComponent(lines.join('\n')) + '" target="_blank" rel="noopener">Send on WhatsApp</a> or <a href="' + mailto + '">send by email</a>, filled in for you.';
         err.style.display = 'block';
@@ -285,7 +288,7 @@
 
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function(){ controller.abort(); }, 12000) : null;
-    fetch('https://formsubmit.co/ajax/5a191f763e7e35414cce080c74d0a5bc', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       signal: controller ? controller.signal : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },

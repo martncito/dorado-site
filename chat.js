@@ -15,7 +15,7 @@
      am/pm, crew range, impossible date, venue confirm) block sending.
      Typed answers are accepted; identity given out of turn is captured and
      the pending question is asked again. Commands are never names/venues.
-   Sends via FormSubmit's random-string endpoint; mailto fallback stays. */
+   Sends via Web3Forms; mailto fallback stays. */
 (function(){
   var launch = document.getElementById('chatLaunch');
   var panel = document.getElementById('chatPanel');
@@ -823,10 +823,10 @@
     if (answers.question) lines.push('Question: ' + answers.question);
     if (answers.original) lines.push('Original messages: ' + answers.original);
     var payload = {
-      _subject: 'New chat enquiry , doradocrew.com',
-      _captcha: 'false',
-      _template: 'table',
-      _honey: '',
+      access_key: '0879e20b-e45c-4260-a3b3-17f41b67b61d',
+      subject: 'New chat enquiry , doradocrew.com',
+      from_name: 'Dorado Crew website chat',
+      replyto: /@/.test(answers.contact || '') ? answers.contact : '',
       name: answers.name,
       contact: answers.contact,
       enquiry_type: answers.type || '',
@@ -845,7 +845,7 @@
     };
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function(){ controller.abort(); }, 12000) : null;
-    fetch('https://formsubmit.co/ajax/5a191f763e7e35414cce080c74d0a5bc', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       signal: controller ? controller.signal : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
