@@ -115,3 +115,8 @@ form.book .book-summary h3,form.book .book-summary td{color:#111110}
 form.book .bk-summary-pill span{color:#111110}
 form.book #dateList>.bk-date-row>input[type=date]{width:100%}
 form.book .bk-noscript{color:var(--bk-muted);font-size:.94rem;margin:0 0 14px}
+
+/* Booking form tidy-up */
+form.book .bk-nav{position:static}
+form.book .book-summary{display:none}
+body.in-booking .callbar,body.in-booking .chat-launch{display:none}

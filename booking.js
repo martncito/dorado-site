@@ -538,3 +538,12 @@
   goToStep(step, false);
   updateSummary();
 })();
+
+/* Hide the floating contact bar and chat button while the booking form is on screen */
+(function(){
+  var f = document.getElementById('bookForm');
+  if (!f || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(entries){
+    document.body.classList.toggle('in-booking', entries[0].isIntersecting);
+  }, { rootMargin: '0px 0px -40% 0px' }).observe(f);
+})();
