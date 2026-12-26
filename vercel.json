@@ -22,6 +22,11 @@
       "source": "/privacy-policy",
       "destination": "/privacy/",
       "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy/",
+      "permanent": true
     }
   ],
   "rewrites": [
