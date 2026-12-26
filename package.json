@@ -1,0 +1,22 @@
+{
+  "name": "dorado-site",
+  "version": "1.0.0",
+  "description": "Static site for doradocrew.com. SonarQube Cloud project martncito_dorado-site.",
+  "scripts": {
+    "build": "eleventy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martncito/dorado-site.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/martncito/dorado-site/issues"
+  },
+  "homepage": "https://github.com/martncito/dorado-site#readme",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0"
+  }
+}
