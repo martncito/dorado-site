@@ -130,11 +130,12 @@
         <p>We’ll come back with availability and a quote, usually the same day.</p>
         <a class="btn btn-ink" href="/#book">Send another enquiry</a>
       </div>
-        <form class="book" id="bookForm" action="https://formsubmit.co/5a191f763e7e35414cce080c74d0a5bc" method="POST">
-          <input type="hidden" name="_subject" value="New crew enquiry , doradocrew.com" />
-          <input type="hidden" name="_next" value="https://www.doradocrew.com/?sent=1" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_template" value="table" />
+        <form class="book" id="bookForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="0879e20b-e45c-4260-a3b3-17f41b67b61d" />
+          <input type="hidden" name="subject" value="New crew enquiry , doradocrew.com" />
+          <input type="hidden" name="from_name" value="Dorado Crew website" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="redirect" value="https://www.doradocrew.com/?sent=1" />
           <input type="text" id="bookingHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-label="Leave this field empty" />
           <input type="hidden" id="datesSummary" name="dates_summary" value="" />
           <input type="hidden" id="datesCrew" name="dates_and_crew" value="" />
@@ -680,7 +681,7 @@
     });
   })();
 
-  /* ---- Back from FormSubmit: confirm the enquiry went ---- */
+  /* ---- Back from form provider: confirm the enquiry went ---- */
   if (/[?&]sent=1/.test(location.search)) {
     var sentBox = document.getElementById('sentBox');
     sentBox.hidden = false;
@@ -703,8 +704,9 @@
     });
   });
 
-  /* ---- Submit -> FormSubmit (live site): random-string endpoint ---- */
+  /* ---- Submit handled by booking-times.js (Web3Forms AJAX); native POST is fallback only ---- */
   form.addEventListener('submit', function(e){
+    e.preventDefault(); /* AJAX send in booking-times.js */
     function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
     var err = document.getElementById('formError');
     function showErr(msg, focusId){
@@ -736,9 +738,6 @@
       return;
     }
     updateSummary();
-    var send = form.querySelector('button[type="submit"]');
-    send.textContent = 'Sending…';
-    setTimeout(function(){ send.disabled = true; }, 0);
   });
   /* Coming back with the browser's Back button: make the button usable again */
   window.addEventListener('pageshow', function(){
