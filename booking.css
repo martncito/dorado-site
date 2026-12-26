@@ -120,3 +120,4 @@ form.book .bk-noscript{color:var(--bk-muted);font-size:.94rem;margin:0 0 14px}
 form.book .bk-nav{position:static}
 form.book .book-summary{display:none}
 body.in-booking .callbar,body.in-booking .chat-launch{display:none}
+form.book .bk-title:focus-visible{outline:none}
