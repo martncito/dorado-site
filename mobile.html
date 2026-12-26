@@ -334,7 +334,7 @@
         <input type="hidden" name="_next" value="https://www.doradocrew.com/mobile/?sent=1" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <input type="text" id="bookingHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-label="Leave this field empty" />
         <input type="hidden" id="datesSummary" name="dates_summary" value="" />
         <input type="hidden" id="datesCrew" name="dates_and_crew" value="" />
 
@@ -585,7 +585,7 @@
   </div>
   <div id="chatBody" class="chat-body" aria-live="polite"></div>
   <form id="chatForm" class="chat-form">
-    <input type="text" id="chatHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input type="text" id="chatHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-label="Leave this field empty" />
     <input id="chatText" type="text" maxlength="1000" autocomplete="off" placeholder="Type your message…" aria-label="Type your message" />
     <button type="submit">Send</button>
   </form>
@@ -608,7 +608,7 @@
       crewCountEl.textContent = crewVal;
       crewCountEl.classList.remove('pop'); void crewCountEl.offsetWidth; crewCountEl.classList.add('pop');
     }
-    document.querySelectorAll('.crew-chips button').forEach(function(b){ b.classList.toggle('active', parseInt(b.getAttribute('data-crew'),10)===crewVal); });
+    document.querySelectorAll('.crew-chips button').forEach(function(b){ b.classList.toggle('active', Number.parseInt(b.getAttribute('data-crew'),10)===crewVal); });
     // Step 1 sets the crew for EVERY date.
     document.querySelectorAll('#dateList .date-row').forEach(function(row){
       setRowCrew(row, crewVal);
@@ -623,7 +623,7 @@
   }
   document.getElementById('crewMinus').addEventListener('click', function(){ crewVal -= 1; renderCrew(); });
   document.getElementById('crewPlus').addEventListener('click', function(){ crewVal += 1; renderCrew(); });
-  document.querySelectorAll('.crew-chips button').forEach(function(b){ b.addEventListener('click', function(){ crewVal = parseInt(b.getAttribute('data-crew'),10); renderCrew(); }); });
+  document.querySelectorAll('.crew-chips button').forEach(function(b){ b.addEventListener('click', function(){ crewVal = Number.parseInt(b.getAttribute('data-crew'),10); renderCrew(); }); });
 
   /* ---- Multi-date picker, each date with its own crew number ---- */
   var today = new Date();
@@ -635,14 +635,14 @@
   function fmtDate(iso){
     if (!iso) return '';
     var parts = iso.split('-');
-    var d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+    var d = new Date(Number.parseInt(parts[0],10), Number.parseInt(parts[1],10)-1, Number.parseInt(parts[2],10));
     return d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
   }
   function getDateEntries(){
     var entries = [];
     dateList.querySelectorAll('.date-row').forEach(function(row){
       var inp = row.querySelector('input[type="date"]');
-      if (inp && inp.value) entries.push({ iso: inp.value, crew: parseInt(row.getAttribute('data-crew') || crewVal, 10) });
+      if (inp && inp.value) entries.push({ iso: inp.value, crew: Number.parseInt(row.getAttribute('data-crew') || crewVal, 10) });
     });
     entries.sort(function(a,b){ return a.iso < b.iso ? -1 : 1; });
     return entries;
@@ -706,7 +706,7 @@
     var minusBtn = stepper.querySelectorAll('button')[0];
     var plusBtn = stepper.querySelectorAll('button')[1];
     function bump(delta){
-      var n = parseInt(row.getAttribute('data-crew') || crewVal, 10) + delta;
+      var n = Number.parseInt(row.getAttribute('data-crew') || crewVal, 10) + delta;
       setRowCrew(row, n);
       updateSummary();
     }
@@ -755,7 +755,7 @@
     if (e < s) { var t = s; s = e; e = t; }
     var cur = new Date(s); var guard = 0;
     if (getDates().length === 0 && dateList.children.length === 1) dateList.innerHTML = '';
-    while (cur <= e && guard < 62) { addDateRow(isoOf(cur)); cur.setDate(cur.getDate()+1); guard++; }
+    while (cur <= e && guard < 62) { addDateRow(isoOf(cur)); cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1, 12); guard++; }
     if (!dateList.children.length) addDateRow('');
     runPicker.classList.remove('open');
     syncMulti();

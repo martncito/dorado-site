@@ -147,7 +147,7 @@
     if (e < s) { var t = s; s = e; e = t; }
     var cur = new Date(s); var guard = 0;
     if (getDates().length === 0 && dateList.children.length === 1) dateList.innerHTML = '';
-    while (cur <= e && guard < 62) { addDateRow(isoOf(cur)); cur.setDate(cur.getDate()+1); guard++; }
+    while (cur <= e && guard < 62) { addDateRow(isoOf(cur)); cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1, 12); guard++; }
     if (!dateList.children.length) addDateRow('');
     runPicker.classList.remove('open');
     updateSummary();

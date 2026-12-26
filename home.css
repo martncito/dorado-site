@@ -192,7 +192,7 @@
   .date-crew button{width:36px;height:36px;border:none;background:transparent;color:var(--ink-2);border-radius:50%;font-size:1rem;font-weight:600;line-height:1;cursor:pointer}
   .date-crew output{font-weight:600;font-size:.85rem;color:var(--ink-2);min-width:52px;text-align:center}
   .date-crew output small{font-weight:500;color:var(--faint)}
-  .date-row .remove-date{width:36px;height:36px;flex:none;border:none;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:50%;font-size:1rem;cursor:pointer;line-height:1}
+  .date-row .remove-date{width:36px;height:36px;flex:none;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:50%;font-size:1rem;cursor:pointer;line-height:1}
   .date-row .remove-date:hover{border-color:var(--ink)}
   .date-row:only-child .date-crew,.date-row:only-child .remove-date{display:none}
   .date-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:4px}
